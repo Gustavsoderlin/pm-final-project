@@ -1,11 +1,7 @@
-# Strategic Discovery Map
-
-> **Module 1 · Lab 1.** Repo file `01-product-thinking/strategic-map.md` — part of your submission.
-> Do the lab in the **Module 1 · Exercise 1 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It's the discovery groundwork behind your `problem-hook.md`.
+# Strategic Discovery Map (Module 1)
 
 ## Responses
-
-- **Feature with no strategic answer (why is this a 12-week priority?):** _(not filled in)_
-- **Feature that looks "correct" but has zero strategic weight:** _(not filled in)_
-- **V3 vs your Step 1 baseline — what changed, and was it your PM knowledge that forced usefulness?:** _(not filled in)_
+- **Write one feature from the map that, if an engineer asked “why is this a priority for our 12-week roadmap?”, you honestly could not give a strategic answer for.:** Virtual pet/plant gamification (and Instagram intake sharing). It sounds fun in a generic brainstorm, but if an engineer asked why we are spending weeks of a 12-week roadmap on it, there is no customer evidence, no retention link, and no business goal behind it—just AI-generated feature-factory noise.
+- **Write one feature that looks “correct” for the app but has zero strategic weight, you have no idea if it helps the company make money or whether a single user actually asked for it.:** Personalized daily water intake calculator (based on weight, activity, and local weather). It looks completely standard and well-organized under 'Features', yet we have no evidence that users fail to hydrate because they don't know their exact ml target (rather than simply forgetting), nor any proof it drives retention or revenue. Organization is not strategy.
+- **Compare V3 to your Step 1 baseline. What changed, and is the output objectively better, did the AI get smarter, or did your added PM knowledge (JTBD, effort/impact, retention) force it to be useful?:** V1 was an unprioritized wish list with no user or constraints; V3 became a decision-making framework with a specific target user (busy adults 25-40 who forget), concrete behavioral friction, effort-vs-impact cuts, monetization tradeoffs, retention risks, and real strategic tensions (such as invisible 1-tap UX vs. subscription willingness to pay). The AI did not get smarter—adding PM knowledge (JTBD, friction, effort/impact, monetization, retention) constrained it so it stopped listing everything possible and started surfacing tradeoffs worth debating.
+- **Key takeaway: how does this prove the PM’s role is to think while the AI’s role is to execute?:** AI scales generation and structure, not judgment. Without a PM defining the target user, business constraints, and strategic lens, AI only accelerates building a feature factory; the PM's job is to frame the right problem, weigh tradeoffs, and decide what NOT to build.
