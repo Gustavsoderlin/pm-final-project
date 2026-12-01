@@ -3,24 +3,23 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RouteLogic Velocity — Future-State Driver Journey Map</title>
+<title>RouteLogic Velocity — Future-State Driver Journey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --paper: #F7F7F4;
+    --asphalt: #0E1726;
+    --paper: #F4F5F2;
     --surface: #FFFFFF;
-    --well: #EFEFE9;
-    --ink: #131A26;
-    --muted: #526071;
-    --rule: #D6D8D2;
-    --cobalt: #0052CC;
-    --cobalt-soft: #EBF2FF;
-    --hazard: #C62828;
-    --hazard-soft: #FDECEC;
-    --teal: #0F6E66;
-    --teal-soft: #E6F4F1;
+    --ink: #0F172A;
+    --muted: #4B586B;
+    --rule: #D4D8DF;
+    --cobalt: #0B5FFF;
+    --cobalt-tint: #E9F0FF;
+    --signal: #D92D20;
+    --signal-tint: #FEF0EF;
+    --moss: #0D7A5F;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,553 +27,774 @@
   body {
     background: var(--paper);
     color: var(--ink);
-    font-family: "Barlow", -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.36;
-    min-height: 100vh;
-    padding: 16px 20px 18px;
-    background-image:
-      linear-gradient(to right, rgba(19, 26, 38, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(19, 26, 38, 0.035) 1px, transparent 1px);
-    background-size: 26px 26px;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.44;
+    -webkit-font-smoothing: antialiased;
   }
 
-  .sheet {
-    max-width: 1400px;
+  .page {
+    max-width: 1380px;
     margin: 0 auto;
+    background: var(--paper);
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    gap: 12px;
   }
 
-  /* Header */
-  .topbar {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--ink);
-  }
-
-  .title-block h1 {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: clamp(24px, 2.6vw, 34px);
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-
-  .title-block p {
-    margin-top: 3px;
-    font-size: clamp(12.5px, 1.15vw, 14.5px);
-    color: var(--muted);
-    font-weight: 500;
-  }
-
-  .mode-switch {
-    display: inline-flex;
-    background: var(--well);
-    border: 1.5px solid var(--rule);
-    border-radius: 4px;
-    padding: 3px;
-    gap: 3px;
-    flex-shrink: 0;
-  }
-
-  .mode-btn {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-family: "Barlow", sans-serif;
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 6px 11px;
-    border-radius: 3px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 140ms ease, color 140ms ease;
-  }
-
-  .mode-btn.active {
-    background: var(--ink);
-    color: #FFFFFF;
-  }
-
-  .mode-btn[data-mode="compare"].active {
-    background: var(--hazard);
-    color: #FFFFFF;
-  }
-
-  /* Persona & Strategy Brief Strip */
-  .brief-strip {
-    display: grid;
-    grid-template-columns: 1.15fr 1.15fr 1.1fr;
-    gap: 12px;
-    background: var(--surface);
-    border: 1.5px solid var(--rule);
-    border-left: 5px solid var(--cobalt);
-    padding: 9px 14px;
-  }
-
-  .brief-cell {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding-right: 10px;
-    border-right: 1px solid var(--rule);
-  }
-
-  .brief-cell:last-child {
-    border-right: none;
-    padding-right: 0;
-  }
-
-  .brief-key {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--cobalt);
-  }
-
-  .brief-val {
-    font-size: 12.5px;
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  /* Timeline Track */
-  .timeline-wrap {
+  /* ========================================================= */
+  /* WET-ASPHALT DISPATCH HEADER                               */
+  /* ========================================================= */
+  .hero {
+    background: var(--asphalt);
+    color: #F8FAFC;
+    padding: 24px 32px 20px;
     position: relative;
-    padding-top: 2px;
   }
 
-  .rail-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 11px;
-    position: relative;
-    margin-bottom: 9px;
-    align-items: center;
-  }
-
-  .rail-bar::before {
+  .hero::after {
     content: "";
     position: absolute;
-    left: 20px;
-    right: 20px;
-    top: 50%;
-    height: 3.5px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
     background: var(--cobalt);
-    transform: translateY(-50%);
-    z-index: 0;
   }
 
-  .rail-stop {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-self: start;
-    background: var(--paper);
-    padding-right: 8px;
-    gap: 6px;
-  }
-
-  .stop-num {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--cobalt);
-    color: #FFFFFF;
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 16.5px;
-    font-weight: 800;
+  .hero-top {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+  }
+
+  .hero-sub {
+    margin-top: 6px;
+    font-size: 13.8px;
+    color: #B4C2D6;
+    max-width: 60ch;
+  }
+
+  .controls {
+    display: inline-flex;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 4px;
+    border-radius: 6px;
     flex-shrink: 0;
   }
 
-  .stop-tag {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
+  .ctrl-btn {
+    border: none;
+    background: transparent;
+    color: #C7D3E3;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 4px;
+    cursor: pointer;
     white-space: nowrap;
+    transition: background 150ms ease, color 150ms ease;
   }
 
-  /* 4 Stage Columns */
-  .stages {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 11px;
-    align-items: stretch;
-  }
+  .ctrl-btn:hover { color: #FFFFFF; }
+  .ctrl-btn:focus-visible { outline: 2px solid #7BB0FF; outline-offset: 2px; }
 
-  .stage {
-    background: var(--surface);
-    border: 1.5px solid var(--rule);
-    border-top: 4px solid var(--cobalt);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .stage-head {
-    padding: 10px 12px 8px;
-    border-bottom: 1px solid var(--rule);
-    background: var(--cobalt-soft);
-  }
-
-  .stage-name {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: clamp(16.5px, 1.55vw, 20px);
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--ink);
-  }
-
-  .stage-body {
-    padding: 10px 12px 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    flex: 1;
-  }
-
-  .slot {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .slot-label {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--muted);
-  }
-
-  .slot-label.action { color: var(--cobalt); }
-  .slot-label.state { color: var(--teal); }
-  .slot-label.pain { color: var(--hazard); }
-
-  .action-box {
-    background: var(--paper);
-    border-left: 3px solid var(--cobalt);
-    padding: 6px 8px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .arrow-op {
-    color: var(--cobalt);
-    font-weight: 800;
-    padding: 0 2px;
-  }
-
-  .slot-text {
-    font-size: 12.5px;
-    color: var(--ink);
-  }
-
-  .evidence-ref {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-top: 1px;
-  }
-
-  /* Replaced Workaround Band */
-  .before-band {
-    margin-top: auto;
-    padding: 8px 12px 9px;
-    border-top: 1px dashed var(--rule);
-    background: var(--well);
-    transition: background 160ms ease, border-color 160ms ease;
-  }
-
-  body.compare-mode .before-band {
-    background: var(--hazard-soft);
-    border-top: 1.5px solid var(--hazard);
-  }
-
-  .before-label {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--hazard);
-  }
-
-  .before-text {
-    margin-top: 2px;
-    font-size: 11.8px;
-    color: #5C1A1A;
-    font-weight: 500;
-  }
-
-  /* Competitive Advantages Footer */
-  .advantages {
-    background: var(--ink);
+  .ctrl-btn.active {
+    background: var(--cobalt);
     color: #FFFFFF;
-    padding: 12px 16px 13px;
   }
 
-  .adv-header {
+  .ctrl-btn[data-view="today"].active {
+    background: var(--signal);
+    color: #FFFFFF;
+  }
+
+  .hero-brief {
+    margin-top: 16px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    grid-template-columns: 1.05fr 1.1fr 1.2fr;
+    gap: 22px;
+  }
+
+  .brief-item dt {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #7BB0FF;
+    margin-bottom: 3px;
+  }
+
+  .brief-item dd {
+    font-size: 13px;
+    color: #E2E8F0;
+    line-height: 1.4;
+  }
+
+  /* ========================================================= */
+  /* HERO VISUAL CENTERPIECE: SVG SHIFT ROUTE & SENTIMENT ARC  */
+  /* ========================================================= */
+  .arc-band {
+    background: var(--surface);
+    border-bottom: 1.5px solid var(--rule);
+    padding: 16px 28px 12px;
+  }
+
+  .arc-header {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 8px;
-    margin-bottom: 9px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    gap: 16px;
+    margin-bottom: 6px;
   }
 
-  .adv-header h2 {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 19px;
+  .arc-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 15.5px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--ink);
   }
 
-  .adv-header span {
+  .arc-legend {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .swatch-cobalt {
+    width: 22px;
+    height: 3.5px;
+    background: var(--cobalt);
+    border-radius: 2px;
+  }
+
+  .swatch-signal {
+    width: 22px;
+    height: 0;
+    border-top: 2.5px dashed var(--signal);
+  }
+
+  .arc-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  /* Single orchestrated stroke draw on page load */
+  .velocity-path {
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: drawRoute 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes drawRoute {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .velocity-path {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .today-group,
+  .velocity-group {
+    transition: opacity 220ms ease;
+  }
+
+  body.view-future .today-group { opacity: 0.18; }
+  body.view-compare .today-group { opacity: 0.94; }
+  body.view-today .today-group { opacity: 1; }
+  body.view-today .velocity-group { opacity: 0.24; }
+
+  .station-node { cursor: pointer; }
+  .station-node .ring { transition: stroke-width 150ms ease; }
+  .station-node.is-focused .ring { stroke-width: 4.5; }
+
+  /* ========================================================= */
+  /* OPEN 4-STAGE WAYBILL LEDGER (NO BOXED SAAS CARDS)         */
+  /* ========================================================= */
+  .ledger-wrap {
+    padding: 20px 28px 22px;
+    flex: 1;
+  }
+
+  .stages {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto auto;
+    gap: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .stage {
+    padding: 16px 16px 14px;
+    border-right: 1px solid var(--rule);
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 13px;
+    position: relative;
+    transition: background 150ms ease;
+    cursor: pointer;
+  }
+
+  .stage:first-child { padding-left: 4px; }
+  .stage:last-child { border-right: none; padding-right: 4px; }
+  .stage:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -2px; }
+
+  .stage.is-focused { background: var(--surface); }
+
+  .stage.is-focused::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -2px;
+    height: 4px;
+    background: var(--cobalt);
+  }
+
+  .stage[data-stage="4"].is-focused::before {
+    background: var(--moss);
+  }
+
+  .stage-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .stage-num {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--cobalt);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .stage-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stage-name {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .stage-phase {
+    font-size: 12.2px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .action-block {
+    padding: 9px 11px;
+    background: var(--surface);
+    border-left: 3.5px solid var(--cobalt);
+  }
+
+  .stage.is-focused .action-block {
+    background: var(--cobalt-tint);
+  }
+
+  .field-label {
+    display: block;
+    font-family: "Space Grotesk", sans-serif;
     font-size: 12px;
-    color: #B7C4D6;
+    font-weight: 700;
+    margin-bottom: 3px;
+    color: var(--muted);
+  }
+
+  .field-label.cobalt { color: var(--cobalt); }
+  .field-label.moss { color: var(--moss); }
+  .field-label.signal { color: var(--signal); }
+
+  .action-copy {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .action-arrow {
+    color: var(--cobalt);
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    padding: 0 2px;
+    white-space: nowrap;
+  }
+
+  .field-copy {
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.42;
+  }
+
+  .evidence {
+    display: block;
+    margin-top: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .replaced {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--rule);
+    transition: background 180ms ease, padding 180ms ease, border-color 180ms ease;
+  }
+
+  body.view-today .replaced {
+    background: var(--signal-tint);
+    padding: 9px 10px;
+    border-top: 2px solid var(--signal);
+  }
+
+  .replaced-copy {
+    font-size: 12.2px;
+    color: #6E1C16;
+    line-height: 1.38;
     font-weight: 500;
   }
 
-  .adv-grid {
+  /* ========================================================= */
+  /* 3 COMPETITIVE ADVANTAGES — ASYMMETRIC DARK TARMAC FOOTER  */
+  /* ========================================================= */
+  .moat {
+    background: var(--asphalt);
+    color: #F8FAFC;
+    padding: 19px 32px 22px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    grid-template-columns: 230px 1fr;
+    gap: 28px;
+    align-items: start;
   }
 
-  .adv-item {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding-right: 12px;
-    border-right: 1px solid rgba(255, 255, 255, 0.14);
-  }
-
-  .adv-item:last-child {
-    border-right: none;
-    padding-right: 0;
-  }
-
-  .adv-title {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 16px;
+  .moat-intro h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 20px;
     font-weight: 700;
-    color: #8FC0FF;
+    line-height: 1.14;
+    color: #FFFFFF;
   }
 
-  .adv-desc {
-    font-size: 12.5px;
-    color: #E6ECF2;
+  .moat-intro p {
+    margin-top: 6px;
+    font-size: 12.8px;
+    color: #9EB0C7;
+    line-height: 1.42;
   }
 
-  /* Mobile only */
+  .moat-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .moat-item {
+    border-top: 2.5px solid var(--moss);
+    padding-top: 10px;
+  }
+
+  .moat-item h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 5px;
+  }
+
+  .moat-item p {
+    font-size: 12.8px;
+    color: #CBD5E1;
+    line-height: 1.44;
+  }
+
+  /* ========================================================= */
+  /* RESPONSIVE BREAKPOINTS                                    */
+  /* ========================================================= */
+  @media (max-width: 980px) {
+    .hero { padding: 18px 20px 16px; }
+    .arc-band { padding: 12px 18px 10px; }
+    .ledger-wrap { padding: 14px 18px 18px; }
+    .stage { padding: 14px 11px 12px; gap: 10px; }
+    .stage-num { font-size: 27px; }
+    .stage-name { font-size: 15px; }
+    .action-copy, .field-copy { font-size: 12.2px; }
+    .moat {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 16px 20px 18px;
+    }
+  }
+
   @media (max-width: 680px) {
-    .brief-strip,
+    .hero-top { flex-direction: column; align-items: flex-start; }
+    .hero-brief,
     .stages,
-    .adv-grid {
+    .moat-list {
       grid-template-columns: 1fr;
     }
-    .rail-bar { display: none; }
-    .brief-cell,
-    .adv-item {
+    .stage {
       border-right: none;
-      padding-right: 0;
-      padding-bottom: 8px;
       border-bottom: 1px solid var(--rule);
+      padding: 16px 4px;
+      display: flex;
+      flex-direction: column;
+      grid-row: auto;
     }
-    .adv-item { border-bottom-color: rgba(255, 255, 255, 0.14); }
-    .brief-cell:last-child,
-    .adv-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .topbar, .adv-header { flex-direction: column; align-items: flex-start; }
+    .stage:last-child { border-bottom: none; }
+    .arc-header { flex-direction: column; align-items: flex-start; gap: 6px; }
   }
 </style>
 </head>
-<body>
-  <main class="sheet">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="title-block">
-        <h1>RouteLogic Velocity — Future-State Driver Journey</h1>
-        <p>How stripping legacy noise and restoring offline sync replaces WhatsApp, screenshots, and paper manifests</p>
+<body class="view-compare">
+  <div class="page">
+
+    <!-- WET-ASPHALT HEADER -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>RouteLogic Velocity: Future-State Driver Journey</h1>
+          <p class="hero-sub">Replacing paper manifests, morning screenshots, and WhatsApp workarounds across a 40+ stop delivery shift.</p>
+        </div>
+        <div class="controls" role="group" aria-label="Journey comparison mode">
+          <button class="ctrl-btn active" data-view="compare" type="button">Compare both</button>
+          <button class="ctrl-btn" data-view="future" type="button">Velocity only</button>
+          <button class="ctrl-btn" data-view="today" type="button">Today's workarounds</button>
+        </div>
       </div>
-      <div class="mode-switch" role="group" aria-label="View mode">
-        <button class="mode-btn active" data-mode="future" type="button">Future state</button>
-        <button class="mode-btn" data-mode="compare" type="button">Highlight hacks replaced</button>
-      </div>
+
+      <dl class="hero-brief">
+        <div class="brief-item">
+          <dt>Primary persona</dt>
+          <dd>Frontline delivery driver completing 40+ stops per shift on Android mobile devices.</dd>
+        </div>
+        <div class="brief-item">
+          <dt>Strategy: strip and accelerate</dt>
+          <dd>Cut 95% of legacy UI noise and fix offline sync so RouteLogic beats manual hacks on speed.</dd>
+        </div>
+        <div class="brief-item">
+          <dt>Value proposition</dt>
+          <dd>One-handed, crash-safe shift execution for drivers while preserving enterprise reporting for buyers.</dd>
+        </div>
+      </dl>
     </header>
 
-    <!-- Persona & Strategy Context -->
-    <section class="brief-strip" aria-label="Persona and strategy">
-      <div class="brief-cell">
-        <span class="brief-key">Primary persona</span>
-        <span class="brief-val">Frontline delivery driver running 40+ stops per shift on Android mobile devices.</span>
+    <!-- VISUAL CENTERPIECE: SVG SHIFT ROUTE & DRIVER SENTIMENT ARC -->
+    <section class="arc-band" aria-label="Shift elevation and driver sentiment comparison">
+      <div class="arc-header">
+        <span class="arc-title">Driver confidence across a 40+ stop shift</span>
+        <div class="arc-legend">
+          <span class="legend-item"><span class="swatch-cobalt"></span>RouteLogic Velocity</span>
+          <span class="legend-item"><span class="swatch-signal"></span>Today's workarounds</span>
+        </div>
       </div>
-      <div class="brief-cell">
-        <span class="brief-key">Strategy — Strip and accelerate</span>
-        <span class="brief-val">Surface the 5% daily workflow and fix core reliability so RouteLogic beats manual hacks on speed.</span>
-      </div>
-      <div class="brief-cell">
-        <span class="brief-key">Value proposition</span>
-        <span class="brief-val">One-handed, offline-resilient execution for drivers while keeping enterprise reporting intact for buyers.</span>
-      </div>
+
+      <svg class="arc-svg" viewBox="0 0 1320 256" role="img" aria-label="Comparison curve showing rising driver confidence in RouteLogic Velocity versus sharp drops in today's manual workaround">
+        <defs>
+          <linearGradient id="gapFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0B5FFF" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#D92D20" stop-opacity="0.06" />
+          </linearGradient>
+        </defs>
+
+        <!-- Horizontal elevation guides -->
+        <line x1="88" y1="42" x2="1290" y2="42" stroke="#E5E9F0" stroke-width="1" />
+        <line x1="88" y1="126" x2="1290" y2="126" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4" />
+        <line x1="88" y1="210" x2="1290" y2="210" stroke="#E5E9F0" stroke-width="1" />
+
+        <!-- Y-axis state anchors -->
+        <text x="76" y="47" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="#0D7A5F">In flow</text>
+        <text x="76" y="131" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600" fill="#64748B">Neutral</text>
+        <text x="76" y="215" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="#D92D20">Abandons</text>
+
+        <!-- Vertical station drop lines aligned to 4 ledger columns -->
+        <line x1="190" y1="28" x2="190" y2="232" stroke="#E5E9F0" stroke-width="1" />
+        <line x1="510" y1="28" x2="510" y2="232" stroke="#E5E9F0" stroke-width="1" />
+        <line x1="830" y1="28" x2="830" y2="232" stroke="#E5E9F0" stroke-width="1" />
+        <line x1="1150" y1="28" x2="1150" y2="232" stroke="#E5E9F0" stroke-width="1" />
+
+        <!-- Shaded opportunity gap closed between Future & Today -->
+        <path class="today-group"
+              d="M 190 92 C 300 86, 400 78, 510 72 C 620 66, 720 56, 830 50 C 940 44, 1040 40, 1150 36
+                 L 1150 220 C 1040 224, 940 214, 830 212 C 720 210, 620 182, 510 176 C 400 170, 300 156, 190 152 Z"
+              fill="url(#gapFill)" />
+
+        <!-- TODAY'S BROKEN STATUS-QUO CURVE (Dashed Crimson) -->
+        <g class="today-group">
+          <path d="M 190 152 C 300 156, 400 170, 510 176 C 620 182, 720 210, 830 212 C 940 214, 1040 224, 1150 220"
+                fill="none" stroke="#D92D20" stroke-width="2.8" stroke-dasharray="8 6" stroke-linecap="round" />
+
+          <circle cx="190" cy="152" r="5" fill="#FFFFFF" stroke="#D92D20" stroke-width="2.5" />
+          <text x="190" y="175" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600" fill="#B42318">Paper backup &amp; screenshots</text>
+
+          <circle cx="510" cy="176" r="5" fill="#FFFFFF" stroke="#D92D20" stroke-width="2.5" />
+          <text x="510" y="199" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600" fill="#B42318">8–15 min lag forces WhatsApp</text>
+
+          <circle cx="830" cy="212" r="5" fill="#FFFFFF" stroke="#D92D20" stroke-width="2.5" />
+          <text x="830" y="236" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600" fill="#B42318">3 screens in rain + ~35% POD fail</text>
+
+          <circle cx="1150" cy="220" r="5" fill="#FFFFFF" stroke="#D92D20" stroke-width="2.5" />
+          <text x="1150" y="244" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600" fill="#B42318">&gt;40-stop crash + 20m phone call</text>
+        </g>
+
+        <!-- FUTURE-STATE VELOCITY CURVE (Bold Cobalt) -->
+        <g class="velocity-group">
+          <path class="velocity-path"
+                d="M 190 92 C 300 86, 400 78, 510 72 C 620 66, 720 56, 830 50 C 940 44, 1040 40, 1150 36"
+                fill="none" stroke="#0B5FFF" stroke-width="4.5" stroke-linecap="round" />
+
+          <g class="station-node" data-stage="1">
+            <circle class="ring" cx="190" cy="92" r="17" fill="#0B5FFF" stroke="#FFFFFF" stroke-width="3.5" />
+            <text x="190" y="97.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">1</text>
+            <text x="190" y="64" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Calm &amp; cached</text>
+          </g>
+
+          <g class="station-node" data-stage="2">
+            <circle class="ring" cx="510" cy="72" r="17" fill="#0B5FFF" stroke="#FFFFFF" stroke-width="3.5" />
+            <text x="510" y="77.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">2</text>
+            <text x="510" y="44" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Focused &amp; live</text>
+          </g>
+
+          <g class="station-node" data-stage="3">
+            <circle class="ring" cx="830" cy="50" r="17" fill="#0B5FFF" stroke="#FFFFFF" stroke-width="3.5" />
+            <text x="830" y="55.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">3</text>
+            <text x="830" y="22" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#0F172A">One-handed speed</text>
+          </g>
+
+          <g class="station-node" data-stage="4">
+            <circle class="ring" cx="1150" cy="36" r="17" fill="#0D7A5F" stroke="#FFFFFF" stroke-width="3.5" />
+            <text x="1150" y="41.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">4</text>
+            <text x="1150" y="12" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#0D7A5F">Done on time</text>
+          </g>
+        </g>
+      </svg>
     </section>
 
-    <!-- 4-Stage Visual Timeline -->
-    <section class="timeline-wrap" aria-label="Four-stage future-state journey">
-      <div class="rail-bar" aria-hidden="true">
-        <div class="rail-stop"><span class="stop-num">1</span><span class="stop-tag">Depot launch</span></div>
-        <div class="rail-stop"><span class="stop-num">2</span><span class="stop-tag">On the road</span></div>
-        <div class="rail-stop"><span class="stop-num">3</span><span class="stop-tag">At the doorstep</span></div>
-        <div class="rail-stop"><span class="stop-num">4</span><span class="stop-tag">Shift close</span></div>
-      </div>
-
-      <ol class="stages" style="list-style: none;">
-        <!-- Stage 1 -->
-        <li class="stage">
+    <!-- OPEN 4-STAGE WAYBILL LEDGER -->
+    <main class="ledger-wrap">
+      <ol class="stages">
+        <li class="stage" data-stage="1" tabindex="0">
           <div class="stage-head">
-            <h2 class="stage-name">1. Shift Start — Depot Launch</h2>
-          </div>
-          <div class="stage-body">
-            <div class="slot">
-              <span class="slot-label action">User action and benefit</span>
-              <div class="action-box">Tap pinned Start Route once <span class="arrow-op">-&gt;</span> Full 40+ stop manifest caches offline automatically.</div>
-            </div>
-            <div class="slot">
-              <span class="slot-label state">Internal state</span>
-              <p class="slot-text">Calm and prepared — trusts the phone will hold the entire route through dead zones.</p>
-            </div>
-            <div class="slot">
-              <span class="slot-label pain">Pain point addressed</span>
-              <p class="slot-text">Surfaces Start Route from buried menus and prevents blank offline stop lists.</p>
-              <span class="evidence-ref">Fixes BUG-2079, BUG-2050 (UXR-06, UXR-11, UXR-12)</span>
+            <span class="stage-num">1</span>
+            <div class="stage-title-group">
+              <h2 class="stage-name">Shift Start</h2>
+              <span class="stage-phase">Depot launch on Wi-Fi</span>
             </div>
           </div>
-          <div class="before-band">
-            <div class="before-label">Manual workaround replaced</div>
-            <p class="before-text">Printing paper backup manifests (5 of 7 drivers) and screenshotting every morning stop on depot Wi-Fi.</p>
+
+          <div class="action-block">
+            <span class="field-label cobalt">User action and benefit</span>
+            <p class="action-copy">Tap pinned Start Route once <span class="action-arrow">-&gt;</span> Full 40+ stop manifest caches offline automatically.</p>
+          </div>
+
+          <div>
+            <span class="field-label moss">Internal state</span>
+            <p class="field-copy">Calm and prepared — trusts the route will hold through tunnels and dead zones.</p>
+          </div>
+
+          <div>
+            <span class="field-label signal">Pain point addressed</span>
+            <p class="field-copy">Pulls Start Route out of nested menus and eliminates blank offline route screens.</p>
+            <span class="evidence">BUG-2079, BUG-2050, UXR-06, UXR-11, UXR-12</span>
+          </div>
+
+          <div class="replaced">
+            <span class="field-label signal">Replaces today's hack</span>
+            <p class="replaced-copy">Printing paper backup manifests (5 of 7 drivers) and screenshotting every morning stop.</p>
           </div>
         </li>
 
-        <!-- Stage 2 -->
-        <li class="stage">
+        <li class="stage" data-stage="2" tabindex="0">
           <div class="stage-head">
-            <h2 class="stage-name">2. En Route — Live Reroutes</h2>
-          </div>
-          <div class="stage-body">
-            <div class="slot">
-              <span class="slot-label action">User action and benefit</span>
-              <div class="action-box">Accept instant push reroute in one tap <span class="arrow-op">-&gt;</span> Route updates with saved dock overrides.</div>
-            </div>
-            <div class="slot">
-              <span class="slot-label state">Internal state</span>
-              <p class="slot-text">Focused and synced — stays eyes-on-road without checking chat threads between stops.</p>
-            </div>
-            <div class="slot">
-              <span class="slot-label pain">Pain point addressed</span>
-              <p class="slot-text">Eliminates 8–15 minute reassignment lag and remembers closed roads and loading docks.</p>
-              <span class="evidence-ref">Fixes BUG-2044, BUG-2068 (UXR-02, UXR-05)</span>
+            <span class="stage-num">2</span>
+            <div class="stage-title-group">
+              <h2 class="stage-name">En Route</h2>
+              <span class="stage-phase">Live navigation and reroutes</span>
             </div>
           </div>
-          <div class="before-band">
-            <div class="before-label">Manual workaround replaced</div>
-            <p class="before-text">Running a WhatsApp group as "the real system" and mentally overriding broken dock directions daily.</p>
+
+          <div class="action-block">
+            <span class="field-label cobalt">User action and benefit</span>
+            <p class="action-copy">Accept instant push reroute in one tap <span class="action-arrow">-&gt;</span> Route updates with saved dock overrides.</p>
+          </div>
+
+          <div>
+            <span class="field-label moss">Internal state</span>
+            <p class="field-copy">Focused and synced — keeps eyes on the road instead of checking chat threads.</p>
+          </div>
+
+          <div>
+            <span class="field-label signal">Pain point addressed</span>
+            <p class="field-copy">Kills 8–15 minute reassignment lag and preserves local closed-road and dock overrides.</p>
+            <span class="evidence">BUG-2044, BUG-2068, UXR-02, UXR-05</span>
+          </div>
+
+          <div class="replaced">
+            <span class="field-label signal">Replaces today's hack</span>
+            <p class="replaced-copy">Treating a WhatsApp group as "the real system" and mentally overriding broken directions daily.</p>
           </div>
         </li>
 
-        <!-- Stage 3 -->
-        <li class="stage">
+        <li class="stage" data-stage="3" tabindex="0">
           <div class="stage-head">
-            <h2 class="stage-name">3. Doorstep — One-Handed Proof</h2>
-          </div>
-          <div class="stage-body">
-            <div class="slot">
-              <span class="slot-label action">User action and benefit</span>
-              <div class="action-box">Tap Mark Delivered and snap POD <span class="arrow-op">-&gt;</span> Instant receipt confirms while photo retries in background.</div>
-            </div>
-            <div class="slot">
-              <span class="slot-label state">Internal state</span>
-              <p class="slot-text">Confident and fast — finishes doorstep handoff one-handed in seconds, even in rain.</p>
-            </div>
-            <div class="slot">
-              <span class="slot-label pain">Pain point addressed</span>
-              <p class="slot-text">Replaces 3-screen confirmation clicks and stops ~35% silent POD photo upload failures.</p>
-              <span class="evidence-ref">Fixes BUG-2055, BUG-2061 (UXR-01, UXR-07)</span>
+            <span class="stage-num">3</span>
+            <div class="stage-title-group">
+              <h2 class="stage-name">Doorstep Delivery</h2>
+              <span class="stage-phase">One-handed proof of delivery</span>
             </div>
           </div>
-          <div class="before-band">
-            <div class="before-label">Manual workaround replaced</div>
-            <p class="before-text">Texting dispatchers from the doorstep in the rain and retaking failed POD photos three times.</p>
+
+          <div class="action-block">
+            <span class="field-label cobalt">User action and benefit</span>
+            <p class="action-copy">Tap Mark Delivered and snap POD <span class="action-arrow">-&gt;</span> Instant receipt confirms while photo retries in background.</p>
+          </div>
+
+          <div>
+            <span class="field-label moss">Internal state</span>
+            <p class="field-copy">Confident and fast — clears every doorstep in seconds, even holding a parcel in heavy rain.</p>
+          </div>
+
+          <div>
+            <span class="field-label signal">Pain point addressed</span>
+            <p class="field-copy">Eliminates 3-screen delivery taps and ~35% silent POD upload failures forcing 3x retakes.</p>
+            <span class="evidence">BUG-2055, BUG-2061, UXR-01, UXR-07</span>
+          </div>
+
+          <div class="replaced">
+            <span class="field-label signal">Replaces today's hack</span>
+            <p class="replaced-copy">Texting dispatchers from the doorstep in the rain and retaking failed POD photos repeatedly.</p>
           </div>
         </li>
 
-        <!-- Stage 4 -->
-        <li class="stage">
+        <li class="stage" data-stage="4" tabindex="0">
           <div class="stage-head">
-            <h2 class="stage-name">4. Shift Close — Verified Handoff</h2>
-          </div>
-          <div class="stage-body">
-            <div class="slot">
-              <span class="slot-label action">User action and benefit</span>
-              <div class="action-box">Finish final stop on crash-safe app <span class="arrow-op">-&gt;</span> Dispatch board and enterprise reports update live.</div>
-            </div>
-            <div class="slot">
-              <span class="slot-label state">Internal state</span>
-              <p class="slot-text">Relieved and done — clocks out on time with zero end-of-day reconciliation calls.</p>
-            </div>
-            <div class="slot">
-              <span class="slot-label pain">Pain point addressed</span>
-              <p class="slot-text">Stops mid-route Android crashes past 40 stops and 20–60 minute dispatch board lag.</p>
-              <span class="evidence-ref">Fixes BUG-2031, BUG-2072 (UXR-03, UXR-09, UXR-10)</span>
+            <span class="stage-num" style="color: var(--moss);">4</span>
+            <div class="stage-title-group">
+              <h2 class="stage-name">Shift Close</h2>
+              <span class="stage-phase">Crash-safe verified handoff</span>
             </div>
           </div>
-          <div class="before-band">
-            <div class="before-label">Manual workaround replaced</div>
-            <p class="before-text">20-minute phone calls to reconstruct lost stops and stale dispatch boards that threaten renewals.</p>
+
+          <div class="action-block" style="border-left-color: var(--moss);">
+            <span class="field-label moss">User action and benefit</span>
+            <p class="action-copy">Finish final stop on crash-safe app <span class="action-arrow" style="color: var(--moss);">-&gt;</span> Dispatch board and enterprise reports update live.</p>
+          </div>
+
+          <div>
+            <span class="field-label moss">Internal state</span>
+            <p class="field-copy">Relieved and done — clocks out on time with zero end-of-day reconciliation calls.</p>
+          </div>
+
+          <div>
+            <span class="field-label signal">Pain point addressed</span>
+            <p class="field-copy">Stops mid-route Android crashes past 40 stops and 20–60 minute dispatch board lag.</p>
+            <span class="evidence">BUG-2031, BUG-2072, UXR-03, UXR-09, UXR-10</span>
+          </div>
+
+          <div class="replaced">
+            <span class="field-label signal">Replaces today's hack</span>
+            <p class="replaced-copy">20-minute phone calls to reconstruct lost stops and stale boards putting renewals at risk.</p>
           </div>
         </li>
       </ol>
-    </section>
+    </main>
 
-    <!-- 3 Competitive Advantages -->
-    <section class="advantages" aria-label="Three competitive advantages over manual workarounds">
-      <div class="adv-header">
-        <h2>3 Competitive Advantages Over Paper, Screenshots, and WhatsApp</h2>
-        <span>Why RouteLogic Velocity wins frontline adoption without sacrificing enterprise renewals</span>
+    <!-- 3 COMPETITIVE ADVANTAGES -->
+    <footer class="moat" aria-label="Three competitive advantages over manual workarounds">
+      <div class="moat-intro">
+        <h2>3 competitive advantages over the status quo</h2>
+        <p>Why Velocity wins drivers off WhatsApp and paper while defending enterprise renewals.</p>
       </div>
-      <div class="adv-grid">
-        <div class="adv-item">
-          <div class="adv-title">1. Zero double-entry, live audit proof</div>
-          <p class="adv-desc">One doorstep tap updates dispatchers and enterprise compliance reports automatically — WhatsApp texts and paper lists require manual re-keying and leave audit gaps.</p>
+      <div class="moat-list">
+        <div class="moat-item">
+          <h3>Zero double-entry, live audit proof</h3>
+          <p>One doorstep tap updates dispatchers and enterprise compliance reports automatically — WhatsApp and paper require manual re-keying and leave audit gaps.</p>
         </div>
-        <div class="adv-item">
-          <div class="adv-title">2. Offline resilience past 40 stops</div>
-          <p class="adv-desc">Crash-safe local stop caching and background POD retries survive tunnels and dead zones — morning phone screenshots go stale the instant a dispatcher reroutes a stop.</p>
+        <div class="moat-item">
+          <h3>Offline resilience past 40 stops</h3>
+          <p>Crash-safe local route caching and background POD retries survive dead zones — morning phone screenshots go stale the instant a dispatcher reroutes a stop.</p>
         </div>
-        <div class="adv-item">
-          <div class="adv-title">3. Frontline speed paired with buyer depth</div>
-          <p class="adv-desc">Drivers only see the 5% daily workflow while ops managers keep the deep admin reporting buyers renew for — neither WhatsApp nor leaner rivals deliver both.</p>
+        <div class="moat-item">
+          <h3>Frontline speed plus buyer depth</h3>
+          <p>Drivers see only the 5% daily workflow while ops managers keep the reporting suite buyers renew for — neither WhatsApp nor leaner rivals deliver both.</p>
         </div>
       </div>
-    </section>
-  </main>
+    </footer>
+
+  </div>
 
   <script>
-    const buttons = document.querySelectorAll('.mode-btn');
-    buttons.forEach(btn => {
+    const ctrlBtns = document.querySelectorAll('.ctrl-btn');
+    const stages = document.querySelectorAll('.stage');
+    const nodes = document.querySelectorAll('.station-node');
+
+    ctrlBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
+        ctrlBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        document.body.classList.toggle('compare-mode', btn.dataset.mode === 'compare');
+        document.body.className = 'view-' + btn.dataset.view;
       });
+    });
+
+    function focusStage(num) {
+      stages.forEach(s => s.classList.toggle('is-focused', s.dataset.stage === num));
+      nodes.forEach(n => n.classList.toggle('is-focused', n.dataset.stage === num));
+    }
+
+    function clearFocus() {
+      stages.forEach(s => s.classList.remove('is-focused'));
+      nodes.forEach(n => n.classList.remove('is-focused'));
+    }
+
+    stages.forEach(stage => {
+      stage.addEventListener('mouseenter', () => focusStage(stage.dataset.stage));
+      stage.addEventListener('focus', () => focusStage(stage.dataset.stage));
+      stage.addEventListener('mouseleave', clearFocus);
+      stage.addEventListener('blur', clearFocus);
+    });
+
+    nodes.forEach(node => {
+      node.addEventListener('mouseenter', () => focusStage(node.dataset.stage));
+      node.addEventListener('click', () => focusStage(node.dataset.stage));
+      node.addEventListener('mouseleave', clearFocus);
     });
   </script>
 </body>
