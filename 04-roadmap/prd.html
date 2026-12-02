@@ -15,19 +15,25 @@
     --spruce: #0E3B2C;
     --spruce-mid: #164C3A;
     --spruce-line: #235D49;
-    --spruce-muted: #98B8AC;
+    --spruce-border-hover: #3D8068;
+    --spruce-muted: #B6D6C9;
+    --spruce-ink: #E2EFE9;
+    --spruce-copy: #DCECE5;
+    --spruce-note: #C4DDD2;
+    --spruce-rule-dim: #7E9F93;
+    --spruce-soft: #E3F1EA;
     --hivis: #C8F169;
     --hivis-hover: #D5F684;
     --ink: #1B231F;
     --ink-2: #44504A;
-    --muted: #627069;
+    --muted: #58665F;
     --rule: #DAD7CE;
     --rule-strong: #C2BEB3;
 
     --vermilion: #C8281D;
     --vermilion-soft: #FDF2F1;
     --vermilion-rule: #F2C4BF;
-    --ochre: #B95B00;
+    --ochre: #8F4400;
     --ochre-soft: #FEF6EA;
     --ochre-rule: #F0CFA3;
     --clear: #126E47;
@@ -53,21 +59,32 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  ::selection { background: var(--hivis); color: var(--spruce); }
+  input { caret-color: var(--spruce); }
   button, input { font-family: inherit; }
   .tabnum { font-variant-numeric: tabular-nums; }
   .disp { font-family: 'Bricolage Grotesque', sans-serif; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
   a { color: var(--spruce); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { color: var(--clear); }
 
   :focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 2px; }
   .spruce-zone :focus-visible { outline-color: var(--hivis); }
 
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .anav-link, .btn-print, .btn-hivis, .btn-hivis-lg, .btn-ghost-light, .toc-list a, .filter-btn { transition: none; }
+  }
+
   /* ==================== TOP APPLICATION BAR ==================== */
   .topbar {
     background: var(--spruce);
     color: #FFFFFF;
     min-height: 56px;
-    padding: 0 32px;
+    padding-inline: 32px;
     display: flex; align-items: center; justify-content: space-between; gap: 20px;
     border-bottom: 1px solid var(--spruce-line);
     position: sticky; top: 0; z-index: 40;
@@ -87,7 +104,7 @@
   .brand-sub {
     font-family: 'DM Sans', sans-serif;
     font-size: 13px; font-weight: 500; color: var(--spruce-muted);
-    padding-left: 11px; border-left: 1px solid var(--spruce-line);
+    padding-inline-start: 11px; border-inline-start: 1px solid var(--spruce-line);
   }
 
   .artifact-nav {
@@ -95,9 +112,11 @@
     font-size: 13.5px;
   }
   .anav-link {
+    display: inline-flex; align-items: center;
     color: var(--spruce-muted);
     text-decoration: none;
-    padding: 6px 12px;
+    padding: 8px 13px;
+    min-height: 40px;
     border-radius: var(--r-sm);
     font-weight: 500;
     transition: background .15s, color .15s;
@@ -114,21 +133,22 @@
   }
   .btn-print {
     background: transparent;
-    color: #E2EFE9;
+    color: var(--spruce-ink);
     border: 1px solid var(--spruce-line);
     border-radius: var(--r-sm);
-    padding: 6px 12px;
+    padding: 8px 14px;
+    min-height: 38px;
     font-size: 13px; font-weight: 600;
     cursor: pointer;
     transition: background .15s, border-color .15s;
   }
-  .btn-print:hover { background: var(--spruce-mid); border-color: #387962; color: #FFFFFF; }
+  .btn-print:hover { background: var(--spruce-mid); border-color: var(--spruce-border-hover); color: #FFFFFF; }
 
   .btn-hivis {
     display: inline-flex; align-items: center; gap: 7px;
     background: var(--hivis); color: var(--spruce);
     border: none; border-radius: var(--r-sm);
-    padding: 7px 14px;
+    padding: 8px 15px; min-height: 40px;
     font-size: 13.5px; font-weight: 700;
     text-decoration: none; cursor: pointer;
     transition: background .15s;
@@ -172,7 +192,7 @@
   .masthead-lead {
     font-size: 17px;
     line-height: 1.55;
-    color: #DCECE5;
+    color: var(--spruce-copy);
     max-width: 68ch;
     margin: 0 0 28px;
   }
@@ -185,7 +205,7 @@
     display: inline-flex; align-items: center; gap: 8px;
     background: var(--hivis); color: var(--spruce);
     border: none; border-radius: var(--r-sm);
-    padding: 11px 20px;
+    padding: 11px 20px; min-height: 44px;
     font-size: 14.5px; font-weight: 700;
     text-decoration: none; cursor: pointer;
     transition: background .15s;
@@ -196,12 +216,12 @@
     display: inline-flex; align-items: center; gap: 8px;
     background: transparent; color: #FFFFFF;
     border: 1px solid var(--spruce-line); border-radius: var(--r-sm);
-    padding: 10px 18px;
+    padding: 10px 18px; min-height: 44px;
     font-size: 14px; font-weight: 600;
     text-decoration: none; cursor: pointer;
     transition: background .15s, border-color .15s;
   }
-  .btn-ghost-light:hover { background: var(--spruce-mid); border-color: #3D8068; color: #FFFFFF; }
+  .btn-ghost-light:hover { background: var(--spruce-mid); border-color: var(--spruce-border-hover); color: #FFFFFF; }
 
   /* Integrated Outcome Ledger (hairline columns, zero floating cards) */
   .outcome-ledger {
@@ -212,10 +232,10 @@
     gap: 24px;
   }
   .ol-item {
-    border-left: 2px solid var(--spruce-line);
-    padding-left: 16px;
+    border-inline-start: 2px solid var(--spruce-line);
+    padding-inline-start: 16px;
   }
-  .ol-item.primary { border-left-color: var(--hivis); }
+  .ol-item.primary { border-inline-start-color: var(--hivis); }
   .ol-label {
     font-size: 13px; color: var(--spruce-muted); font-weight: 500;
     margin-bottom: 4px;
@@ -228,7 +248,7 @@
   }
   .ol-item.primary .ol-val { color: var(--hivis); }
   .ol-note {
-    font-size: 12.5px; color: #B8D2C7; margin-top: 4px; line-height: 1.4;
+    font-size: 12.5px; color: var(--spruce-note); margin-top: 4px; line-height: 1.4;
   }
 
   /* ==================== TWO-COLUMN EDITORIAL SHELL ==================== */
@@ -242,7 +262,7 @@
     align-items: start;
   }
 
-  /* Sticky Left Rail */
+  /* Sticky Left Rail (clean active fill — zero side-tab border on rounded box) */
   .toc {
     position: sticky;
     top: 84px;
@@ -255,24 +275,22 @@
   }
   .toc-list {
     list-style: none; margin: 0; padding: 0;
-    display: flex; flex-direction: column; gap: 2px;
+    display: flex; flex-direction: column; gap: 3px;
   }
   .toc-list a {
-    display: flex; align-items: baseline; gap: 10px;
-    padding: 6px 10px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 11px; min-height: 38px;
     border-radius: var(--r-sm);
     text-decoration: none;
     color: var(--ink-2);
     font-size: 13.5px; font-weight: 500;
-    border-left: 2px solid transparent;
-    transition: background .12s, color .12s, border-color .12s;
+    transition: background .12s, color .12s;
   }
   .toc-list a:hover { background: var(--limestone); color: var(--ink); }
   .toc-list a.active {
-    background: var(--limestone);
+    background: var(--spruce-soft);
     color: var(--spruce);
     font-weight: 700;
-    border-left-color: var(--spruce);
   }
   .toc-num {
     font-variant-numeric: tabular-nums;
@@ -328,7 +346,8 @@
     color: var(--ink);
   }
   .sec-sub {
-    margin: -10px 0 22px 36px;
+    margin: -10px 0 22px;
+    margin-inline-start: 36px;
     color: var(--muted);
     font-size: 14.5px;
     max-width: 64ch;
@@ -340,7 +359,7 @@
   /* Vision & Press Release Editorial Block */
   .vision-block {
     background: var(--limestone);
-    border-left: 4px solid var(--spruce);
+    border-inline-start: 4px solid var(--spruce);
     padding: 20px 24px;
     margin-bottom: 24px;
   }
@@ -379,11 +398,12 @@
     border-bottom: 1px solid var(--rule);
   }
   .p-cell {
-    padding: 14px 16px 14px 0;
+    padding: 14px 0;
+    padding-inline-end: 16px;
   }
   .p-cell + .p-cell {
-    padding-left: 16px;
-    border-left: 1px solid var(--rule);
+    padding-inline-start: 16px;
+    border-inline-start: 1px solid var(--rule);
   }
   .p-cell-k { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
   .p-cell-v { font-size: 14px; color: var(--ink); font-weight: 600; line-height: 1.4; }
@@ -398,7 +418,7 @@
     color: var(--ink-2);
     border: 1px solid var(--rule);
     border-radius: var(--r-sm);
-    padding: 6px 12px;
+    padding: 8px 14px; min-height: 40px;
     font-size: 13px; font-weight: 600;
     cursor: pointer;
     transition: background .12s, color .12s, border-color .12s;
@@ -428,9 +448,11 @@
     font-size: 17px; font-weight: 700; color: var(--ink);
   }
   .mg-tag {
-    font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: var(--r-sm);
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: var(--r-sm);
   }
-  .tag-must { background: #E3F1EA; color: var(--spruce); }
+  .st-ico { width: 10px; height: 10px; flex-shrink: 0; display: inline-block; }
+  .tag-must { background: var(--spruce-soft); color: var(--spruce); }
   .tag-should { background: var(--clear-soft); color: var(--clear); }
   .tag-could { background: var(--limestone); color: var(--ink-2); }
   .tag-wont { background: var(--vermilion-soft); color: var(--vermilion); }
@@ -457,7 +479,7 @@
     margin-top: 8px;
   }
   .spec-table th {
-    text-align: left;
+    text-align: start;
     font-weight: 700; font-size: 12.5px; color: var(--ink-2);
     background: var(--limestone);
     padding: 10px 14px;
@@ -471,11 +493,12 @@
   }
   .spec-table tbody tr:last-child td { border-bottom-color: var(--rule-strong); }
   .metric-kind {
-    display: inline-block; font-size: 12px; font-weight: 700;
-    padding: 2px 8px; border-radius: var(--r-sm);
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700;
+    padding: 3px 9px; border-radius: var(--r-sm);
   }
-  .mk-primary { background: #E3F1EA; color: var(--spruce); }
-  .mk-guard { background: var(--ochre-soft); color: var(--ochre); }
+  .mk-primary { background: var(--spruce-soft); color: var(--spruce); }
+  .mk-guard { background: var(--ochre-soft); color: var(--ochre); border: 1px solid var(--ochre-rule); }
   .delta-num {
     font-weight: 700; color: var(--spruce); font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -527,11 +550,12 @@
     margin-bottom: 28px;
   }
   .sf-step {
-    padding: 18px 18px 20px 0;
+    padding: 18px 0 20px;
+    padding-inline-end: 18px;
   }
   .sf-step + .sf-step {
-    padding-left: 18px;
-    border-left: 1px solid var(--rule);
+    padding-inline-start: 18px;
+    border-inline-start: 1px solid var(--rule);
   }
   .sf-num {
     display: inline-grid; place-items: center;
@@ -559,15 +583,16 @@
   .rule-when { font-weight: 600; color: var(--ink); }
   .rule-then { color: var(--ink-2); }
 
-  /* ==================== EDGE CASES & SAFETY GUARD ==================== */
+  /* ==================== EDGE CASES & SAFETY GUARD (1px border + semantic icon) ==================== */
   .safety-banner {
+    display: flex; gap: 12px; align-items: flex-start;
     background: var(--vermilion-soft);
     border: 1px solid var(--vermilion-rule);
-    border-left: 4px solid var(--vermilion);
     padding: 16px 20px;
     margin-bottom: 22px;
     border-radius: var(--r-sm);
   }
+  .safety-ico { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; color: var(--vermilion); }
   .safety-banner strong { color: var(--vermilion); display: block; margin-bottom: 4px; font-size: 14.5px; }
   .safety-banner p { font-size: 14px; color: var(--ink); margin: 0; }
 
@@ -604,7 +629,7 @@
     margin-top: 8px;
   }
   .rev-intro {
-    font-size: 14.5px; color: #CBE2D8; margin: 0 0 22px; max-width: 64ch;
+    font-size: 14.5px; color: var(--spruce-copy); margin: 0 0 22px; max-width: 64ch;
   }
   .rev-card {
     border-top: 1px solid var(--spruce-line);
@@ -630,12 +655,12 @@
   }
   .rev-before {
     background: rgba(255,255,255,.04);
-    border-left: 2px solid #7E9F93;
-    padding: 10px 14px; color: #C5DBD2;
+    border-inline-start: 2px solid var(--spruce-rule-dim);
+    padding: 10px 14px; color: var(--spruce-copy);
   }
   .rev-after {
     background: rgba(200,241,105,.09);
-    border-left: 2px solid var(--hivis);
+    border-inline-start: 2px solid var(--hivis);
     padding: 10px 14px; color: #FFFFFF;
   }
   .rev-col-lbl {
@@ -675,7 +700,7 @@
     padding: 14px 4px; cursor: pointer; font-size: 14.5px;
   }
   .eval-item input[type="checkbox"] {
-    margin-top: 4px; width: 17px; height: 17px; accent-color: var(--spruce); flex-shrink: 0;
+    margin-top: 2px; width: 20px; height: 20px; accent-color: var(--spruce); flex-shrink: 0;
     cursor: pointer;
   }
   .eval-item.checked span { color: var(--muted); text-decoration: line-through; }
@@ -697,7 +722,7 @@
     display: inline-flex; align-items: center; gap: 8px;
     background: var(--spruce); color: var(--hivis);
     border: none; border-radius: var(--r-sm);
-    padding: 10px 18px;
+    padding: 11px 18px; min-height: 44px;
     font-size: 14px; font-weight: 700; text-decoration: none;
   }
   .btn-spruce:hover { background: var(--spruce-mid); color: var(--hivis); }
@@ -707,13 +732,13 @@
     .shell { grid-template-columns: 1fr; gap: 28px; padding: 28px 20px 64px; }
     .toc { position: static; border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
     .toc-list { flex-direction: row; flex-wrap: wrap; gap: 6px; }
-    .toc-list a { border-left: none; background: var(--limestone); padding: 5px 10px; font-size: 13px; }
+    .toc-list a { background: var(--limestone); padding: 7px 11px; min-height: 40px; font-size: 13px; }
     .toc-list a.active { background: var(--spruce); color: #FFFFFF; }
     .toc-list a.active .toc-num { color: var(--hivis); }
     .toc-meta { display: none; }
     .outcome-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .screen-flow { grid-template-columns: 1fr; }
-    .sf-step + .sf-step { padding-left: 0; border-left: none; border-top: 1px solid var(--rule); }
+    .sf-step + .sf-step { padding-inline-start: 0; border-inline-start: none; border-top: 1px solid var(--rule); }
     .rev-diff { grid-template-columns: 1fr; }
   }
 
@@ -721,11 +746,12 @@
     .topbar { padding: 10px 16px; flex-wrap: wrap; gap: 8px 12px; position: static; }
     .brand-sub { display: none; }
     .artifact-nav { order: 3; width: 100%; padding-top: 4px; border-top: 1px solid var(--spruce-line); }
-    .anav-link { padding: 5px 9px; font-size: 13px; }
+    .anav-link { padding: 8px 10px; min-height: 44px; font-size: 13px; }
+    .filter-btn { min-height: 44px; }
     .masthead-inner { padding: 28px 20px 26px; }
     .outcome-ledger { grid-template-columns: 1fr; gap: 16px; }
     .persona-strip { grid-template-columns: 1fr; }
-    .p-cell + .p-cell { padding-left: 0; border-left: none; border-top: 1px solid var(--rule); }
+    .p-cell + .p-cell { padding-inline-start: 0; border-inline-start: none; border-top: 1px solid var(--rule); }
     .story-row, .fr-row, .rule-row, .edge-row, .ov-row { grid-template-columns: 1fr; gap: 6px; }
     .boundary-pair { grid-template-columns: 1fr; }
     .revisions-shell { padding: 22px 18px; }
@@ -741,7 +767,7 @@
     .masthead-lead, .doc-meta-row, .ol-label, .ol-note { color: #333333 !important; }
     .doc-id-pill { background: #EDF8F2 !important; color: #0E3B2C !important; border-color: #0E3B2C !important; }
     .outcome-ledger { border-top-color: #CCCCCC; }
-    .ol-item { border-left-color: #0E3B2C !important; }
+    .ol-item { border-inline-start-color: var(--spruce) !important; }
     .shell { display: block; padding: 18px 0 0; }
     .doc-body { max-width: 100%; }
     .moscow-group.hidden { display: block !important; }
@@ -892,17 +918,17 @@
       </p>
 
       <div class="moscow-controls" role="group" aria-label="Filter scope by MoSCoW tier">
-        <button type="button" class="filter-btn active" data-filter="all">All tiers (12)</button>
-        <button type="button" class="filter-btn" data-filter="must">Must Have (4)</button>
-        <button type="button" class="filter-btn" data-filter="should">Should Have (3)</button>
-        <button type="button" class="filter-btn" data-filter="could">Could Have (2)</button>
-        <button type="button" class="filter-btn" data-filter="wont">Won&rsquo;t Have (3)</button>
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All tiers (12)</button>
+        <button type="button" class="filter-btn" data-filter="must" aria-pressed="false">Must Have (4)</button>
+        <button type="button" class="filter-btn" data-filter="should" aria-pressed="false">Should Have (3)</button>
+        <button type="button" class="filter-btn" data-filter="could" aria-pressed="false">Could Have (2)</button>
+        <button type="button" class="filter-btn" data-filter="wont" aria-pressed="false">Won&rsquo;t Have (3)</button>
       </div>
 
       <div class="moscow-group" data-tier="must">
         <div class="mg-head">
           <span class="mg-title">Must Have (Pilot Release Gate)</span>
-          <span class="mg-tag tag-must">4 requirements</span>
+          <span class="mg-tag tag-must"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>4 requirements</span>
         </div>
         <ul class="req-list">
           <li class="req-item">
@@ -927,7 +953,7 @@
       <div class="moscow-group" data-tier="should">
         <div class="mg-head">
           <span class="mg-title">Should Have (Fast-Follow / Included in Prototype)</span>
-          <span class="mg-tag tag-should">3 requirements</span>
+          <span class="mg-tag tag-should"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,1 9,5 5,9 1,5" fill="currentColor"/></svg>3 requirements</span>
         </div>
         <ul class="req-list">
           <li class="req-item">
@@ -948,7 +974,7 @@
       <div class="moscow-group" data-tier="could">
         <div class="mg-head">
           <span class="mg-title">Could Have (Post-Pilot Enhancements)</span>
-          <span class="mg-tag tag-could">2 requirements</span>
+          <span class="mg-tag tag-could"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="2.4" y1="7.6" x2="7.6" y2="2.4" stroke="currentColor" stroke-width="1.4"/></svg>2 requirements</span>
         </div>
         <ul class="req-list">
           <li class="req-item">
@@ -965,7 +991,7 @@
       <div class="moscow-group" data-tier="wont">
         <div class="mg-head">
           <span class="mg-title">Won&rsquo;t Have (Explicitly Out of Scope)</span>
-          <span class="mg-tag tag-wont">3 exclusions</span>
+          <span class="mg-tag tag-wont"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>3 exclusions</span>
         </div>
         <ul class="req-list">
           <li class="req-item">
@@ -1003,28 +1029,28 @@
         <tbody>
           <tr>
             <td><strong>Shift handoff completion rate</strong></td>
-            <td><span class="metric-kind mk-primary">Primary</span></td>
+            <td><span class="metric-kind mk-primary"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>Primary</span></td>
             <td class="tabnum">31%</td>
             <td class="delta-num">&ge;65%</td>
             <td>&ge;200 pilot shifts across 3 accounts (4 weeks)</td>
           </tr>
           <tr>
             <td><strong>Median handoff duration</strong></td>
-            <td><span class="metric-kind mk-primary">Primary</span></td>
+            <td><span class="metric-kind mk-primary"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>Primary</span></td>
             <td class="tabnum">11.3 min</td>
             <td class="delta-num">&le;4.5 min</td>
             <td>Timer from handoff start to locked audit seal</td>
           </tr>
           <tr>
             <td><strong>Compliance audit completeness</strong></td>
-            <td><span class="metric-kind mk-guard">Guardrail</span></td>
+            <td><span class="metric-kind mk-guard"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>Guardrail</span></td>
             <td class="tabnum">99.5%</td>
             <td class="delta-num">&ge;99.5%</td>
             <td>Zero unverified B1/POD holds closed verbally</td>
           </tr>
           <tr>
             <td><strong>Manager Financial Reporting CSAT</strong></td>
-            <td><span class="metric-kind mk-guard">Guardrail</span></td>
+            <td><span class="metric-kind mk-guard"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>Guardrail</span></td>
             <td class="tabnum">4.5 / 5.0</td>
             <td class="delta-num">&ge;4.3 / 5.0</td>
             <td>Post-pilot manager survey (protect existing core)</td>
@@ -1165,9 +1191,12 @@
         <h2>Edge Cases, Safety Guard &amp; Technical Scope</h2>
       </div>
 
-      <div class="safety-banner">
-        <strong>Audit Safety Guard (Non-Negotiable)</strong>
-        <p>Unverified B1 cold-chain temperature holds and offline POD holds cannot be marked &ldquo;Resolved before sign-off&rdquo; verbally. Coordinators may only Carry Over to Shift B or Escalate to Depot Ops Lead. All free-text notes and addenda are HTML-escaped to prevent XSS.</p>
+      <div class="safety-banner" role="note" aria-label="Audit Safety Guard">
+        <svg class="safety-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".85" fill="currentColor"/></svg>
+        <div>
+          <strong><span class="sr-only">Warning: </span>Audit Safety Guard (Non-Negotiable)</strong>
+          <p>Unverified B1 cold-chain temperature holds and offline POD holds cannot be marked &ldquo;Resolved before sign-off&rdquo; verbally. Coordinators may only Carry Over to Shift B or Escalate to Depot Ops Lead. All free-text notes and addenda are HTML-escaped to prevent XSS.</p>
+        </div>
       </div>
 
       <div class="edge-grid">
@@ -1342,7 +1371,11 @@
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const f = btn.dataset.filter;
-      filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      filterBtns.forEach(b => {
+        const isOn = b === btn;
+        b.classList.toggle('active', isOn);
+        b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      });
       groups.forEach(g => {
         g.classList.toggle('hidden', f !== 'all' && g.dataset.tier !== f);
       });
