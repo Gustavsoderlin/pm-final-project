@@ -57,12 +57,24 @@ High value is 4 or more. Low effort is 2 or less.
 
 ## PRD snippets
 
-_The key elements of your simplified PRD._
+**Scoped "Now" feature:** **B3 · Shift Handoff Wizard** (Route R2 — Handoffs that happen). Full sprint log in [`04-roadmap/prd-and-prototype.md`](prd-and-prototype.md).
 
-_____
+- **Vision:** Eliminate 11.3-minute manual shift handoffs and WhatsApp workarounds with an exception-only, async 3-step handoff backed by an immutable audit record.
+- **Target & guardrails:** Shift handoff completion **31% → ≥65%** (≥200 pilot shifts); median duration **11.3 min → ≤4.5 min**; compliance audit completeness **≥99.5%**; Manager Financial Reporting CSAT **≥4.3 / 5.0**.
+- **Finalized Must-Haves (4):**
+  1. Auto-populated shift snapshot pulling all 18 routes from live route and B1 compliance feeds (zero re-keying; cleared routes auto-verified and collapsed).
+  2. Exception triage requiring an action note (≥8 chars) and a Carry Over / Escalate decision per critical hold, with an Audit Guard blocking verbal resolution of unverified compliance/POD holds.
+  3. One-way async sign-off pre-selecting the rostered Shift B lead (with off-shift override logging) and locking an immutable timestamped waybill without waiting for Shift B to log in.
+  4. Guided 3-step flow (Dispatch Board → Exception Triage → Signed Handoff Record) with live inline validation, clickable error jump links, and append-only post-sign-off addenda.
+- **Deliberate cuts (Won't):** Live 2-way incoming acceptance/chat (blocks async handover) and AI-written narrative shift summaries (risks hallucinating compliance states).
+- **PRD gaps caught during prototyping:** (1) Removed "Resolved before sign-off" on unverified holds so verbal confirmation cannot bypass compliance; (2) Defined stale-sync (>15 min) behavior — pauses auto-clearance and stamps an immutable warning on the receipt; (3) Locked Screen 1 to "View handoff receipt" post-sign-off and pre-selected the rostered Shift B lead for true 1-click sign-off on 0-exception shifts.
 
 ## Wireframes / prototype
 
-_A visual or interactive model of your proposed solution._
+**Live interactive prototype:** [gustavsoderlin.github.io/pm-final-project/04-roadmap/prototype.html](https://gustavsoderlin.github.io/pm-final-project/04-roadmap/prototype.html)
 
-_[screenshot or link to your prototype]_
+Three-screen clickable workflow built around **B3 · Shift Handoff Wizard** (with scenario switcher for **3 exceptions**, **All clear (0)**, and **Stale sync (22m)**):
+
+1. **Dispatch Board (Entry):** Full-bleed shift changeover stage with live proportional fleet-composition bar (cleared / critical holds / advisory), filterable 18-route manifest, and single primary handoff CTA (locks to *View handoff receipt* after sign-off).
+2. **Exception Triage & Sign-Off Workbench:** Asymmetric split console pairing a hairline-ruled exception ledger (collapsed auto-verified routes, Audit Guard notices, quick-append action chips, compact optional advisory) against a sticky Sign-Off Panel (readiness meter, roster-preselected Shift B lead, inline validation with clickable jump links).
+3. **Signed Handoff Record (Waybill Receipt):** Locked immutable audit seal (unique audit ID + local timezone timestamp), 4-column shift metadata, recorded exception decisions, stale/off-shift flags, append-only post-sign-off addenda, and plain-text recap copy.
