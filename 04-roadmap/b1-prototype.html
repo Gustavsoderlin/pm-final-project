@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RouteLogic Velocity · One-Click Compliance Checklist (B1)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
@@ -140,6 +141,12 @@
     background: var(--spruce-mid);
   }
   .nstep.active .ndot { background: var(--hivis); border-color: var(--hivis); color: var(--spruce); }
+  .nstep.active.done {
+    color: var(--white); font-weight: 600;
+    background: var(--spruce-mid);
+    box-shadow: inset 0 -2px 0 var(--hivis);
+  }
+  .nstep.active.done .ndot { background: var(--hivis); border-color: var(--hivis); color: var(--spruce); }
   .nsep { color: var(--spruce-line); }
 
   .top-right { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
@@ -314,6 +321,7 @@
     background: var(--spruce); color: var(--white);
   }
 
+  .table-wrap { width: 100%; overflow-x: auto; }
   table.manifest { width: 100%; border-collapse: collapse; }
   table.manifest th {
     text-align: start; padding: 12px 14px 10px;
@@ -327,6 +335,8 @@
     vertical-align: middle; font-size: 14px;
   }
   table.manifest tbody tr:hover td { background: var(--limestone); }
+  table.manifest tr.row-clickable { cursor: pointer; }
+  table.manifest tr.row-clickable:focus-visible { outline: 2.5px solid var(--spruce); outline-offset: -2px; }
   table.manifest tr.row-ex td:first-child { box-shadow: inset 4px 0 0 var(--vermilion); }
   table.manifest tr.row-adv td:first-child { box-shadow: inset 4px 0 0 var(--ochre-bar); }
   table.manifest tr.row-more td, table.manifest tr.row-empty td {
@@ -363,7 +373,7 @@
 
   .back-link {
     display: inline-flex; align-items: center; gap: 6px;
-    background: none; border: none; padding: 6px 0; margin-bottom: 10px; min-height: 40px;
+    background: none; border: none; padding: 6px 0; margin-bottom: 10px; min-height: 44px;
     font-size: 13.5px; font-weight: 600; color: var(--spruce); cursor: pointer;
     text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14,59,44,.35);
   }
@@ -400,6 +410,12 @@
   .inline-alert .alert-ico { color: var(--ochre); }
   .inline-alert.red .alert-ico { color: var(--vermilion); }
   .inline-alert-body strong { display: block; margin-bottom: 2px; }
+  .mobile-err-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .mobile-err-links .err-jump {
+    background: var(--white); border: 1px solid var(--vermilion-rule); color: var(--vermilion-ink);
+    min-height: 40px;
+  }
+  .mobile-err-links .err-jump:hover { background: var(--vermilion); border-color: var(--vermilion); color: var(--white); }
 
   /* Collapsible Auto-Verified Drawer + Bulk Confirm Control */
   .cleared-well {
@@ -408,7 +424,10 @@
     border-radius: var(--r-sm);
     padding: 14px 16px;
     margin-bottom: 26px;
+    scroll-margin-top: 96px;
   }
+  .cleared-well.has-err { border-color: var(--vermilion); background: var(--vermilion-soft); }
+  .cleared-well.has-err .err-msg { display: block; }
   .cw-head {
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
@@ -798,12 +817,15 @@
     flex: 1; min-width: 240px; padding: 10px 12px; border-radius: var(--r-sm);
     border: 1.5px solid var(--rule-strong); background: var(--white); font-size: 14px; min-height: 44px;
   }
+  .add-form.has-err input { border-color: var(--vermilion); }
+  .add-form.has-err .err-msg { display: block; }
 
   .wb-foot {
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   }
   .copy-ok { font-size: 13px; font-weight: 600; color: var(--clear); display: none; }
   .copy-ok.show { display: inline; }
+  .copy-ok.err { color: var(--vermilion); }
 
   /* ==================== QUARANTINED PROTOTYPE DOCK ==================== */
   .proto-dock {
@@ -853,7 +875,7 @@
   }
   @media (max-width: 640px) {
     html, body { overflow-x: clip; }
-    body { padding-bottom: 126px; }
+    body { padding-bottom: 72px; }
     .topbar { padding-inline: 12px; height: 50px; gap: 6px; }
     .brand { font-size: 13.5px; gap: 7px; min-width: 0; }
     .op-user { display: none; }
@@ -862,7 +884,7 @@
     .stage-band, .wb-header { padding: 22px 16px; }
     .stage-cta { align-items: stretch; width: 100%; }
     .stage-cta .btn { width: 100%; }
-    .sheet-wrap, .wb-body { padding: 20px 16px 40px; }
+    .sheet-wrap, .wb-body { padding: 20px 12px 40px; }
     .split-workbench { display: block; width: 100%; }
     .triage-pane { padding: 18px 14px 28px; width: 100%; min-width: 0; }
     .spruce-rail { padding: 24px 14px 44px; width: 100%; }
@@ -879,12 +901,18 @@
     .filter-tabs button, .btn-sm { min-height: 44px; }
     .cleared-grid, .wb-meta-grid, .rec-row { grid-template-columns: 1fr; }
     .rec-row { gap: 6px; }
-    table.manifest th:nth-child(4), table.manifest td:nth-child(4) { display: none; }
-    table.manifest th, table.manifest td { padding: 11px 10px; }
+    table.manifest th:nth-child(3), table.manifest td:nth-child(3) { display: none; }
+    table.manifest th, table.manifest td { padding: 10px 6px; font-size: 13px; }
+    table.manifest th:first-child, table.manifest td:first-child { padding-inline-start: 10px; }
+    table.manifest .rt-code { font-size: 14px; }
+    table.manifest .rt-note { font-size: 12px; }
+    table.manifest .unit-sub { font-size: 11.5px; }
+    table.manifest .chk-track { display: none; }
+    table.manifest .tag { font-size: 11px; padding: 3px 6px; gap: 4px; white-space: normal; line-height: 1.25; }
 
     .mobile-bar.show {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      position: fixed; left: 0; right: 0; bottom: 48px; z-index: 35;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
       background: var(--spruce); color: var(--white);
       border-top: 1px solid var(--spruce-line);
       padding: 10px 12px;
@@ -893,10 +921,18 @@
     .mb-status small { display: block; font-weight: 400; color: var(--spruce-muted); font-size: 11.5px; }
     .mb-status.err { color: var(--spruce-err-ink); }
     .mobile-bar .btn-sm { padding: 8px 12px; font-size: 12.5px; flex-shrink: 0; min-height: 44px; }
-    .proto-dock { padding: 6px 8px; gap: 6px; overflow-x: auto; flex-wrap: nowrap; }
-    .proto-label { display: none; }
-    .proto-sim { gap: 4px; }
-    .proto-sim button, .proto-reset, .proto-link { padding: 5px 7px; font-size: 11px; min-height: 36px; }
+    .proto-dock {
+      position: static;
+      padding: 12px; gap: 8px;
+      flex-direction: column; align-items: stretch;
+    }
+    .proto-left, .proto-right { flex-wrap: wrap; gap: 6px; width: 100%; }
+    .proto-label { display: block; width: 100%; font-size: 11.5px; }
+    .proto-sim { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+    .proto-sim button, .proto-reset, .proto-link {
+      flex: 1 1 auto; justify-content: center; text-align: center;
+      padding: 8px 10px; font-size: 12px; min-height: 44px;
+    }
   }
 </style>
 </head>
@@ -904,7 +940,7 @@
 
 <header class="topbar spruce-zone">
   <div class="brand">
-    <div class="brand-mark">RL</div>
+    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="currentColor"/></svg></div>
     <span>RouteLogic Velocity</span>
     <span class="brand-depot">Depot North</span>
   </div>
@@ -992,18 +1028,20 @@
       </div>
     </div>
 
-    <table class="manifest">
-      <thead>
-        <tr>
-          <th>Route &amp; compliance signal</th>
-          <th>Driver &amp; vehicle</th>
-          <th>Feed source</th>
-          <th>Checks</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody id="board-tbody"></tbody>
-    </table>
+    <div class="table-wrap">
+      <table class="manifest">
+        <thead>
+          <tr>
+            <th>Route &amp; compliance signal</th>
+            <th>Driver &amp; vehicle</th>
+            <th>Feed source</th>
+            <th>Checks</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="board-tbody"></tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -1034,11 +1072,12 @@
         <div class="inline-alert-body">
           <strong><span class="sr-only">Error: </span>Action needed before locking certificate</strong>
           <span id="mobile-err-text"></span>
+          <div class="mobile-err-links" id="mobile-err-links"></div>
         </div>
       </div>
 
       <!-- Collapsible Auto-Verified Drawer + One-Click Bulk Confirm -->
-      <div class="cleared-well">
+      <div class="cleared-well" id="cleared-well">
         <div class="cw-head">
           <div class="cw-left">
             <span class="tag t-ok" id="cleared-badge">Auto-verified</span>
@@ -1049,6 +1088,7 @@
             <button class="btn btn-outline btn-sm" id="btn-toggle-cleared" type="button" aria-expanded="false" aria-controls="cleared-wrap">Show routes</button>
           </div>
         </div>
+        <div class="err-msg" id="bulk-err">Confirm the auto-verified routes above before locking the Compliance Certificate.</div>
         <div class="cleared-grid" id="cleared-wrap"></div>
       </div>
 
@@ -1136,7 +1176,7 @@
 
         <button class="btn btn-hivis signoff-btn" id="btn-signoff" type="button">Lock Compliance &amp; Sync to B3</button>
         <p class="sp-async">Generates an immutable Compliance Certificate and pushes verified and held routes straight into Shift Handoff (B3).</p>
-        <p class="sp-kbd">Tip: Press <strong>Alt+N</strong> to jump to the next open hold.</p>
+        <p class="sp-kbd">Tip: Press <strong>Alt+N</strong> / <strong>Alt+P</strong> to step through open holds.</p>
       </div>
     </aside>
 
@@ -1204,14 +1244,15 @@
         <button class="btn btn-outline btn-sm" id="btn-open-addendum" type="button">Append addendum</button>
       </div>
       <div class="add-list" id="addendum-list"></div>
-      <form class="add-form" id="add-form">
+      <form class="add-form" id="add-form" novalidate>
         <label class="add-label" for="add-input">Addendum note</label>
         <p class="field-help" id="help-add">Example: Reefer sensor on TR-408 reconnected at 06:54 showing 2.8&deg;C.</p>
         <div class="add-input-row">
-          <input type="text" id="add-input" aria-describedby="help-add">
+          <input type="text" id="add-input" aria-describedby="help-add add-err">
           <button class="btn btn-spruce btn-sm" id="btn-save-addendum" type="submit">Append</button>
           <button class="btn btn-ghost btn-sm" id="btn-cancel-addendum" type="button">Cancel</button>
         </div>
+        <div class="err-msg" id="add-err">Enter an addendum note before appending.</div>
       </form>
     </div>
 
@@ -1236,15 +1277,15 @@
   <div class="proto-left">
     <span class="proto-label">B1 prototype scenarios</span>
     <div class="proto-sim" role="group" aria-label="Test scenarios">
-      <button type="button" class="on" data-sc="standard" tabindex="-1">4 exceptions (default)</button>
-      <button type="button" data-sc="clear" tabindex="-1">All 18 auto-verified (0)</button>
-      <button type="button" data-sc="stale" tabindex="-1">Sensor feed lag (19m)</button>
+      <button type="button" class="on" data-sc="standard">4 exceptions (default)</button>
+      <button type="button" data-sc="clear">All 18 auto-verified (0)</button>
+      <button type="button" data-sc="stale">Sensor feed lag (19m)</button>
     </div>
   </div>
   <div class="proto-right">
-    <button type="button" class="proto-reset" id="btn-reset" tabindex="-1">Reset demo</button>
-    <a class="proto-link" href="b1-prd.html" tabindex="-1">B1 PRD</a>
-    <a class="proto-link" href="roadmap.html" tabindex="-1">Roadmap</a>
+    <button type="button" class="proto-reset" id="btn-reset">Reset demo</button>
+    <a class="proto-link" href="b1-prd.html">B1 PRD</a>
+    <a class="proto-link" href="roadmap.html">Roadmap</a>
   </div>
 </footer>
 
@@ -1376,6 +1417,19 @@ const SCENARIOS = {
           { disp: 'hold', text: 'Held pending ADR renewal confirmation from Compliance desk' },
           { disp: 'reassign', text: 'Reassigning Class 3 hazmat stops to certified standby driver' }
         ]
+      },
+      {
+        id: 'RT-114', driver: 'C. Morales', unit: 'TR-411', feed: 'Dock Seal Scanner',
+        checks: '4/4', pct: 100,
+        severity: 'advisory', signal: 'Door seal mismatch',
+        allowConfirm: true,
+        guardReason: '',
+        title: 'Trailer door seal mismatch (manifest #88411 vs scan #88412)',
+        detail: 'Physical lock is intact and non-hazmat; dock clerk replaced damaged plastic tag at Bay 7.',
+        chips: [
+          { disp: 'confirm', text: 'Physical lock verified at Bay 7; replacement seal #88412 logged' },
+          { disp: 'hold', text: 'Flagged for Shift B gate verification before release' }
+        ]
       }
     ]
   }
@@ -1468,12 +1522,34 @@ function stopTimer() {
   }
 }
 
+function persistCertToSession() {
+  if (!state.lockedCert) return;
+  try {
+    sessionStorage.setItem('rl_b1_cert', JSON.stringify({
+      ...state.lockedCert,
+      addenda: state.addenda
+    }));
+  } catch (_) {}
+}
+
+function clearCertFromSession() {
+  try {
+    sessionStorage.removeItem('rl_b1_cert');
+  } catch (_) {}
+}
+
 function startTimer() {
   stopTimer();
   if (!state.startedAtMs) state.startedAtMs = Date.now();
   const tick = () => {
     const elapsed = (Date.now() - state.startedAtMs) / 1000;
-    $('#live-timer').textContent = formatTimerMMSS(elapsed);
+    const formatted = formatTimerMMSS(elapsed);
+    const timerEl = $('#live-timer');
+    timerEl.textContent = formatted;
+    timerEl.classList.toggle('warn', elapsed > 7 * 60);
+    if (state.screen === 2 && !state.lockedCert) {
+      $('#subbar-shift-time').textContent = `Elapsed ${formatted} · ≤7.0m`;
+    }
   };
   tick();
   state.timerHandle = setInterval(tick, 1000);
@@ -1481,6 +1557,7 @@ function startTimer() {
 
 function loadScenario(key, preserveScreen) {
   stopTimer();
+  clearCertFromSession();
   state.scenario = key;
   const sc = SCENARIOS[key];
   const exIds = new Set(sc.exceptions.map(e => e.id));
@@ -1506,14 +1583,19 @@ function loadScenario(key, preserveScreen) {
   $('#gen-note').value = '';
   $('#stale-ack-input').checked = false;
   $('#stale-ack-box').classList.remove('has-err');
+  $('#cleared-well').classList.remove('has-err');
   $('#rail-err').classList.remove('show');
   $('#mobile-err-banner').classList.remove('show');
+  $('#mobile-err-links').innerHTML = '';
   $('#cleared-wrap').classList.remove('open');
   $('#btn-toggle-cleared').setAttribute('aria-expanded', 'false');
   $('#btn-toggle-cleared').textContent = 'Show routes';
-  $('#add-form').classList.remove('open');
+  $('#add-form').classList.remove('open', 'has-err');
   $('#add-input').value = '';
+  $('#add-input').removeAttribute('aria-invalid');
+  $('#copy-ok').classList.remove('show', 'err');
   $('#live-timer').textContent = '00:00';
+  $('#live-timer').classList.remove('warn');
 
   $$('.proto-sim button').forEach(b => b.classList.toggle('on', b.dataset.sc === key));
   $$('.filter-tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === 'all' ? 'true' : 'false'));
@@ -1534,9 +1616,11 @@ function goScreen(n) {
   const s2 = $('#step-comp');
   const s3 = $('#step-handoff');
   if (state.lockedCert) {
-    s2.className = 'nstep done';
-    s2.innerHTML = '<span class="ndot">&#10003;</span>Compliance';
-    s3.className = 'nstep active';
+    s2.className = 'nstep active done';
+    s2.setAttribute('aria-current', 'step');
+    s2.innerHTML = '<span class="ndot">&#10003;</span>Compliance (locked)';
+    s3.className = 'nstep';
+    s3.removeAttribute('aria-current');
     s3.innerHTML = '<span class="ndot">3</span>Shift handoff';
     $('#steps-mobile').textContent = 'Step 2 of 4: Compliance locked';
     $('#chrome-dot').classList.add('locked');
@@ -1545,13 +1629,17 @@ function goScreen(n) {
     stopTimer();
   } else {
     s2.className = 'nstep active';
+    s2.setAttribute('aria-current', 'step');
     s2.innerHTML = '<span class="ndot">2</span>Compliance';
     s3.className = 'nstep';
+    s3.removeAttribute('aria-current');
     s3.innerHTML = '<span class="ndot">3</span>Shift handoff';
     $('#steps-mobile').textContent = 'Step 2 of 4: Compliance';
     $('#chrome-dot').classList.remove('locked');
     $('#chrome-shift-lbl').textContent = 'Shift A (06:00–14:00)';
-    $('#subbar-shift-time').textContent = 'Target ≤7.0m';
+    if (n === 1) {
+      $('#subbar-shift-time').textContent = 'Target ≤7.0m';
+    }
   }
 
   if (n === 2 && !state.lockedCert) {
@@ -1639,7 +1727,7 @@ function renderBoardTable() {
         ? statusTagHTML('crit', e.signal)
         : statusTagHTML('adv', e.signal);
       rows.push(`
-        <tr class="${isCrit ? 'row-ex' : 'row-adv'}">
+        <tr class="${isCrit ? 'row-ex' : 'row-adv'} row-clickable" data-ex-id="${escapeHtml(e.id)}" tabindex="0" role="button" aria-label="Review compliance exception ${escapeHtml(e.id)}: ${escapeHtml(e.title)}">
           <td><span class="rt-code tabnum">${escapeHtml(e.id)}</span><span class="rt-note">${escapeHtml(e.title)}</span></td>
           <td>${escapeHtml(e.driver)}<span class="unit-sub tabnum">${escapeHtml(e.unit)}</span></td>
           <td><span style="font-weight:600;color:${isCrit ? 'var(--vermilion)' : 'var(--ochre)'}">${escapeHtml(e.feed)}</span></td>
@@ -1763,7 +1851,7 @@ function renderS2() {
     exContainer.innerHTML = `
       <div class="clear-hero">
         <h3>All 18 routes auto-verified with zero compliance holds</h3>
-        <p>Live license, cold-chain temp-sensor, ADR hazmat, and POD feeds passed 18/18. Select <strong>Bulk confirm 18 routes</strong> or click <strong>Lock Compliance &amp; Sync to B3</strong> to issue the certificate in one click.</p>
+        <p>Live license, cold-chain temp-sensor, ADR hazmat, and POD feeds passed 18/18. Select <strong>Bulk confirm 18 routes</strong> above, then click <strong>Confirm All 18 &amp; Sync to B3</strong> to seal the certificate.</p>
       </div>
     `;
     return;
@@ -1819,7 +1907,7 @@ function renderExEntryHTML(e) {
   const chipsHtml = e.chips.map((c, idx) => {
     const used = e.note.includes(c.text);
     const tag = c.disp === 'reassign' ? 'Reassign: ' : (c.disp === 'confirm' ? 'Confirm seal: ' : 'Hold: ');
-    return `<button type="button" class="qchip ${used ? 'used' : ''}" data-id="${e.id}" data-idx="${idx}" data-disp="${c.disp}">${tag}${escapeHtml(c.text)}</button>`;
+    return `<button type="button" class="qchip ${used ? 'used' : ''}" data-id="${e.id}" data-idx="${idx}" data-disp="${c.disp}" aria-pressed="${used ? 'true' : 'false'}">${tag}${escapeHtml(c.text)}</button>`;
   }).join('');
 
   const charCount = e.note.trim().length;
@@ -1924,33 +2012,75 @@ function syncCardInPlace(item) {
 
   card.querySelectorAll('.qchip').forEach(btn => {
     const chipObj = item.chips[Number(btn.dataset.idx)];
-    btn.classList.toggle('used', chipObj && item.note.includes(chipObj.text));
+    const isUsed = !!(chipObj && item.note.includes(chipObj.text));
+    btn.classList.toggle('used', isUsed);
+    btn.setAttribute('aria-pressed', isUsed ? 'true' : 'false');
   });
+}
+
+function removeChipText(note, snippet) {
+  if (!note || !snippet) return note;
+  const idx = note.indexOf(snippet);
+  if (idx === -1) return note;
+  let before = note.slice(0, idx).replace(/[\s]+$/, '');
+  let after = note.slice(idx + snippet.length).replace(/^\.?\s*/, '');
+  if (before && after) {
+    const sep = before.endsWith('.') ? ' ' : '. ';
+    return `${before}${sep}${after}`;
+  }
+  return (before || after).trim();
 }
 
 function getBlockers() {
   const sc = SCENARIOS[state.scenario];
   const missingCrit = state.exceptions.filter(e => e.severity === 'critical' && !isCritReady(e));
+  const missingBulk = !sc.stale && !state.bulkConfirmed;
   const missingStaleAck = sc.stale && !state.staleAck;
-  return { missingCrit, missingStaleAck };
+  return { missingCrit, missingBulk, missingStaleAck };
 }
 
 function updateRail() {
-  const { missingCrit, missingStaleAck } = getBlockers();
+  const { missingCrit, missingBulk, missingStaleAck } = getBlockers();
   const sc = SCENARIOS[state.scenario];
   const crits = state.exceptions.filter(e => e.severity === 'critical');
   const critDone = crits.length - missingCrit.length;
   const okCount = state.autoRoutes.length;
 
-  // Audit completeness preview
+  // Honest Audit Completeness preview
+  const auditEl = $('#audit-preview');
+  const auditSub = $('#audit-preview-sub');
   if (sc.stale) {
-    $('#audit-preview').textContent = state.staleAck ? '99.6%' : 'Paused';
-    $('#audit-preview').className = 'rt-stat-val warn';
-    $('#audit-preview-sub').textContent = state.staleAck ? 'Stale flag stamped' : '19m lag (>15m cap)';
+    if (missingCrit.length > 0 && !state.staleAck) {
+      auditEl.textContent = 'Pending';
+      auditEl.className = 'rt-stat-val warn';
+      auditSub.textContent = `${missingCrit.length} hold${missingCrit.length === 1 ? '' : 's'} + spot-check open`;
+    } else if (missingCrit.length > 0) {
+      const pctCov = (((ALL_ROUTES.length - missingCrit.length) / ALL_ROUTES.length) * 100).toFixed(1);
+      auditEl.textContent = `${pctCov}%`;
+      auditEl.className = 'rt-stat-val warn';
+      auditSub.textContent = `Pending (${missingCrit.length} hold${missingCrit.length === 1 ? '' : 's'} open)`;
+    } else if (!state.staleAck) {
+      auditEl.textContent = 'Paused';
+      auditEl.className = 'rt-stat-val warn';
+      auditSub.textContent = '19m lag (>15m cap)';
+    } else {
+      auditEl.textContent = '99.6%';
+      auditEl.className = 'rt-stat-val';
+      auditSub.textContent = 'Stale flag stamped · ≥99.5%';
+    }
+  } else if (missingCrit.length > 0) {
+    const pctCov = (((ALL_ROUTES.length - missingCrit.length) / ALL_ROUTES.length) * 100).toFixed(1);
+    auditEl.textContent = `${pctCov}%`;
+    auditEl.className = 'rt-stat-val warn';
+    auditSub.textContent = `Pending (${missingCrit.length} hold${missingCrit.length === 1 ? '' : 's'} open)`;
+  } else if (missingBulk) {
+    auditEl.textContent = 'Pending';
+    auditEl.className = 'rt-stat-val warn';
+    auditSub.textContent = `Confirm ${okCount} auto-verified routes`;
   } else {
-    $('#audit-preview').textContent = '99.8%';
-    $('#audit-preview').className = 'rt-stat-val';
-    $('#audit-preview-sub').textContent = 'Guardrail ≥99.5%';
+    auditEl.textContent = crits.length === 0 ? '100%' : '99.8%';
+    auditEl.className = 'rt-stat-val';
+    auditSub.textContent = 'Guardrail ≥99.5% met';
   }
 
   // Auto-verified / Bulk row
@@ -1962,11 +2092,11 @@ function updateRail() {
     $('#ck-bulk-val').textContent = state.staleAck ? 'Confirmed' : 'Required';
     $('#ck-bulk-val').style.color = state.staleAck ? 'var(--hivis)' : (state.validatedOnce ? 'var(--spruce-err-ink)' : 'var(--spruce-warn-time)');
   } else {
-    ckBulk.className = 'ck-ok';
-    $('#ck-bulk-dot').textContent = '✓';
+    ckBulk.className = state.bulkConfirmed ? 'ck-ok' : (state.validatedOnce ? 'ck-err' : 'ck-warn');
+    $('#ck-bulk-dot').textContent = state.bulkConfirmed ? '✓' : '!';
     $('#ck-bulk-lbl').textContent = 'Auto-verified routes';
-    $('#ck-bulk-val').textContent = state.bulkConfirmed ? `${okCount}/${okCount} confirmed` : `${okCount}/${okCount} ready`;
-    $('#ck-bulk-val').style.color = 'var(--hivis)';
+    $('#ck-bulk-val').textContent = state.bulkConfirmed ? `${okCount}/${okCount} confirmed` : `${okCount} pending`;
+    $('#ck-bulk-val').style.color = state.bulkConfirmed ? 'var(--hivis)' : (state.validatedOnce ? 'var(--spruce-err-ink)' : 'var(--spruce-warn-time)');
   }
 
   // Critical holds row
@@ -1977,20 +2107,25 @@ function updateRail() {
   $('#ck-crit-val').textContent = `${critDone}/${crits.length}`;
   $('#ck-crit-val').style.color = critAllDone ? 'var(--hivis)' : (state.validatedOnce ? 'var(--spruce-err-ink)' : 'var(--white)');
 
-  // Readiness meter
+  // Readiness meter (1 safety guard + 1 bulk/stale-ack gate + N critical holds)
   const totalChecks = crits.length + 2;
-  const doneChecks = 1 + (missingStaleAck ? 0 : 1) + critDone;
+  const bulkOrStaleDone = sc.stale ? (state.staleAck ? 1 : 0) : (state.bulkConfirmed ? 1 : 0);
+  const doneChecks = 1 + bulkOrStaleDone + critDone;
   const pct = Math.round((doneChecks / totalChecks) * 100);
   $('#meter-pct').textContent = `${doneChecks} of ${totalChecks} checks`;
   $('#meter-fill').style.width = `${pct}%`;
 
   const railErr = $('#rail-err');
   const mobErr = $('#mobile-err-banner');
-  const allReady = missingCrit.length === 0 && !missingStaleAck;
+  const allReady = missingCrit.length === 0 && !missingBulk && !missingStaleAck;
 
   if (state.validatedOnce && !allReady) {
     const parts = [];
     const jumpBtns = [];
+    if (missingBulk) {
+      parts.push(`bulk confirm the ${okCount} auto-verified routes`);
+      jumpBtns.push(`<button type="button" class="err-jump" data-jump="btn-bulk-confirm">Jump to bulk confirm</button>`);
+    }
     if (missingStaleAck) {
       parts.push('confirm the manual spot-check acknowledgment');
       jumpBtns.push(`<button type="button" class="err-jump" data-jump="stale-ack-input">Jump to spot-check</button>`);
@@ -2002,14 +2137,17 @@ function updateRail() {
       });
     }
     const msg = `Cannot lock certificate yet: ${parts.join('; ')}.`;
+    const jumpHtml = jumpBtns.join('');
     $('#rail-err-msg').innerHTML = `<span class="sr-only">Error: </span>${escapeHtml(msg)}`;
-    $('#rail-err-links').innerHTML = jumpBtns.join('');
+    $('#rail-err-links').innerHTML = jumpHtml;
     railErr.classList.add('show');
     $('#mobile-err-text').textContent = msg;
+    $('#mobile-err-links').innerHTML = jumpHtml;
     mobErr.classList.add('show');
   } else {
     railErr.classList.remove('show');
     mobErr.classList.remove('show');
+    $('#mobile-err-links').innerHTML = '';
   }
 
   const btn = $('#btn-signoff');
@@ -2028,17 +2166,62 @@ function updateRail() {
   } else {
     btn.classList.add('pending');
     const needParts = [];
+    if (missingBulk) needParts.push('bulk confirm');
     if (missingStaleAck) needParts.push('spot-check');
     if (missingCrit.length) needParts.push(`${missingCrit.length} hold note${missingCrit.length > 1 ? 's' : ''}`);
     btn.textContent = `Lock Compliance (${needParts.join(' + ')} needed)`;
     mbBtn.classList.add('pending');
     mbBtn.textContent = 'Check & lock';
     mbStat.className = state.validatedOnce ? 'mb-status err' : 'mb-status';
-    mbStat.innerHTML = `${needParts.join(' + ')} needed<small>${critDone} of ${crits.length} critical holds done</small>`;
+    mbStat.innerHTML = `${needParts.join(' + ')} needed<small>${doneChecks} of ${totalChecks} readiness checks done</small>`;
   }
 }
 
 /* ==================== LOCK CERTIFICATE & RECEIPT ==================== */
+function buildDeliverySummary(c) {
+  const heldCount = c.items.filter(i => i.disposition === 'hold').length;
+  const reassignedCount = c.items.filter(i => i.disposition === 'reassign').length;
+  if (heldCount > 0 && reassignedCount > 0) {
+    return `Auto-synced to Shift Handoff (B3) — ${heldCount} held route${heldCount === 1 ? '' : 's'} for Shift B, ${reassignedCount} route${reassignedCount === 1 ? '' : 's'} pending Depot Ops reassignment`;
+  }
+  if (heldCount > 0) {
+    return `Auto-synced to Shift Handoff (B3) — ${heldCount} held route${heldCount === 1 ? '' : 's'} pre-loaded for Shift B`;
+  }
+  if (reassignedCount > 0) {
+    return `Auto-synced to Shift Handoff (B3) — ${reassignedCount} route${reassignedCount === 1 ? '' : 's'} pending Depot Ops reassignment`;
+  }
+  return `Auto-synced to Shift Handoff (B3) — all ${ALL_ROUTES.length} routes cleared for handover`;
+}
+
+function getBaselineDelta(durationSec) {
+  const baselineSec = 14.6 * 60;
+  const targetSec = 7.0 * 60;
+  const diffMin = (Math.abs(baselineSec - durationSec) / 60).toFixed(1);
+  const exceededBaseline = durationSec > baselineSec;
+  const exceededTarget = durationSec > targetSec;
+  let sentence = exceededBaseline
+    ? `exceeded 14.6 min baseline by ${diffMin} min`
+    : `saved ${diffMin} min vs. 14.6 min baseline`;
+  let shortLabel = exceededBaseline
+    ? `Exceeded 14.6m baseline by ${diffMin}m`
+    : `Saved ${diffMin}m vs. 14.6m baseline`;
+  if (exceededTarget) {
+    sentence += '; exceeded ≤7.0 min pilot target';
+    shortLabel += ' · >7.0m pilot target';
+  }
+  return { sentence, shortLabel, exceededBaseline, exceededTarget };
+}
+
+function scrollAndFocus(el) {
+  if (!el) return;
+  if (state.focusTimer) {
+    clearTimeout(state.focusTimer);
+    state.focusTimer = null;
+  }
+  el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+  el.focus({ preventScroll: true });
+}
+
 function attemptLock() {
   if (state.lockedCert) {
     goScreen(3);
@@ -2046,7 +2229,7 @@ function attemptLock() {
   }
 
   state.validatedOnce = true;
-  const { missingCrit, missingStaleAck } = getBlockers();
+  const { missingCrit, missingBulk, missingStaleAck } = getBlockers();
 
   state.exceptions.forEach(e => {
     const card = $(`#ex-${e.id}`);
@@ -2059,24 +2242,23 @@ function attemptLock() {
     }
   });
 
+  $('#cleared-well').classList.toggle('has-err', missingBulk);
   $('#stale-ack-box').classList.toggle('has-err', missingStaleAck);
   if (missingStaleAck) $('#stale-ack-input').setAttribute('aria-invalid', 'true');
   else $('#stale-ack-input').removeAttribute('aria-invalid');
 
   updateRail();
 
-  if (missingStaleAck || missingCrit.length) {
-    const targetId = missingStaleAck ? 'stale-ack-input' : `note-${missingCrit[0].id}`;
-    const el = document.getElementById(targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
-      setTimeout(() => el.focus({ preventScroll: true }), 120);
-    }
+  if (missingBulk || missingStaleAck || missingCrit.length) {
+    const targetId = missingBulk
+      ? 'btn-bulk-confirm'
+      : (missingStaleAck ? 'stale-ack-input' : `note-${missingCrit[0].id}`);
+    scrollAndFocus(document.getElementById(targetId));
     return;
   }
 
   const sc = SCENARIOS[state.scenario];
-  if (!sc.stale) state.bulkConfirmed = true;
+  const crits = state.exceptions.filter(e => e.severity === 'critical');
 
   const now = new Date();
   const elapsedSec = state.startedAtMs ? Math.max(1, (Date.now() - state.startedAtMs) / 1000) : 1;
@@ -2090,7 +2272,7 @@ function attemptLock() {
     staleLag: sc.stale,
     durationSec: elapsedSec,
     autoCount: state.autoRoutes.length,
-    auditScore: sc.stale ? '99.6%' : '99.8%',
+    auditScore: sc.stale ? '99.6%' : (crits.length === 0 ? '100%' : '99.8%'),
     genNote: state.genNote.trim(),
     items: state.exceptions.map(e => ({
       id: e.id,
@@ -2099,10 +2281,13 @@ function attemptLock() {
       title: e.title,
       severity: e.severity,
       disposition: e.disposition,
-      note: e.note.trim() || 'Physical seal verified; no additional advisory note.'
+      note: e.note.trim() || (e.disposition === 'hold'
+        ? 'Advisory placed on hold for Shift B gate verification.'
+        : 'Physical seal verified; no additional advisory note.')
     }))
   };
 
+  persistCertToSession();
   renderS1();
   renderS3();
   goScreen(3);
@@ -2118,14 +2303,10 @@ function renderS3() {
   const c = state.lockedCert;
   if (!c) return;
 
-  const baselineSec = 14.6 * 60;
-  const savedMin = Math.max(0.1, (baselineSec - c.durationSec) / 60).toFixed(1);
-  const heldCount = c.items.filter(i => i.disposition === 'hold').length;
+  const delta = getBaselineDelta(c.durationSec);
 
-  $('#rec-sub').textContent = `Locked at ${c.ts.full} in ${formatDuration(c.durationSec)} (saved ${savedMin} min vs. 14.6 min baseline).`;
-  $('#rec-delivery').textContent = heldCount > 0
-    ? `Auto-synced to Shift Handoff (B3) — ${heldCount} held route${heldCount === 1 ? '' : 's'} pre-loaded for Shift B`
-    : 'Auto-synced to Shift Handoff (B3) — all 18 routes cleared for handover';
+  $('#rec-sub').textContent = `Locked at ${c.ts.full} in ${formatDuration(c.durationSec)} (${delta.sentence}).`;
+  $('#rec-delivery').textContent = buildDeliverySummary(c);
   $('#rec-cert-id').textContent = c.certId;
   $('#rec-cert-ts').textContent = `Locked ${c.ts.short}`;
 
@@ -2134,13 +2315,18 @@ function renderS3() {
   $('#rec-routes').textContent = `${ALL_ROUTES.length} / ${ALL_ROUTES.length}`;
   $('#rec-routes-sub').textContent = `${c.autoCount} ${c.staleLag ? 'spot-checked' : 'auto-verified'}, ${c.items.length} exception${c.items.length === 1 ? '' : 's'}`;
   $('#rec-dur').textContent = formatDuration(c.durationSec);
-  $('#rec-baseline-diff').textContent = `Saved ${savedMin}m vs. 14.6m baseline`;
+  $('#rec-baseline-diff').textContent = delta.shortLabel;
   $('#rec-audit').textContent = c.auditScore;
   $('#rec-locked-at').textContent = `Synced to B3 · ${c.ts.short}`;
 
   const flags = [];
   if (c.staleLag) {
     flags.push(statusTagHTML('adv', 'Certified during 19m telemetry lag — bulk pass disabled, manual spot-check logged'));
+  }
+  if (delta.exceededTarget) {
+    flags.push(statusTagHTML('adv', delta.exceededBaseline
+      ? 'Check duration exceeded 14.6m baseline and ≤7.0m pilot target'
+      : 'Check duration exceeded ≤7.0m pilot target'));
   }
   flags.push(statusTagHTML('ok', 'Safety Guard enforced: 0 verbal sensor overrides'));
   $('#rec-flags').innerHTML = flags.join('');
@@ -2188,6 +2374,46 @@ function renderAddenda() {
 }
 
 /* ==================== EVENTS ==================== */
+function openExceptionFromBoard(exId) {
+  if (state.lockedCert) {
+    goScreen(3);
+    return;
+  }
+  const item = state.exceptions.find(e => e.id === exId);
+  if (item && item.severity !== 'critical' && !item.expanded) {
+    item.expanded = true;
+    renderS2();
+  }
+  goScreen(2);
+  const card = document.getElementById(`ex-${exId}`);
+  const focusTarget = document.getElementById(`note-${exId}`) || card;
+  if (card) {
+    setTimeout(() => {
+      card.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+      if (focusTarget) {
+        if (focusTarget === card && !focusTarget.hasAttribute('tabindex')) {
+          focusTarget.setAttribute('tabindex', '-1');
+        }
+        focusTarget.focus({ preventScroll: true });
+      }
+    }, 60);
+  }
+}
+
+$('#board-tbody').addEventListener('click', (ev) => {
+  const row = ev.target.closest('tr[data-ex-id]');
+  if (!row) return;
+  openExceptionFromBoard(row.dataset.exId);
+});
+
+$('#board-tbody').addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Enter' && ev.key !== ' ') return;
+  const row = ev.target.closest('tr[data-ex-id]');
+  if (!row) return;
+  ev.preventDefault();
+  openExceptionFromBoard(row.dataset.exId);
+});
+
 $('#btn-start').addEventListener('click', () => {
   if (state.lockedCert) goScreen(3);
   else goScreen(2);
@@ -2211,6 +2437,9 @@ $('#btn-toggle-cleared').addEventListener('click', () => {
 $('#btn-bulk-confirm').addEventListener('click', () => {
   if (SCENARIOS[state.scenario].stale) return;
   state.bulkConfirmed = !state.bulkConfirmed;
+  if (state.bulkConfirmed) {
+    $('#cleared-well').classList.remove('has-err');
+  }
   syncBulkControls();
   updateRail();
 });
@@ -2256,16 +2485,26 @@ $('#ex-container').addEventListener('click', (ev) => {
   if (chip) {
     const item = state.exceptions.find(e => e.id === chip.dataset.id);
     if (!item) return;
-    const chipObj = item.chips[Number(chip.dataset.idx)];
+    const chipIdx = Number(chip.dataset.idx);
+    const chipObj = item.chips[chipIdx];
     if (!chipObj) return;
 
-    const cur = item.note.trim();
-    if (!cur) {
-      item.note = chipObj.text;
-    } else if (!cur.includes(chipObj.text)) {
-      item.note = `${cur}${cur.endsWith('.') ? '' : '.'} ${chipObj.text}`;
+    if (item.note.includes(chipObj.text)) {
+      item.note = removeChipText(item.note, chipObj.text);
+    } else {
+      item.chips.forEach((other, idx) => {
+        if (idx !== chipIdx && item.note.includes(other.text)) {
+          item.note = removeChipText(item.note, other.text);
+        }
+      });
+      const cur = item.note.trim();
+      if (!cur) {
+        item.note = chipObj.text;
+      } else {
+        item.note = `${cur}${cur.endsWith('.') ? '' : '.'} ${chipObj.text}`;
+      }
+      item.disposition = chipObj.disp;
     }
-    item.disposition = chipObj.disp;
 
     const ta = $(`#note-${item.id}`);
     if (ta) ta.value = item.note;
@@ -2292,28 +2531,45 @@ $('#verifier-select').addEventListener('change', (ev) => {
   state.verifier = ev.target.value;
 });
 
-$('#rail-err-links').addEventListener('click', (ev) => {
+function handleJumpClick(ev) {
   const btn = ev.target.closest('.err-jump');
   if (!btn) return;
-  const target = document.getElementById(btn.dataset.jump);
-  if (target) {
-    target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
-    setTimeout(() => target.focus({ preventScroll: true }), 120);
-  }
-});
+  scrollAndFocus(document.getElementById(btn.dataset.jump));
+}
 
-// C1: Keyboard shortcut Alt+N to step through open critical holds
+$('#rail-err-links').addEventListener('click', handleJumpClick);
+$('#mobile-err-links').addEventListener('click', handleJumpClick);
+
+// C1: Keyboard shortcuts Alt+N (next) & Alt+P (previous) using ev.code (works with macOS Option+N/P)
 document.addEventListener('keydown', (ev) => {
-  if (state.screen !== 2 || !ev.altKey || ev.key.toLowerCase() !== 'n') return;
-  const openHolds = state.exceptions.filter(e => e.severity === 'critical');
-  if (!openHolds.length) return;
+  if (state.screen !== 2 || !ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  const isNext = ev.code === 'KeyN';
+  const isPrev = ev.code === 'KeyP';
+  if (!isNext && !isPrev) return;
+
+  const allCrits = state.exceptions.filter(e => e.severity === 'critical');
+  if (!allCrits.length) return;
   ev.preventDefault();
-  state.kbdCursor = (state.kbdCursor + 1) % openHolds.length;
-  const target = document.getElementById(`note-${openHolds[state.kbdCursor].id}`);
-  if (target) {
-    target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
-    setTimeout(() => target.focus({ preventScroll: true }), 100);
+
+  const unfinished = allCrits.filter(e => !isCritReady(e));
+  const pool = unfinished.length ? unfinished : allCrits;
+
+  const activeId = document.activeElement && document.activeElement.id && document.activeElement.id.startsWith('note-')
+    ? document.activeElement.id.slice(5)
+    : null;
+  const curIdx = activeId ? pool.findIndex(e => e.id === activeId) : -1;
+
+  let nextIdx;
+  if (curIdx !== -1) {
+    nextIdx = isNext
+      ? (curIdx + 1) % pool.length
+      : (curIdx - 1 + pool.length) % pool.length;
+  } else {
+    nextIdx = isNext ? 0 : pool.length - 1;
   }
+
+  state.kbdCursor = nextIdx;
+  scrollAndFocus(document.getElementById(`note-${pool[nextIdx].id}`));
 });
 
 $('#btn-signoff').addEventListener('click', attemptLock);
@@ -2321,16 +2577,30 @@ $('#btn-mobile-signoff').addEventListener('click', attemptLock);
 
 $('#btn-open-addendum').addEventListener('click', () => {
   $('#add-form').classList.add('open');
+  $('#add-form').classList.remove('has-err');
+  $('#add-input').removeAttribute('aria-invalid');
   $('#add-input').focus();
 });
 $('#btn-cancel-addendum').addEventListener('click', () => {
   $('#add-input').value = '';
-  $('#add-form').classList.remove('open');
+  $('#add-input').removeAttribute('aria-invalid');
+  $('#add-form').classList.remove('open', 'has-err');
+});
+$('#add-input').addEventListener('input', () => {
+  if ($('#add-input').value.trim()) {
+    $('#add-form').classList.remove('has-err');
+    $('#add-input').removeAttribute('aria-invalid');
+  }
 });
 $('#add-form').addEventListener('submit', (ev) => {
   ev.preventDefault();
   const txt = $('#add-input').value.trim();
-  if (!txt) return;
+  if (!txt) {
+    $('#add-form').classList.add('has-err');
+    $('#add-input').setAttribute('aria-invalid', 'true');
+    $('#add-input').focus();
+    return;
+  }
   const ts = formatAuditTimestamp(new Date());
   const [badgeId, verifierLabel] = state.verifier.split('|');
   state.addenda.push({
@@ -2340,19 +2610,51 @@ $('#add-form').addEventListener('submit', (ev) => {
     text: txt
   });
   $('#add-input').value = '';
-  $('#add-form').classList.remove('open');
+  $('#add-input').removeAttribute('aria-invalid');
+  $('#add-form').classList.remove('open', 'has-err');
+  persistCertToSession();
   renderAddenda();
 });
 
-$('#btn-copy').addEventListener('click', () => {
+async function copyComplianceText(text) {
+  if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {}
+  }
+  try {
+    const prevFocus = document.activeElement;
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus({ preventScroll: true });
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus({ preventScroll: true });
+    return !!ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+$('#btn-copy').addEventListener('click', async () => {
   const c = state.lockedCert;
   if (!c) return;
+  const delta = getBaselineDelta(c.durationSec);
   const lines = [
     `RouteLogic Velocity Shift A Compliance Certificate (${c.certId})`,
-    `Locked: ${c.ts.full} | Duration: ${formatDuration(c.durationSec)} (Baseline 14.6 min)`,
+    `Locked: ${c.ts.full} | Duration: ${formatDuration(c.durationSec)} (${delta.shortLabel})`,
     `Verifier: ${c.verifierName} (${c.verifierId}) | Audit Completeness: ${c.auditScore}`,
     `Routes: ${ALL_ROUTES.length}/${ALL_ROUTES.length} (${c.autoCount} ${c.staleLag ? 'spot-checked' : 'auto-verified'}, ${c.items.length} exceptions)`,
-    `Downstream Sync: Auto-synced to Shift Handoff (B3)`
+    `Downstream Sync: ${buildDeliverySummary(c)}`
   ];
   if (c.staleLag) lines.push('WARNING: Certified during 19m telemetry lag (bulk auto-pass disabled, manual spot-check acknowledged)');
   if (c.items.length) {
@@ -2370,11 +2672,19 @@ $('#btn-copy').addEventListener('click', () => {
   }
   const text = lines.join('\n');
   window.__lastCopiedComplianceLog = text;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).catch(() => {});
+
+  const ok = await copyComplianceText(text);
+  const statusEl = $('#copy-ok');
+  statusEl.classList.remove('err');
+  if (ok) {
+    statusEl.textContent = 'Copied to clipboard';
+  } else {
+    statusEl.textContent = 'Copy failed — browser blocked clipboard access';
+    statusEl.classList.add('err');
   }
-  $('#copy-ok').classList.add('show');
-  setTimeout(() => $('#copy-ok').classList.remove('show'), 2600);
+  statusEl.classList.add('show');
+  clearTimeout(window.__copyToastTimer);
+  window.__copyToastTimer = setTimeout(() => statusEl.classList.remove('show'), 3200);
 });
 
 $$('.proto-sim button').forEach(btn => btn.addEventListener('click', () => {
@@ -2408,6 +2718,8 @@ function applyHash() {
     if (SCENARIOS[state.scenario].stale) {
       state.staleAck = true;
       $('#stale-ack-input').checked = true;
+    } else {
+      state.bulkConfirmed = true;
     }
     state.startedAtMs = Date.now() - 42000;
     renderS2();
