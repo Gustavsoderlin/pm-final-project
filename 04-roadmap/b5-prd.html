@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PRD: Step Progress Indicator (B5) | RouteLogic Velocity</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
@@ -812,9 +813,17 @@
 
   @media (max-width: 680px) {
     html, body { overflow-x: clip; }
-    .topbar { padding: 10px 16px; flex-wrap: wrap; gap: 8px 12px; position: static; }
-    .artifact-nav { order: 3; width: 100%; padding-top: 6px; border-top: 1px solid var(--spruce-line); gap: 4px; }
-    .anav-link { padding: 8px 10px; min-height: 44px; font-size: 13px; }
+    .topbar { padding: 8px 14px; flex-wrap: wrap; gap: 6px 10px; position: static; min-height: 0; }
+    .brand { font-size: 14.5px; gap: 8px; }
+    .artifact-nav {
+      order: 3; width: 100%; padding-top: 6px;
+      border-top: 1px solid var(--spruce-line);
+      gap: 4px; flex-wrap: nowrap; overflow-x: auto;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .artifact-nav::-webkit-scrollbar { display: none; }
+    .anav-link { padding: 6px 10px; min-height: 44px; font-size: 12.5px; flex-shrink: 0; }
+    .btn-hivis { padding: 6px 11px; font-size: 12.5px; }
     .btn-print, .btn-hivis, .filter-btn { min-height: 44px; }
     .btn-print { display: none; }
     .masthead-inner { padding: 28px 18px 26px; }
@@ -853,7 +862,7 @@
 
 <header class="topbar spruce-zone">
   <a class="brand" href="roadmap.html">
-    <span class="brand-mark">RL</span>
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="currentColor"/></svg></span>
     <span>RouteLogic Velocity</span>
     <span class="brand-sub">Outcome R2 Spec</span>
   </a>
@@ -895,9 +904,9 @@
 
     <div class="outcome-ledger" aria-label="Success metrics and guardrails">
       <div class="ol-item primary">
-        <div class="ol-label">Mid-funnel drop-off (Assign &rarr; Handoff)</div>
+        <div class="ol-label">Shift drop-off before Handoff</div>
         <div class="ol-val">69% &rarr; &le;35%</div>
-        <div class="ol-note">Cuts mid-shift tab abandonment across pilot</div>
+        <div class="ol-note">100% &minus; 31% of scheduled shifts not completing Handoff</div>
       </div>
       <div class="ol-item primary">
         <div class="ol-label">Shift handoff completion (R2 North Star)</div>
@@ -952,7 +961,7 @@
       <div class="vision-block">
         <div class="vision-label">Product vision</div>
         <div class="vision-text">
-          Eliminate the 69% mid-shift coordinator drop-off by anchoring a single, shape-coded 4-stage workflow bar across every RouteLogic Velocity screen&mdash;illuminating open compliance holds and remaining changeover steps without ever trapping urgent depot triage.
+          Eliminate the 69% shift drop-off before Handoff (100% &minus; 31% of scheduled shifts) by anchoring a single, shape-coded 4-stage workflow bar across every RouteLogic Velocity screen&mdash;illuminating open compliance holds and remaining changeover steps without ever trapping urgent depot triage.
         </div>
       </div>
 
@@ -962,7 +971,7 @@
           <span>RouteLogic Velocity &middot; Outcome R2</span>
         </div>
         <blockquote>
-          &ldquo;Today, RouteLogic Velocity shipped the persistent Step Progress Indicator across every Fleet Coordinator view. Instead of hunting across four disconnected tabs to remember whether Compliance holds or Shift Handoff still remain before 14:00, coordinators see live route assignment, hold counts, handoff readiness, and daily report status at a glance&mdash;cutting mid-funnel drop-off in half while keeping navigation fast and non-blocking.&rdquo;
+          &ldquo;Today, RouteLogic Velocity shipped the persistent Step Progress Indicator across every Fleet Coordinator view. Instead of hunting across four disconnected tabs to remember whether Compliance holds or Shift Handoff still remain before 14:00, coordinators see live route assignment, hold counts, handoff readiness, and daily report status at a glance&mdash;cutting shift drop-off before Handoff in half while keeping navigation fast and non-blocking.&rdquo;
         </blockquote>
       </div>
 
@@ -980,7 +989,7 @@
         <div class="fn-cell drop">
           <div class="fn-step">3. Shift handoff (B3)</div>
           <div class="fn-pct">31%</div>
-          <div class="fn-note">69% total drop-off; WhatsApp fallback</div>
+          <div class="fn-note">69% shift drop-off before Handoff (100% &minus; 31%)</div>
         </div>
         <div class="fn-cell drop">
           <div class="fn-step">4. Daily report</div>
@@ -996,7 +1005,7 @@
         </div>
         <div class="p-cell">
           <div class="p-cell-k">Core problem</div>
-          <div class="p-cell-v">69% drop off after assigning routes; disconnected tabs hide remaining shift work</div>
+          <div class="p-cell-v">69% shift drop-off before Handoff (100% &minus; 31% of scheduled shifts across the 71% &rarr; 48% &rarr; 31% funnel)</div>
         </div>
         <div class="p-cell">
           <div class="p-cell-k">Roadmap rationale</div>
@@ -1035,7 +1044,7 @@
           </li>
           <li class="req-item">
             <span class="req-code">M2</span>
-            <div><strong>Five distinct, shape-coded step states:</strong> renders Complete (solid dot / check), Active (concentric ring), Attention / Holds (hollow warning ring), Skipped / Out-of-order (half-filled circle), and Upcoming (neutral ring), updated in real time from B1 and B3 state.</div>
+            <div><strong>Five distinct, shape-coded step states:</strong> renders Complete (checkmark-in-circle), Active (concentric ring), Attention / Holds (hollow warning ring), Skipped / Out-of-order (half-filled circle), and Upcoming (neutral ring), updated in real time from B1 and B3 state.</div>
           </li>
           <li class="req-item">
             <span class="req-code">M3</span>
@@ -1127,7 +1136,7 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Mid-funnel continuation drop-off</strong> (Assign &rarr; Shift Handoff)</td>
+              <td><strong>Shift drop-off before Handoff</strong> (100% &minus; 31% of scheduled shifts not completing Handoff; matches 71% &rarr; 48% &rarr; 31% funnel)</td>
               <td><span class="metric-kind mk-primary"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>Primary</span></td>
               <td class="tabnum">69%</td>
               <td class="delta-num">&le;35%</td>
@@ -1194,7 +1203,7 @@
         <div class="story-row">
           <div class="story-role">Pilot Product Lead<span>Q1 funnel diagnostics</span></div>
           <div class="story-body">
-            I want lightweight per-stage transition and out-of-order jump telemetry attached to the step bar so that we can <em>verify whether the 69% mid-funnel drop-off falls below 35%</em> across the 4-week pilot.
+            I want lightweight per-stage transition and out-of-order jump telemetry attached to the step bar so that we can <em>verify whether shift drop-off before Handoff (69% of scheduled shifts) falls to &le;35%</em> across the 4-week pilot.
           </div>
         </div>
       </div>
@@ -1218,7 +1227,7 @@
           <div class="fr-id">FR-2</div>
           <div>
             <div class="fr-title">Five shape-coded states &amp; live blocker badges</div>
-            <div class="fr-desc">Encode every stage with both semantic color and an inline 10&times;10 geometric shape: Complete (solid circle / check), Active (concentric ring), Attention / Holds (hollow warning ring + live count badge such as <code>2 holds</code> or <code>Sensor stall</code>), Skipped / Out-of-order (half-filled circle), and Upcoming (neutral ring).</div>
+            <div class="fr-desc">Encode every stage with both semantic color and an inline geometric shape: Complete (checkmark-in-circle), Active (concentric ring), Attention / Holds (hollow warning ring + live count badge such as <code>2 holds</code> or <code>Sensor stall</code>), Skipped / Out-of-order (half-filled circle), and Upcoming (neutral ring).</div>
           </div>
         </div>
         <div class="fr-row">
@@ -1254,7 +1263,7 @@
 
       <h3 class="sub-h3 tight">Five shape-coded step states</h3>
       <div class="state-legend" aria-label="Five shape-coded step states">
-        <span class="st-pill st-complete"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>Complete</span>
+        <span class="st-pill st-complete"><svg class="st-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="currentColor"/><path d="M3.6 6.2L5.2 7.8L8.5 4.4" fill="none" stroke="var(--white)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Complete</span>
         <span class="st-pill st-active"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="5" r="1.8" fill="currentColor"/></svg>Active</span>
         <span class="st-pill st-attn"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Attention / Holds</span>
         <span class="st-pill st-skip"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>Skipped / Out-of-order</span>
@@ -1394,7 +1403,7 @@
             </div>
             <div class="rev-after">
               <div class="rev-col-lbl">Updated PRD spec</div>
-              Added five distinct geometric shape-coded states (solid dot, concentric ring, hollow warning ring + <code>2 holds</code> badge, half-filled skipped circle, neutral ring) paired with <code>aria-current="step"</code> and arrow-key navigation.
+              Added five distinct geometric shape-coded states (checkmark-in-circle, concentric ring, hollow warning ring + <code>2 holds</code> badge, half-filled skipped circle, neutral ring) paired with a single authoritative <code>aria-current="step"</code> and arrow-key navigation.
             </div>
           </div>
         </div>
@@ -1442,31 +1451,31 @@
 
       <div class="eval-header-bar">
         <span>Interactive verification checklist (click to toggle while testing)</span>
-        <span class="eval-count" id="eval-count">4 / 4 verified</span>
+        <span class="eval-count" id="eval-count">0 / 4 verified</span>
       </div>
 
       <ul class="eval-list" id="eval-list">
-        <li class="eval-item checked">
+        <li class="eval-item">
           <label>
-            <input type="checkbox" checked>
+            <input type="checkbox">
             <span>Clicking ahead from Step 2 to Step 3 or Step 4 switches immediately (&lt;2s, zero modal popups), marks unfinished upstream steps as Skipped/Attention, and renders an inline risk banner with 1-click jump-back links.</span>
           </label>
         </li>
-        <li class="eval-item checked">
+        <li class="eval-item">
           <label>
-            <input type="checkbox" checked>
+            <input type="checkbox">
             <span>All 5 step states use distinct geometric shapes alongside semantic color, active stage sets <code>aria-current="step"</code>, and <code>ArrowLeft</code>/<code>ArrowRight</code> keys navigate cleanly across all 4 step buttons.</span>
           </label>
         </li>
-        <li class="eval-item checked">
+        <li class="eval-item">
           <label>
-            <input type="checkbox" checked>
+            <input type="checkbox">
             <span>Completing Step 1 assignments, documenting Step 2 holds (or triggering a sensor stall), locking Step 3 handoff, and submitting Step 4 report update the topbar, mobile strip, timeline, and telemetry log in real time.</span>
           </label>
         </li>
-        <li class="eval-item checked">
+        <li class="eval-item">
           <label>
-            <input type="checkbox" checked>
+            <input type="checkbox">
             <span>Mobile 390px compact step strip and expandable stage drawer render with 44px touch targets and zero horizontal overflow; Coordinator closing remarks are HTML-escaped across the UI and copied telemetry log.</span>
           </label>
         </li>
@@ -1475,7 +1484,7 @@
       <div class="doc-footer">
         <div class="df-text">
           <strong>Test the live 4-stage step bar</strong>
-          <span>Try Mid-shift (Step 2), Blocked (2 holds), Out-of-order jump, All 4 complete, and the 390px mobile strip drawer.</span>
+          <span>Try Mid-shift (Step 2), Sensor stall (Step 2), Out-of-order jump, All 4 complete, and the 390px mobile strip drawer.</span>
         </div>
         <a class="btn-spruce" href="b5-prototype.html">Open B5 Interactive Prototype</a>
       </div>
