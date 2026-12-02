@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PRD: One-Click Compliance Checklist (B1) | RouteLogic Velocity</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
@@ -773,9 +774,17 @@
 
   @media (max-width: 640px) {
     html, body { overflow-x: clip; }
-    .topbar { padding: 10px 14px; position: static; }
-    .anav-link { padding: 8px 10px; min-height: 44px; font-size: 13px; }
-    .btn-print, .btn-hivis { min-height: 44px; }
+    .topbar { padding: 8px 12px; gap: 6px 8px; position: static; }
+    .brand { font-size: 14px; gap: 8px; }
+    .btn-print { display: none; }
+    .btn-hivis { padding: 7px 11px; min-height: 44px; font-size: 12.5px; }
+    .artifact-nav {
+      flex-wrap: nowrap; overflow-x: auto; gap: 4px;
+      padding-top: 6px; padding-bottom: 2px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .artifact-nav::-webkit-scrollbar { display: none; }
+    .anav-link { padding: 6px 9px; min-height: 40px; font-size: 12.5px; flex-shrink: 0; }
     .filter-btn { min-height: 44px; }
     .toc-list a { min-height: 44px; }
     .masthead-inner { padding: 28px 16px 26px; }
@@ -813,7 +822,7 @@
 
 <header class="topbar spruce-zone">
   <a class="brand" href="roadmap.html">
-    <span class="brand-mark">RL</span>
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="currentColor"/></svg></span>
     <span>RouteLogic Velocity</span>
     <span class="brand-sub">Product Spec</span>
   </a>
@@ -971,7 +980,7 @@
           </li>
           <li class="req-item">
             <span class="req-code">M2</span>
-            <div><strong>Exception-only checklist with Safety Guard:</strong> collapses auto-passed routes and requires a mandatory action note (&ge;8 chars) on every critical failure. Hard Safety Guard blocks verbal &ldquo;Mark Compliant&rdquo; overrides on failed cold-chain, ADR, or POD sensors&mdash;only <em>Place on Hold for Verification</em> or <em>Reassign Vehicle/Driver</em> are permitted.</div>
+            <div><strong>Exception-only checklist with Safety Guard:</strong> collapses auto-passed routes and requires a mandatory action note (&ge;8 chars) on every critical failure. Hard Safety Guard blocks verbal &ldquo;Mark Compliant&rdquo; overrides on failed cold-chain, ADR, or POD sensors&mdash;only <em>Place on Hold for Shift B</em> or <em>Reassign Vehicle/Driver</em> are permitted.</div>
           </li>
           <li class="req-item">
             <span class="req-code">M3</span>
@@ -1231,7 +1240,7 @@
         <svg class="safety-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".85" fill="currentColor"/></svg>
         <div>
           <strong><span class="sr-only">Warning: </span>Hard Compliance Safety Guard (Non-Negotiable)</strong>
-          <p>Failed cold-chain temperature sensors, expiring ADR hazmat certificates, and offline POD modules can never be verbally marked &ldquo;Compliant.&rdquo; Coordinators may only Place on Hold (feeding B3) or Reassign Vehicle/Driver. Every user-entered note and addendum is HTML-escaped to prevent XSS.</p>
+          <p>Failed cold-chain temperature sensors, expiring ADR hazmat certificates, and offline POD modules can never be verbally marked &ldquo;Compliant.&rdquo; Coordinators may only <em>Place on Hold for Shift B</em> or <em>Reassign Vehicle/Driver</em>. Every user-entered note and addendum is HTML-escaped to prevent XSS.</p>
         </div>
       </div>
 
@@ -1257,11 +1266,11 @@
       <div class="boundary-pair">
         <div class="bp-col">
           <h3>Prototype Technical Approach</h3>
-          <p>Self-contained standalone HTML/CSS/JS state machine with zero external API calls, live elapsed-time ticker, keyboard exception navigation, strict XSS HTML-escaping, and responsive layout verified from 1440px desktop down to 390px mobile.</p>
+          <p>Self-contained standalone HTML/CSS/JS state machine with zero external API calls, live elapsed-time ticker, keyboard exception navigation (<code>Alt+N</code> / <code>Alt+P</code>), strict XSS HTML-escaping, and responsive layout verified from 1440px desktop down to 390px mobile. Full cross-service B1&rarr;B3 payload hydration runs via event/API in production, while this standalone prototype demonstrates the locked Compliance Certificate (persisting the certificate summary to <code>sessionStorage</code> under <code>rl_b1_cert</code>) plus direct handoff launch into Shift Handoff (B3).</p>
         </div>
         <div class="bp-col">
           <h3>Out of Scope for Prototype</h3>
-          <p>No live telematics broker ingestion, no authentication or database persistence, no AI auto-pass overrides (W1), no per-fleet custom rule builder (W2), and no executive analytics dashboard (B8).</p>
+          <p>No live telematics broker ingestion, no backend cross-service B1&rarr;B3 event bus or database persistence, no AI auto-pass overrides (W1), no per-fleet custom rule builder (W2), and no executive analytics dashboard (B8).</p>
         </div>
       </div>
     </section>
@@ -1293,7 +1302,7 @@
             </div>
             <div class="rev-after">
               <div class="rev-col-lbl">Updated PRD spec</div>
-              Removed &ldquo;Mark Compliant&rdquo; on live sensor, ADR, and POD failures. Only &ldquo;Place on Hold (Feeds B3)&rdquo; or &ldquo;Reassign Truck / Driver&rdquo; are allowed.
+              Removed &ldquo;Mark Compliant&rdquo; on live sensor, ADR, and POD failures. Only &ldquo;Place on Hold for Shift B&rdquo; or &ldquo;Reassign Vehicle/Driver&rdquo; are allowed.
             </div>
           </div>
         </div>
@@ -1358,31 +1367,31 @@
 
       <div class="eval-header-bar">
         <span>Interactive verification checklist (click to toggle while testing)</span>
-        <span class="eval-count" id="eval-count">4 / 4 verified</span>
+        <span class="eval-count" id="eval-count">0 / 4 verified</span>
       </div>
 
       <ul class="eval-list" id="eval-list">
-        <li class="eval-item checked">
+        <li class="eval-item">
           <label>
-            <input type="checkbox" checked>
+            <input type="checkbox">
             <span>Live sensor, ADR, and POD failures block certification until an action note (&ge;8 chars) is entered and never expose a verbal &ldquo;Mark Compliant&rdquo; override.</span>
           </label>
         </li>
-        <li class="eval-item checked">
+        <li class="eval-item">
           <label>
-            <input type="checkbox" checked>
+            <input type="checkbox">
             <span>In the 19-minute Sensor Feed Lag scenario, one-click bulk auto-pass is disabled, manual spot-check acknowledgment is enforced, and a stale-lag flag stamps onto the certificate.</span>
           </label>
         </li>
-        <li class="eval-item checked">
+        <li class="eval-item">
           <label>
-            <input type="checkbox" checked>
-            <span>Quick evidence chips append without erasing typed bay/temperature notes, sync the matching Hold or Reassign disposition, and clear inline validation banners immediately once fixed.</span>
+            <input type="checkbox">
+            <span>Quick evidence chips append without erasing typed bay/temperature notes, swap only conflicting system snippets when switching disposition, toggle cleanly off when clicked again, and clear inline validation banners immediately once fixed.</span>
           </label>
         </li>
-        <li class="eval-item checked">
+        <li class="eval-item">
           <label>
-            <input type="checkbox" checked>
+            <input type="checkbox">
             <span>Locked Compliance Certificate records elapsed time vs. 14.6m baseline, exports plain-text logs with addenda, escapes HTML/XSS payloads as plain text, and bridges directly to B3 Shift Handoff.</span>
           </label>
         </li>
