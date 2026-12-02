@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Discovery Spec: Driver Message Log (T1) | RouteLogic Velocity</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
@@ -790,9 +791,12 @@
 
   @media (max-width: 640px) {
     html, body { overflow-x: clip; }
-    .topbar { padding: 10px 14px; position: static; }
-    .anav-link { padding: 8px 10px; min-height: 44px; font-size: 13px; }
-    .btn-print, .btn-hivis, .filter-btn { min-height: 44px; }
+    .topbar { padding: 8px 14px; position: static; gap: 6px 10px; }
+    .brand { font-size: 14.5px; gap: 8px; }
+    .artifact-nav { gap: 3px; padding-top: 6px; }
+    .anav-link { padding: 6px 8px; min-height: 40px; font-size: 12px; }
+    .btn-hivis { padding: 7px 11px; font-size: 12.5px; min-height: 40px; }
+    .btn-print, .filter-btn { min-height: 44px; }
     .btn-print { display: none; }
     .masthead-inner { padding: 28px 18px 26px; }
     .outcome-ledger { grid-template-columns: 1fr; gap: 16px; }
@@ -829,7 +833,7 @@
 
 <header class="topbar spruce-zone">
   <a class="brand" href="./roadmap.html">
-    <span class="brand-mark">RL</span>
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="currentColor"/></svg></span>
     <span>RouteLogic Velocity</span>
     <span class="brand-sub">Discovery Experiment Spec</span>
   </a>
@@ -947,8 +951,8 @@
           <p>If <strong>50% or more</strong> of logged messages over 14 days (minimum 40 interactions) are <em>Delivery confirmations</em> or <em>Stop ETA / status updates</em>, <strong>B11 stays committed in Next (Weeks 5&ndash;8)</strong>.</p>
         </div>
         <div class="gate-box pivot">
-          <h3 class="gate-head"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>PIVOT / RETHINK (&lt;50% at n &ge; 40)</h3>
-          <p>If under 50%, we reshape Next before writing a line of B11 code&mdash;for example elevating <strong>B6 Driver Alert Notifications</strong> if reroute confusion leads, or expanding <strong>B1 Mobile Upload</strong> if compliance photos lead.</p>
+          <h3 class="gate-head"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>RETHINK &middot; Pivot (&lt;50% at n &ge; 40)</h3>
+          <p>If under 50%, we reshape Next before writing a line of B11 code&mdash;for example elevating <strong>B6 Driver Alert Notifications</strong> if reroute confusion leads, expanding <strong>B1 Mobile Upload</strong> if compliance photos lead, or explicitly surfacing any tie between runner-up categories.</p>
         </div>
       </div>
 
@@ -994,7 +998,7 @@
         <ul class="req-list">
           <li class="req-item">
             <span class="req-code">M1</span>
-            <div><strong>Rapid 1-tap message logger:</strong> captures Channel (WhatsApp / Phone / SMS), Category (5 fixed tags: Delivery Confirmation, Stop ETA Update, Reroute Confusion, Compliance Doc Photo, Other), Direction (Driver&rarr;Coord / Coord&rarr;Driver), and Workaround Minutes.</div>
+            <div><strong>Rapid 1-tap message logger:</strong> captures Channel (WhatsApp / Phone / SMS), Category (5 fixed tags: Delivery Confirmation, Stop ETA Update, Reroute Confusion, Compliance Doc Photo, Other), Direction (Driver&rarr;Coord / Coord&rarr;Driver), Workaround Minutes, and Shift (Shift A / Shift B), with optional notes for true &lt;10s 1-tap logging.</div>
           </li>
           <li class="req-item">
             <span class="req-code">M2</span>
@@ -1002,11 +1006,11 @@
           </li>
           <li class="req-item">
             <span class="req-code">M3</span>
-            <div><strong>Privacy &amp; PII Guard:</strong> blocks save and displays an inline fix prompt when phone numbers or email addresses are typed into notes, reminding the CS Lead to log route codes only (<code>RT-112</code>, never customer names).</div>
+            <div><strong>Privacy &amp; PII Guard:</strong> personal email addresses and phone numbers are auto-blocked by the live PII pattern guard with a 1-click scrub action (exempting dates, time ranges, and PO/Order references), while customer names and street addresses are operator-enforced via the 0-PII logging protocol (route codes only, e.g. <code>RT-112</code>).</div>
           </li>
           <li class="req-item">
             <span class="req-code">M4</span>
-            <div><strong>Structured plain-text &amp; CSV readout export:</strong> generates a copy-ready Week-2 roadmap review recap and a downloadable CSV log for stakeholder verification.</div>
+            <div><strong>Structured plain-text &amp; CSV readout export:</strong> generates a copy-ready Week-2 roadmap review recap (with clipboard fallback) and a downloadable RFC-4180 CSV log with formula-injection neutralization for stakeholder verification.</div>
           </li>
         </ul>
       </div>
@@ -1044,7 +1048,7 @@
           </li>
           <li class="req-item">
             <span class="req-code">C2</span>
-            <div><strong>Undo last logged entry:</strong> one-click reversal of the most recently logged message within the session to correct fat-finger tags.</div>
+            <div><strong>Full undo stack (add &amp; remove):</strong> one-click reversal of the most recently logged or removed message (including seeded entries) with an always-visible undo toast on removal.</div>
           </li>
         </ul>
       </div>
@@ -1101,7 +1105,7 @@
               <td><span class="metric-kind mk-secondary"><svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><polygon points="5,1 9,5 5,9 1,5" fill="currentColor"/></svg>Secondary Sizing</span></td>
               <td class="tabnum">31 min/day (up from 9m)</td>
               <td class="delta-num">&le;15 min/day post-B11</td>
-              <td>Sum of logged minutes &divide; active experiment days</td>
+              <td>Total workaround minutes &divide; elapsed experiment days</td>
             </tr>
             <tr>
               <td><strong>Engineering hours spent on T1</strong></td>
@@ -1174,35 +1178,35 @@
           <div class="fr-id">FR-1</div>
           <div>
             <div class="fr-title">Rapid 1-tap message entry &amp; append-only chips</div>
-            <div class="fr-desc">Provide toggle groups for Channel (WhatsApp, Phone call, SMS), Direction (Driver&rarr;Coord, Coord&rarr;Driver), 5 fixed Categories (Delivery Confirmation, Stop ETA Update, Reroute Confusion, Compliance Doc Photo, Other), and Workaround Minutes (2, 4, 6, 10m), plus append-only observation chips.</div>
+            <div class="fr-desc">Provide toggle groups for Channel (WhatsApp, Phone call, SMS), Direction (Driver&rarr;Coord, Coord&rarr;Driver), 5 fixed Categories (Delivery Confirmation, Stop ETA Update, Reroute Confusion, Compliance Doc Photo, Other), Workaround Minutes (2, 4, 6, 10m), and Shift (Shift A / Shift B), plus optional notes and 5 generic append-only observation chips.</div>
           </div>
         </div>
         <div class="fr-row">
           <div class="fr-id">FR-2</div>
           <div>
             <div class="fr-title">Live B11 Go/No-Go gauge with n &ge; 40 minimum sample gate</div>
-            <div class="fr-desc">Recalculate B11-qualifying share (Delivery Confirmation + Stop ETA Update) on every log or removal. Display a visual bar with a crisp 50% marker and hold the verdict in &ldquo;Collecting sample&rdquo; until at least 40 interactions are logged.</div>
+            <div class="fr-desc">Recalculate B11-qualifying share (Delivery Confirmation + Stop ETA Update) on every log or removal. Display a visual bar with a crisp 50% marker and hold the verdict in neutral &ldquo;Collecting sample&rdquo; styling until at least 40 interactions are logged.</div>
           </div>
         </div>
         <div class="fr-row">
           <div class="fr-id">FR-3</div>
           <div>
             <div class="fr-title">Live Privacy &amp; PII Pattern Guard</div>
-            <div class="fr-desc">Inspect the brief note field live and on submit for email addresses (<code>@</code>) and phone number patterns (local or international digit groups). Block save with an inline error alert until personal identifiers are replaced with route codes (e.g. <code>RT-112</code>).</div>
+            <div class="fr-desc">Inspect the note field live and on submit to auto-block personal email addresses (requiring a real domain) and phone numbers (including international, slash, dot, and spaced formats), while exempting dates, dot time ranges, 4-digit dock/time pairs, and PO/Order references. Customer names and street addresses remain operator-enforced via the 0-PII logging protocol (route codes only, e.g. <code>RT-112</code>).</div>
           </div>
         </div>
         <div class="fr-row">
           <div class="fr-id">FR-4</div>
           <div>
             <div class="fr-title">Dynamic runner-up recommendation (&ldquo;If Not B11, What Wins?&rdquo;)</div>
-            <div class="fr-desc">Maintain live category share bars across all 5 categories. Whenever Delivery/Stop share drops below 50% at <em>n &ge; 40</em>, surface the highest non-B11 category and map it to its roadmap alternative (Reroute Confusion &rarr; B6 Driver Alert Notifications; Compliance Doc Photo &rarr; B1 Mobile Upload).</div>
+            <div class="fr-desc">Maintain live category share bars across all 5 categories. Whenever Delivery/Stop share drops below 50% at <em>n &ge; 40</em>, switch to <strong>RETHINK &middot; Pivot</strong>, surface the highest non-B11 category (or explicitly call out ties between top non-B11 categories), and map it to its roadmap alternative (Reroute Confusion &rarr; B6 Driver Alert Notifications; Compliance Doc Photo &rarr; B1 Mobile Upload).</div>
           </div>
         </div>
         <div class="fr-row">
           <div class="fr-id">FR-5</div>
           <div>
-            <div class="fr-title">Filterable stream, undo &amp; Week-2 readout export</div>
-            <div class="fr-desc">Allow filtering the message stream by category and channel, removing or undoing entries to test threshold sensitivity, copying a formatted Week-2 decision recap to clipboard, and downloading a RFC-4180 CSV file client-side.</div>
+            <div class="fr-title">Filterable stream, full undo &amp; Week-2 readout export</div>
+            <div class="fr-desc">Default the stream to the latest 8 entries with a &ldquo;Show all N messages&rdquo; toggle, allow filtering by category and channel, undo both additions and row removals (restoring exact index), copy a formatted Week-2 decision recap with fallback error handling, and download a formula-safe RFC-4180 CSV file client-side.</div>
           </div>
         </div>
       </div>
@@ -1229,7 +1233,7 @@
         <div class="sf-step">
           <span class="sf-num">3</span>
           <h3 class="sf-title">Deep Spruce Decision Rail</h3>
-          <div class="sf-desc">Sticky right console displaying the dynamic GO / RETHINK / Collecting verdict, runner-up roadmap callout, category share bars, and 1-click Copy Readout &amp; Download CSV actions.</div>
+          <div class="sf-desc">Sticky right console (placed above the stream on mobile) displaying the dynamic GO / RETHINK &middot; Pivot / Collecting verdict, runner-up roadmap callout, category share bars, and 1-click Copy Readout &amp; Download CSV actions.</div>
         </div>
       </div>
 
@@ -1237,19 +1241,19 @@
       <div class="rule-matrix">
         <div class="rule-row">
           <div class="rule-when">Total logged messages &lt; 40</div>
-          <div class="rule-then">Keep the verdict card in &ldquo;Collecting sample&rdquo; regardless of percentage share, displaying how many more interactions are required to unlock the gate.</div>
+          <div class="rule-then">Keep the verdict card and share KPI in neutral &ldquo;Collecting sample&rdquo; styling regardless of percentage share, displaying how many more interactions are required to unlock the gate.</div>
         </div>
         <div class="rule-row">
           <div class="rule-when">User types an email or phone number into notes</div>
-          <div class="rule-then">Trigger the inline Privacy Guard error with a screen-reader Error prefix, block saving, and offer a 1-click PII scrub action so raw WhatsApp copy-pastes cannot enter the log.</div>
+          <div class="rule-then">Trigger the inline Privacy Guard error with a screen-reader Error prefix, block saving, offer a 1-click PII scrub action, and re-validate after scrubbing so raw WhatsApp copy-pastes cannot enter the log.</div>
         </div>
         <div class="rule-row">
           <div class="rule-when">User clicks a quick observation chip</div>
-          <div class="rule-then">Append the observation text without overwriting typed notes and sync the matching category tag so the CS Lead finishes in under 10 seconds.</div>
+          <div class="rule-then">Append the generic observation text without overwriting typed notes and sync the matching category tag only if the operator has not explicitly selected another category.</div>
         </div>
         <div class="rule-row">
           <div class="rule-when">Delivery + Stop ETA share drops below 50% (at n &ge; 40)</div>
-          <div class="rule-then">Switch the decision rail to RETHINK and dynamically highlight the top non-B11 category and its corresponding roadmap alternative (B6 Alerts or B1 Mobile Upload).</div>
+          <div class="rule-then">Switch the decision rail to RETHINK &middot; Pivot and dynamically highlight the top non-B11 category (or tie) and its corresponding roadmap alternative (B6 Alerts or B1 Mobile Upload).</div>
         </div>
       </div>
     </section>
@@ -1265,26 +1269,26 @@
         <svg class="safety-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".85" fill="currentColor"/></svg>
         <div>
           <strong><span class="sr-only">Warning: </span>Privacy &amp; PII Guard (Non-Negotiable)</strong>
-          <p>Zero customer names, street addresses, email addresses, or personal phone numbers may be stored in T1. Notes must reference route codes only (such as <code>RT-112</code>). Driver identifiers are never used for disciplinary scoring, and all rendered notes are HTML-escaped to prevent XSS.</p>
+          <p>Personal email addresses and phone numbers are auto-blocked by the live PII pattern guard before saving; customer names and street addresses are operator-enforced via the 0-PII logging protocol (log route codes only, such as <code>RT-112</code>). Driver identifiers are never used for disciplinary scoring, all rendered notes are HTML-escaped to prevent XSS, and CSV exports neutralize formula prefixes.</p>
         </div>
       </div>
 
       <div class="edge-grid">
         <div class="edge-row">
           <div class="edge-case">Early Day-1 sample (n &lt; 40)</div>
-          <div class="edge-behavior">Even if 2 of 2 messages are delivery confirmations (100%), the verdict remains &ldquo;Collecting sample&rdquo; until 40 interactions are reached.</div>
+          <div class="edge-behavior">Even if 2 of 2 messages are delivery confirmations (100%), the verdict remains &ldquo;Collecting sample&rdquo; with neutral KPI styling until 40 interactions are reached.</div>
         </div>
         <div class="edge-row">
           <div class="edge-case">Borderline threshold flip (48% &harr; 50%)</div>
-          <div class="edge-behavior">Logging or removing a single Delivery Confirmation or Stop ETA message immediately recalculates the gauge, 50% bar, and GO/RETHINK verdict live.</div>
+          <div class="edge-behavior">Logging or removing a single Delivery Confirmation or Stop ETA message immediately recalculates the gauge, 50% bar, and GO / RETHINK &middot; Pivot verdict live.</div>
         </div>
         <div class="edge-row">
           <div class="edge-case">Raw WhatsApp paste with PII</div>
-          <div class="edge-behavior">Phone strings (<code>070-1234567</code>, <code>+46 70 123 45 67</code>) or emails (<code>name@domain.com</code>) block save inline until scrubbed.</div>
+          <div class="edge-behavior">Phone strings (<code>070-1234567</code>, <code>070/1234567</code>, <code>+46 70 123 45 67</code>) or emails (<code>name@domain.com</code>) auto-block save inline until scrubbed, while benign operational strings (<code>RT-112@dock4</code>, <code>02-12-2026</code>, <code>08.30-09.45</code>, <code>PO-12345678</code>) pass cleanly.</div>
         </div>
         <div class="edge-row">
-          <div class="edge-case">Accidental tag or duplicate click</div>
-          <div class="edge-behavior">CS Lead can click Undo last logged entry or Remove on any stream row, immediately restoring exact percentages and daily minute averages.</div>
+          <div class="edge-case">Accidental tag or row removal</div>
+          <div class="edge-behavior">CS Lead can undo both newly logged entries and removed rows (including seeded rows) via the form Undo button or the viewport Undo toast, restoring exact order and metrics.</div>
         </div>
       </div>
 
@@ -1344,7 +1348,7 @@
             </div>
             <div class="rev-after">
               <div class="rev-col-lbl">Updated spec</div>
-              Added live pattern detection for phone numbers and <code>@</code> emails that blocks save with an inline fix prompt until personal identifiers are scrubbed to route codes only.
+              Added live pattern detection that auto-blocks phone numbers and personal email addresses with an inline scrub prompt (while names and street addresses remain operator-enforced under the 0-PII route-code protocol).
             </div>
           </div>
         </div>
@@ -1392,32 +1396,32 @@
 
       <div class="eval-header-bar">
         <span>Interactive verification checklist (click to toggle while testing)</span>
-        <span class="eval-count" id="eval-count">4 / 4 verified</span>
+        <span class="eval-count" id="eval-count">0 / 4 verified</span>
       </div>
 
       <ul class="eval-list" id="eval-list">
-        <li class="eval-item checked">
+        <li class="eval-item">
           <label>
-            <input type="checkbox" checked>
-            <span>Day 1 Fresh scenario stays in &ldquo;Collecting sample&rdquo; after logging 2 delivery confirmations instead of prematurely displaying a 100% GO verdict.</span>
+            <input type="checkbox">
+            <span>Day 1 Fresh scenario stays in neutral &ldquo;Collecting sample&rdquo; styling after logging 2 delivery confirmations instead of prematurely displaying a 100% GO verdict.</span>
           </label>
         </li>
-        <li class="eval-item checked">
+        <li class="eval-item">
           <label>
-            <input type="checkbox" checked>
-            <span>Entering a phone number (e.g. <code>070-1234567</code> or <code>+46 70 123 45 67</code>) or email address blocks save with an inline Privacy Guard error until scrubbed.</span>
+            <input type="checkbox">
+            <span>Entering a phone number (e.g. <code>070-1234567</code>, <code>070/1234567</code>, or <code>+46 70 123 45 67</code>) or email address auto-blocks save with an inline Privacy Guard error until scrubbed, while benign strings like <code>RT-112@dock4</code> and <code>02-12-2026</code> pass cleanly.</span>
           </label>
         </li>
-        <li class="eval-item checked">
+        <li class="eval-item">
           <label>
-            <input type="checkbox" checked>
-            <span>Borderline 48% scenario displays RETHINK with B6 Driver Alerts as the top runner-up, and flips live to GO (&ge;50%) after logging 2&ndash;3 B11 messages or removing non-B11 entries.</span>
+            <input type="checkbox">
+            <span>Borderline 48% scenario displays RETHINK &middot; Pivot with B6 Driver Alerts as the top runner-up (and surfaces ties explicitly), and flips live to GO (&ge;50%) after logging 2&ndash;3 B11 messages or removing non-B11 entries.</span>
           </label>
         </li>
-        <li class="eval-item checked">
+        <li class="eval-item">
           <label>
-            <input type="checkbox" checked>
-            <span>Copy Week-2 Readout Summary includes verdict, share, sample size, workaround minutes, and guardrails; Download CSV exports valid RFC-4180 rows; HTML payloads render strictly as inert text.</span>
+            <input type="checkbox">
+            <span>Copy Week-2 Readout Summary includes verdict, share, sample size, workaround minutes, and guardrails; Download CSV exports formula-safe RFC-4180 rows; HTML payloads render strictly as inert text.</span>
           </label>
         </li>
       </ul>
