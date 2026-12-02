@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velocity roadmap · RouteLogic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1F2B37;--muted:#56636F;--rule:#D5DBE1;--paper:#EEF1F4;--map:#fff;--chrome:#24313F;
+  --r1:#E39B1B;--r2:#0E7C86;--r3:#C2366B;--cut:#8A949E;--red:#B9432F;--ovr:#FFE27A;
+  --ty:38px;--lw:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Overpass,system-ui,sans-serif}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.chrome{background:var(--chrome);color:#fff}
+.chrome-in{max-width:1360px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.crumbs{color:#AEB9C4;font-size:15px}.crumbs b{color:#fff;font-weight:600}
+.pilot{margin-left:auto;font-size:14px;color:#D5DDE5;display:flex;align-items:center;gap:8px}
+.live{width:9px;height:9px;border-radius:50%;background:var(--r1);box-shadow:0 0 0 3px rgba(227,155,27,.3)}
+
+.wrap{max-width:1360px;margin:0 auto;padding:40px 32px 56px}
+.intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,2fr);gap:48px;align-items:end}
+h1{font-size:clamp(44px,5.6vw,76px);line-height:.92;font-weight:900;letter-spacing:-.035em;margin:0}
+.intro p{margin:0;max-width:62ch;color:var(--muted);font-size:17px}
+.strategy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:36px 0 0}
+.strategy div{border-top:5px solid var(--ink);padding-top:12px}
+.strategy h2{font-size:15px;font-weight:800;margin:0 0 4px}
+.strategy p{margin:0;font-size:16px;max-width:42ch}
+.strategy .no{border-color:var(--red)}.strategy .no h2{color:var(--red)}
+
+.key{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:40px 0 14px;font-size:14px;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key svg{flex:none}
+
+/* map */
+.map{position:relative;background:var(--map);border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.grid{display:grid;grid-template-columns:240px repeat(3,minmax(0,1fr)) 200px}
+.zones>div{padding:18px 18px 14px;border-bottom:2px solid var(--ink)}
+.zones h2{margin:0;font-size:40px;line-height:1;font-weight:900;letter-spacing:-.03em}
+.zones small{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.zones .z-later h2{color:var(--muted)}
+.z-now,.c-now{background:#fff}
+.z-next,.c-next{background:#F6F8FA}
+.z-later,.c-later{background:repeating-linear-gradient(135deg,#F3F5F7 0 9px,#FAFBFC 9px 18px)}
+.c-now,.c-next,.c-later,.z-next,.z-later{border-left:1px dashed #B8C1CA}
+.row+.row>div{border-top:1px solid var(--rule)}
+
+.route{padding:22px 20px 26px 20px}
+.route .rh{display:flex;align-items:center;gap:12px}
+.bullet{flex:none;width:44px;height:44px;border-radius:50%;background:var(--rc);color:var(--rt,#fff);display:grid;place-items:center;font-weight:900;font-size:17px;letter-spacing:-.02em}
+.route h3{margin:0;font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.route p{margin:10px 0 0;font-size:14.5px;color:var(--muted);max-width:34ch}
+
+.cell{position:relative;padding:calc(var(--ty) - 8px) 0 26px}
+.cell::before{content:"";position:absolute;left:0;right:0;top:var(--ty);height:var(--lw);margin-top:calc(var(--lw)/-2);background:var(--rc);transform-origin:left center;animation:draw .5s cubic-bezier(.4,0,.2,1) var(--d,0s) both}
+.c-later::before{background:repeating-linear-gradient(90deg,var(--rc) 0 20px,transparent 20px 32px)}
+@keyframes draw{from{transform:scaleX(0)}}
+.stops{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;padding:0 12px 0 18px}
+.stop{grid-row:1;align-self:start;position:relative;display:block;text-align:left;background:none;border:0;padding:30px 0 0;cursor:pointer;min-width:0;border-radius:4px}
+.dot{position:absolute;top:-8px;left:0;width:30px;height:30px;border-radius:50%;background:#fff;border:7px solid var(--rc);z-index:3;transition:background .15s;animation:pop .28s ease-out var(--dd,0s) both}
+.stop.xfer{padding-left:32px}
+.stop.exp .dot{border-radius:3px;transform:rotate(45deg) scale(.86);animation-name:popd}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes popd{from{transform:rotate(45deg) scale(0)}}
+.stop:hover .dot,.stop[aria-pressed=true] .dot{background:var(--rc)}
+.stop:hover .sn,.stop[aria-pressed=true] .sn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.sid{display:block;font-size:13px;font-weight:800;color:var(--muted)}
+.sn{display:block;font-size:16px;line-height:1.25;font-weight:700;letter-spacing:-.005em}
+.qc{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:800;line-height:1;padding:5px 7px 3px;border:2px solid var(--ink);border-radius:3px}
+.qc.exp{border-style:dashed}
+.ve{display:grid;grid-template-columns:auto auto 1fr;align-items:center;column-gap:6px;row-gap:5px;margin-top:8px;font-size:12.5px;font-weight:700}
+.ve .l{color:var(--muted);font-weight:600}
+.seg{display:flex;gap:2px}
+.seg b{width:9px;height:14px;border-radius:2px;background:#E3E8ED}
+.seg.v b.on{background:var(--vc,var(--rc))}
+.seg.e b.on{background:var(--ink)}
+.ve .n{font-size:15px;font-weight:900}
+.sq{display:block;margin-top:5px;font-size:13px;color:var(--muted);line-height:1.35}
+.ovr{display:inline-block;margin-top:6px;background:var(--ovr);color:#4A3B00;font-size:12.5px;font-weight:700;padding:1px 7px 0;border-radius:3px}
+.empty{grid-column:1/-1;padding:30px 20px 0;font-size:14px;color:var(--muted)}
+
+.term{position:relative;padding:calc(var(--ty) - 28px) 18px 26px 0}
+.term .tb{position:relative;z-index:2;background:var(--rc);color:var(--rt,#fff);border-radius:0 12px 12px 0;padding:10px 14px 12px 14px;animation:fade .35s ease-out var(--d,0s) both}
+.tb .tv{font-size:40px;line-height:1;font-weight:900;letter-spacing:-.04em;white-space:nowrap}
+.tb .tv small{font-size:20px;font-weight:800;letter-spacing:0;margin-left:3px}
+.tb .tc{margin-top:6px;font-size:13.5px;line-height:1.3;font-weight:700}
+.term .tt{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.35}
+@keyframes fade{from{opacity:0;transform:translateX(-10px)}}
+
+.xchg{position:absolute;width:18px;margin-left:-9px;background:#fff;border:4px solid var(--ink);border-radius:9px;z-index:2;pointer-events:none}
+
+/* cancelled */
+.cancelled{display:grid;grid-template-columns:240px 1fr;border-top:2px solid var(--ink);background:#FBF3F1}
+.cancelled .ch{padding:20px}
+.cancelled h3{margin:0;font-size:21px;font-weight:800;color:var(--red)}
+.cancelled .ch p{margin:6px 0 0;font-size:14.5px;color:var(--muted);max-width:30ch}
+.stubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:22px 20px 22px 0}
+.stub{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start;background:none;border:0;padding:0;text-align:left;cursor:pointer;border-radius:4px}
+.stub .track{position:relative;height:34px}
+.stub .track::before{content:"";position:absolute;left:0;right:10px;top:12px;height:var(--lw);background:var(--cut)}
+.stub .track::after{content:"";position:absolute;right:0;top:0;width:10px;height:34px;background:var(--red);border-radius:2px}
+.stub{--vc:var(--cut)}
+.stub .sn{text-decoration:line-through;text-decoration-thickness:2px}
+.stub:hover .sn,.stub[aria-pressed=true] .sn{text-decoration-color:var(--red)}
+
+.foot{margin:18px 0 0;font-size:14px;color:var(--muted);max-width:90ch}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(31,43,55,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.open .scrim{opacity:1;pointer-events:auto}
+.drawer{visibility:hidden;position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:#fff;z-index:21;transform:translateX(100%);transition:transform .22s ease,visibility 0s linear .22s;overflow:auto;border-left:10px solid var(--rc,var(--ink))}
+.open .drawer{transform:none;visibility:visible;transition:transform .22s ease}
+.dh{padding:20px 24px 18px;border-bottom:2px solid var(--ink)}
+.dh .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:700;color:var(--muted)}
+.close{background:var(--ink);color:#fff;border:0;border-radius:4px;padding:7px 14px 5px;font-weight:700;cursor:pointer}
+.dh h2{margin:12px 0 2px;font-size:32px;line-height:1.05;font-weight:900;letter-spacing:-.025em}
+.dh .sub{font-size:15px;color:var(--muted)}
+.db{padding:20px 24px 32px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);border-radius:4px;margin-bottom:22px}
+.facts div{padding:10px 14px}
+.facts div:nth-child(odd){border-right:1px solid var(--rule)}
+.facts div:nth-child(n+3){border-top:1px solid var(--rule)}
+.facts small{display:block;font-size:13px;color:var(--muted)}
+.facts b{font-size:17px;font-weight:800}
+.db h3{margin:18px 0 4px;font-size:16px;font-weight:800}
+.db p{margin:0;font-size:15.5px}
+.note{margin-top:22px;background:var(--ovr);padding:12px 14px 10px;border-radius:4px;font-size:15px}
+
+@media (max-width:1100px){.grid{grid-template-columns:220px repeat(3,minmax(0,1fr)) 190px}.tb .tv{font-size:36px}}
+@media (max-width:900px){
+  .wrap{padding:28px 18px 44px}.chrome-in{padding:12px 18px}
+  .intro,.strategy{grid-template-columns:1fr;gap:18px}
+  .grid.zones{display:none}
+  .stop.xfer{padding-left:0}
+  .grid{display:block}
+  .row{padding-bottom:8px}
+  .row+.row{border-top:2px solid var(--ink)}
+  .row+.row>div{border-top:0}
+  .route{padding:20px 18px 12px}
+  .c-now,.c-next,.c-later{border-left:0}
+  .cell{padding:4px 18px 18px 64px}
+  .cell::before{left:30px;right:auto;top:0;bottom:0;width:var(--lw);height:auto;margin:0;transform-origin:center top;animation-name:drawv}
+  .c-later::before{background:repeating-linear-gradient(180deg,var(--rc) 0 16px,transparent 16px 26px)}
+  @keyframes drawv{from{transform:scaleY(0)}}
+  .cell::after{content:attr(data-label);display:block;position:absolute;top:6px;left:64px;font-size:14px;font-weight:800}
+  .stops{display:block;padding:28px 0 0}
+  .stop{padding:0 0 16px;width:100%}
+  .dot{left:-49px;top:-2px}
+  .empty{padding:28px 0 0}
+  .term{padding:0 18px 8px 30px}
+  .term .tb{border-radius:0 0 12px 12px;padding-top:14px}
+  .xchg{display:none}
+  .cancelled{grid-template-columns:1fr}.stubs{grid-template-columns:1fr;padding:0 18px 20px}.cancelled .ch{padding:18px}
+  .stub{grid-template-columns:80px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="chrome">
+  <div class="chrome-in">
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="5" cy="17" r="3" fill="#E39B1B"/><circle cx="17" cy="5" r="3" fill="#fff"/><path d="M5 14 C5 8, 17 14, 17 8" stroke="#fff" stroke-width="2" fill="none"/></svg>
+      RouteLogic
+    </div>
+    <div class="crumbs">Velocity / <b>Roadmap</b></div>
+    <div class="pilot"><span class="live" aria-hidden="true"></span>Pilot with 3 accounts, weeks 1–4</div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Velocity roadmap</h1>
+    <p>Each line is an outcome for Fleet Coordinators. Follow it left to right: what ships in the pilot, what follows at general release, what is direction only, and the number it has to arrive at.</p>
+  </div>
+  <section class="strategy" aria-label="Strategy">
+    <div><h2>Goal</h2><p>Stop complexity churn in enterprise fleets. 4 of the last 5 lost accounts left because the product got too complex.</p></div>
+    <div><h2>Crux</h2><p>Every stakeholder request shipped, so the core Coordinator flow got slower until teams moved their work to WhatsApp and paper.</p></div>
+    <div class="no"><h2>Hard no</h2><p>No new manager analytics or training content during the pilot.</p></div>
+  </section>
+
+  <div class="key" aria-label="Map key">
+    <span><svg width="38" height="12" aria-hidden="true"><rect y="1" width="38" height="10" fill="#1F2B37"/></svg>Committed</span>
+    <span><svg width="38" height="12" aria-hidden="true"><rect y="1" width="14" height="10" fill="#1F2B37"/><rect x="22" y="1" width="14" height="10" fill="#1F2B37"/></svg>Direction, not committed</span>
+    <span><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="#fff" stroke="#1F2B37" stroke-width="5"/></svg>Feature</span>
+    <span><svg width="22" height="22" aria-hidden="true"><rect x="5" y="5" width="12" height="12" transform="rotate(45 11 11)" fill="#fff" stroke="#1F2B37" stroke-width="4"/></svg>Experiment</span>
+    <span><svg width="16" height="30" aria-hidden="true"><rect x="2" y="2" width="12" height="26" rx="6" fill="#fff" stroke="#1F2B37" stroke-width="3"/></svg>Interchange, one depends on the other</span>
+    <span><span class="ovr" style="margin:0">Override</span>Score changed from the AI baseline</span>
+  </div>
+
+  <section class="map" id="map" aria-label="Roadmap map">
+    <div class="grid zones" aria-hidden="true">
+      <div></div>
+      <div class="z-now"><h2>Now</h2><small>Pilot, 3 accounts, weeks 1–4</small></div>
+      <div class="z-next"><h2>Next</h2><small>General release, weeks 5–8</small></div>
+      <div class="z-later"><h2>Later</h2><small>Direction, not committed</small></div>
+      <div><h2 style="font-size:24px;padding-top:12px">Target</h2><small>Where the line arrives</small></div>
+    </div>
+    <div id="rows"></div>
+    <div class="cancelled">
+      <div class="ch"><h3>Cancelled</h3><p>Requests we are saying no to, so the pilot stays on the metric.</p></div>
+      <div class="stubs" id="cut"></div>
+    </div>
+  </section>
+
+  <p class="foot">Value and effort are rated 1 to 5. Scores start from an AI baseline and are overridden where discovery interviews (Module 2) or funnel data (Module 3) gave stronger evidence. Select any station to see why it is there and how we will know it worked.</p>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true">
+  <div class="dh">
+    <div class="top"><span id="d-meta"></span><button class="close" id="d-close" type="button">Close</button></div>
+    <h2 id="d-title"></h2>
+    <div class="sub" id="d-sub"></div>
+  </div>
+  <div class="db" id="d-body"></div>
+</aside>
+
+<script>
+const quad=(v,e)=>v>=4?(e<=2?"Quick win":"Major project"):(e<=2?"Fill-in":"Time sinker");
+const LANE={Now:"Now, pilot",Next:"Next, general release",Later:"Later, direction",Cut:"Cancelled"};
+const ROUTES=[
+  {id:"R1",name:"Compliance in minutes",desc:"Coordinators clear post-assignment compliance checks without re-keying what the system already knows.",
+   from:"14.6",to:"7.0",pre:"≤",unit:"min",cap:"Compliance check time",today:"14.6 min today, benchmark 3 min"},
+  {id:"R2",name:"Handoffs that happen",desc:"Every shift ends with a complete handoff in the app, not in a WhatsApp thread.",
+   from:"31",to:"65",pre:"≥",unit:"%",cap:"Shift handoff completion",today:"31% of Coordinators finish today"},
+  {id:"R3",name:"Drivers back on the system",desc:"Drivers confirm stops in the app, so Coordinators stop chasing updates by phone and chat.",
+   from:"31",to:"15",pre:"≤",unit:"min",cap:"Daily workaround time per Coordinator",today:"31 min a day today, up from 9"}
+];
+
+const J=[
+  {id:"B1",n:"One-Click Compliance Checklist",r:"R1",lane:"Now",v:5,e:2,o:"Funnel data",
+   what:"A compliance form pre-filled from route, vehicle and driver data. The Coordinator only confirms exceptions.",
+   why:"The check takes 14.6 minutes against a 3-minute benchmark, and it is where the funnel breaks: 71% assign routes but only 48% log compliance.",
+   know:"Median check time falls to 7 minutes or less in pilot accounts, with audit completeness held at 99.5% or more.",
+   dep:"Route and vehicle data already in the dispatch board."},
+  {id:"B9",n:"Compliance Audit Trail Export",r:"R1",lane:"Next",v:3,e:2,o:"Legal and CS",
+   what:"A one-click PDF of every compliance check for regulatory audits.",
+   why:"Not a metric mover. Once checks get faster, auditors need proof nothing was skipped. This protects the guardrail.",
+   know:"Audit completeness stays at 99.5% or more after B1 ships.",dep:"B1 data model."},
+  {id:"B3",n:"Shift Handoff Wizard",r:"R2",lane:"Now",v:5,e:3,o:"Interviews",
+   what:"A guided end-of-shift flow: open jobs, exceptions and notes for the next Coordinator, pre-filled from the day.",
+   why:"Only 31% complete a handoff. It takes 11.3 minutes against 4.5, so teams hand over in WhatsApp instead. This is the primary metric step itself.",
+   know:"Shift handoff completion rises from 31% to 65% or more across at least 200 pilot shifts.",dep:"B1, for clean compliance status in the handoff."},
+  {id:"B5",n:"Step Progress Indicator",r:"R2",lane:"Now",v:3,e:1,o:"Funnel data",ovr:"Fill-in moved to Now",
+   what:"A step bar across the Coordinator workflow: assign, compliance, handoff, report.",
+   why:"69% drop off after assigning routes with no sense of what is left. It costs days, not weeks.",
+   know:"Drop-off between assignment and handoff falls in pilot accounts.",dep:"None.",
+   note:"The matrix calls this a fill-in. It moves to Now because it is nearly free and shows where the pilot is losing people."},
+  {id:"B2",n:"Smart Daily Report Auto-Fill",r:"R2",lane:"Next",v:3,e:3,o:"Funnel data",
+   what:"The daily report fills itself from the shift; the Coordinator reviews and submits.",
+   why:"Only 18% file the report, at 9.7 minutes against 3. It sits after the handoff step, so it waits until handoff works.",
+   know:"Daily report filing rate rises, and Manager Reporting satisfaction stays at 4.3 or more.",dep:"B3 handoff data."},
+  {id:"B4",n:"Mobile-First Coordinator Dashboard",r:"R2",lane:"Later",v:3,e:4,o:"Journey map",ovr:"Value 4 to 3",
+   what:"Dispatch, compliance and handoff in two taps on a phone.",
+   why:"The right direction, but too big for two engineers in a four-week pilot. Revisit once B1 and B3 prove the flow.",
+   know:"To be shaped after the pilot read-out.",dep:"B1 and B3 results."},
+  {id:"T1",n:"Driver message log",r:"R3",lane:"Now",v:3,e:1,o:"Our experiment",exp:true,
+   what:"For two weeks, the CS lead logs every WhatsApp and phone message between drivers and Coordinators at one pilot account.",
+   why:"Sizes the driver data gap before engineers commit to B11. Uses the CS lead, so it takes no engineering time from the pilot.",
+   know:"If half or more of the messages are delivery confirmations or stop updates, B11 stays scheduled. If not, we rethink it.",dep:"One pilot account agreeing to take part."},
+  {id:"B11",n:"Offline 1-Tap Delivery Confirmation",r:"R3",lane:"Next",v:4,e:3,o:"Our addition",ovr:"Added from discovery",
+   what:"Drivers confirm a stop with one tap, and it works offline and syncs later.",
+   why:"Marking a stop delivered takes 3 taps across 3 screens, offline mode shows a blank route, and 5 of 7 drivers carry paper. Coordinator flows run on this data.",
+   know:"Share of stops confirmed in the app within 5 minutes, and Coordinator workaround time.",dep:"T1 result."},
+  {id:"B6",n:"Driver Alert Notifications",r:"R3",lane:"Next",v:4,e:2,o:"Interviews",ovr:"Value 3 to 4",
+   what:"Push alerts to drivers on route changes and compliance flags.",
+   why:"Reroutes take 8–15 minutes to reach drivers with no alert, so teams keep a WhatsApp group as the real system.",
+   know:"Time from reroute to driver acknowledgement.",dep:"None."},
+  {id:"B7",n:"Contextual AI ETA Display",r:"R3",lane:"Later",v:2,e:3,o:"Adoption data",
+   what:"Predictive ETAs shown inline on the board.",
+   why:"Only 11% of drivers use AI ETAs today, and frontline satisfaction is low. It touches neither compliance nor handoff.",
+   know:"Revisit if driver adoption of the app recovers.",dep:"B11."},
+  {id:"B8",n:"Fleet Analytics Manager View",r:null,lane:"Cut",v:1,e:4,o:"Sales",ovr:"Value 3 to 1",
+   what:"An executive dashboard with drill-down.",
+   why:"Managers already rate reporting 4.5 out of 5, and it gives Coordinators nothing.",know:"—",dep:"—"},
+  {id:"B10",n:"In-App Coordinator Training",r:null,lane:"Cut",v:1,e:2,o:"CS",ovr:"Value 3 to 1",
+   what:"Guided onboarding for new Coordinators.",
+   why:"Training people on a broken 14.6-minute flow does not fix the flow.",know:"—",dep:"—"}
+];
+J.forEach(j=>j.q=j.exp?"Experiment":quad(j.v,j.e));
+const RC={R1:["var(--r1)","#1F2B37"],R2:["var(--r2)","#fff"],R3:["var(--r3)","#fff"]};
+const SLOT={B1:[1,2],B9:[1,2],B3:[1,1],B5:[2,1],B2:[1,2],B4:[1,2],T1:[1,2],B6:[1,1],B11:[2,1],B7:[1,2]};
+const ZONES=["Now","Next","Later"],ZC={Now:"c-now",Next:"c-next",Later:"c-later"};
+
+const segs=(n,c)=>`<span class="seg ${c}" aria-hidden="true">${[1,2,3,4,5].map(k=>`<b class="${k<=n?"on":""}"></b>`).join("")}</span>`;
+const ve=j=>`<span class="qc${j.exp?" exp":""}">${j.q}</span><span class="ve" role="img" aria-label="Value ${j.v} of 5, effort ${j.e} of 5"><span class="l">Value</span>${segs(j.v,"v")}<span class="n">${j.v}</span><span class="l">Effort</span>${segs(j.e,"e")}<span class="n">${j.e}</span></span>`;
+function stop(j){
+  const b=document.createElement("button");
+  b.type="button";b.className="stop"+(j.exp?" exp":"");b.dataset.id=j.id;b.setAttribute("aria-pressed","false");
+  const s=SLOT[j.id];if(s)b.style.gridColumn=`${s[0]} / span ${s[1]}`;
+  b.innerHTML=`<span class="dot" aria-hidden="true"></span><span class="sid">${j.id}</span><span class="sn">${j.n}</span>
+   ${ve(j)}${j.ovr?`<span class="ovr">${j.ovr}</span>`:""}`;
+  if(j.id==="B1")b.classList.add("xfer");
+  b.addEventListener("click",()=>openJob(j,b));
+  return b;
+}
+
+const rows=document.getElementById("rows");
+ROUTES.forEach((r,ri)=>{
+  const row=document.createElement("div");row.className="grid row";
+  row.style.setProperty("--rc",RC[r.id][0]);row.style.setProperty("--rt",RC[r.id][1]);
+  row.innerHTML=`<div class="route"><div class="rh"><span class="bullet">${r.id}</span><h3>${r.name}</h3></div><p>${r.desc}</p></div>`;
+  ZONES.forEach((z,zi)=>{
+    const c=document.createElement("div");c.className="cell "+ZC[z];c.dataset.label=LANE[z];
+    const d=ri*.12+zi*.38;c.style.setProperty("--d",d+"s");
+    const box=document.createElement("div");box.className="stops";
+    const items=J.filter(j=>j.r===r.id&&j.lane===z);
+    items.sort((a,b)=>(SLOT[a.id]||[9])[0]-(SLOT[b.id]||[9])[0]);
+    if(items.length)items.forEach(j=>{const s=stop(j);s.querySelector(".dot").style.setProperty("--dd",(d+.3)+"s");box.appendChild(s);});
+    else box.innerHTML=`<div class="empty">No stations planned here.</div>`;
+    c.appendChild(box);row.appendChild(c);
+  });
+  const t=document.createElement("div");t.className="term";t.style.setProperty("--d",(ri*.12+1.2)+"s");
+  t.innerHTML=`<div class="tb" role="img" aria-label="Target: ${r.cap} ${r.pre} ${r.to} ${r.unit}"><div class="tv">${r.pre}${r.to}<small>${r.unit}</small></div><div class="tc">${r.cap}</div></div><p class="tt">${r.today}</p>`;
+  row.appendChild(t);
+  rows.appendChild(row);
+});
+const cut=document.getElementById("cut");
+J.filter(j=>j.lane==="Cut").forEach(j=>{
+  const b=document.createElement("button");b.type="button";b.className="stub";b.dataset.id=j.id;b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<span class="track" aria-hidden="true"></span><span><span class="sid">${j.id}, requested by ${j.o}</span><span class="sn">${j.n}</span><span class="sq">${j.why}</span>${ve(j)}</span>`;
+  b.addEventListener("click",()=>openJob(j,b));cut.appendChild(b);
+});
+
+/* interchange: B3 depends on B1 */
+const map=document.getElementById("map");
+const xc=document.createElement("div");xc.className="xchg";xc.setAttribute("aria-hidden","true");map.appendChild(xc);
+function placeX(){
+  const a=map.querySelector('[data-id="B1"] .dot'),b=map.querySelector('[data-id="B3"] .dot'),m=map.getBoundingClientRect();
+  const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  xc.style.left=(ra.left+ra.width/2-m.left)+"px";xc.style.top=(ra.top+ra.height/2-m.top-9)+"px";
+  xc.style.height=(rb.top-ra.top+18)+"px";
+}
+placeX();addEventListener("resize",placeX);document.fonts&&document.fonts.ready.then(placeX);
+
+/* drawer */
+const body=document.body,drawer=document.getElementById("drawer");
+let lastBtn=null;
+function openJob(j,btn){
+  document.querySelectorAll("[aria-pressed=true]").forEach(b=>b.setAttribute("aria-pressed","false"));
+  btn.setAttribute("aria-pressed","true");lastBtn=btn;
+  const r=ROUTES.find(x=>x.id===j.r);
+  drawer.style.setProperty("--rc",r?RC[r.id][0]:"var(--red)");
+  document.getElementById("d-meta").textContent=`${j.id}, ${LANE[j.lane]}`;
+  document.getElementById("d-title").textContent=j.n;
+  document.getElementById("d-sub").textContent=r?`On line ${r.id}: ${r.name}`:`Requested by ${j.o}`;
+  document.getElementById("d-body").innerHTML=`
+   <div class="facts"><div><small>Type</small><b>${j.q}</b></div><div><small>Source</small><b>${j.o}</b></div>
+   <div><small>Value</small><b>${j.v} of 5</b></div><div><small>Effort</small><b>${j.e} of 5</b></div></div>
+   <h3>What it is</h3><p>${j.what}</p>
+   <h3>${j.lane==="Cut"?"Why we cancelled it":"Why we think it works"}</h3><p>${j.why}</p>
+   ${j.lane!=="Cut"?`<h3>How we'll know</h3><p>${j.know}</p><h3>Depends on</h3><p>${j.dep}</p>`:""}
+   ${j.ovr?`<div class="note"><b>Override:</b> ${j.note||j.ovr+". The AI baseline scored this differently; research evidence above wins."}</div>`:""}`;
+  body.classList.add("open");drawer.setAttribute("aria-hidden","false");
+  document.getElementById("d-close").focus();
+}
+function closeJob(){body.classList.remove("open");drawer.setAttribute("aria-hidden","true");if(lastBtn){lastBtn.setAttribute("aria-pressed","false");lastBtn.focus();}}
+document.getElementById("d-close").addEventListener("click",closeJob);
+document.getElementById("scrim").addEventListener("click",closeJob);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&body.classList.contains("open"))closeJob();});
+if(location.hash){const b=document.querySelector(`[data-id="${location.hash.slice(1)}"]`);if(b)b.click();}
+</script>
+</body>
+</html>
