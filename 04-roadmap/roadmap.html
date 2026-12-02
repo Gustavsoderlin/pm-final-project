@@ -80,14 +80,14 @@ h1{font-size:clamp(40px,4.8vw,64px);line-height:.94;font-weight:900;letter-spaci
 /* stations */
 .stops{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding:0 16px 0 32px}
 .c-later .stops{grid-template-columns:1fr;padding:0 16px 0 22px}
-.stop{grid-row:1;align-self:start;position:relative;display:block;text-align:left;background:transparent;border:0;padding:28px 10px 10px 10px;margin:-4px -10px -10px -10px;cursor:pointer;min-width:0;border-radius:8px;transition:background .15s ease}
+.stop{grid-row:1;align-self:start;position:relative;display:block;text-align:left;background:transparent;border:0;padding:32px 10px 10px 10px;margin:-4px -10px -10px -10px;cursor:pointer;min-width:0;border-radius:8px;transition:background .15s ease}
 .stop:hover,.stop[aria-pressed=true]{background:rgba(30,41,59,.045)}
 .stop[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--rc)}
 .c-later .stop{opacity:.84}
 .c-later .stop:hover,.c-later .stop[aria-pressed=true]{opacity:1}
 
-.dot{position:absolute;top:-4px;left:10px;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--rc);z-index:3;transition:background .15s,transform .15s;animation:pop .28s ease-out var(--dd,0s) both}
-.stop.exp .dot{border-radius:3px;width:21px;height:21px;top:-2px;left:11px;border-width:5px;transform:rotate(45deg);animation-name:popd}
+.dot{position:absolute;top:0;left:10px;width:24px;height:24px;border-radius:50%;background:#fff;border:6px solid var(--rc);z-index:3;transition:background .15s,transform .15s;animation:pop .28s ease-out var(--dd,0s) both}
+.stop.exp .dot{border-radius:3px;width:21px;height:21px;top:1.5px;left:11px;border-width:5px;transform:rotate(45deg);animation-name:popd}
 @keyframes pop{from{transform:scale(0)}}
 @keyframes popd{from{transform:rotate(45deg) scale(0)}}
 .stop:hover .dot,.stop[aria-pressed=true] .dot{background:var(--rc)}
@@ -385,7 +385,7 @@ function placeX(){
   const x1=ra.left+ra.width/2-m.left,y1=ra.top+ra.height/2-m.top;
   const x2=rb.left+rb.width/2-m.left,y2=rb.top+rb.height/2-m.top;
   const gx=Math.min(x1,x2)-26,r=8;
-  const sx=x1-10,sy=y1+8,ex=x2-14,ey=y2;
+  const sx=x1-10,sy=y1+8,ex=x2-12,ey=y2-9;
   const d=`M ${sx} ${sy} H ${gx+r} Q ${gx} ${sy} ${gx} ${sy+r} V ${ey-r} Q ${gx} ${ey} ${gx+r} ${ey} H ${ex}`;
   xsvg.innerHTML=`<path d="${d}" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M ${ex-5} ${ey-4.2} L ${ex+1} ${ey} L ${ex-5} ${ey+4.2}" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
