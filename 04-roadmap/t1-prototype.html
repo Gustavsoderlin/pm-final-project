@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RouteLogic Velocity · T1 Driver Message Log</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
@@ -91,7 +92,7 @@
   h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
 
   @media (prefers-reduced-motion: reduce) {
-    .btn, .tg-btn, .qchip, .gauge-seg, .bar-fill, .dock-link, .proto-sim button, .proto-reset { transition: none; }
+    .btn, .tg-btn, .qchip, .gauge-seg, .bar-fill, .dock-link, .proto-sim button, .proto-reset, .undo-toast { transition: none; }
   }
 
   /* ==================== TOP APPLICATION BAR ==================== */
@@ -314,11 +315,25 @@
   .split-workbench {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "entry rail"
+      "stream rail";
     min-height: calc(100vh - 300px);
     align-items: stretch;
   }
 
-  .workbench-pane {
+  .entry-pane {
+    grid-area: entry;
+    padding: 30px 40px 0;
+    max-width: 900px;
+    width: 100%;
+    margin-inline-start: auto;
+    min-width: 0;
+  }
+
+  .stream-pane {
+    grid-area: stream;
     padding: 30px 40px 64px;
     max-width: 900px;
     width: 100%;
@@ -328,10 +343,9 @@
 
   .pane-sec {
     padding-bottom: 30px;
-    margin-bottom: 30px;
     border-bottom: 1px solid var(--rule);
   }
-  .pane-sec:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .stream-pane .pane-sec { border-bottom: none; padding-bottom: 0; }
 
   .sec-head-bar {
     display: flex; align-items: flex-end; justify-content: space-between;
@@ -496,8 +510,62 @@
   }
   .stream-empty strong { display: block; color: var(--ink); margin-bottom: 4px; }
 
+  .stream-more-wrap {
+    margin-top: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .stream-more-meta { font-size: 12.5px; color: var(--muted); }
+
+  /* Floating Undo Toast (always visible in viewport on row removal) */
+  .undo-toast {
+    position: fixed;
+    bottom: 64px;
+    right: 24px;
+    z-index: 38;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 440px;
+    padding: 10px 14px;
+    background: var(--spruce);
+    color: var(--white);
+    border: 1px solid var(--hivis);
+    border-radius: var(--r-sm);
+    font-size: 13px;
+    line-height: 1.4;
+    transition: opacity .15s;
+  }
+  .undo-toast.show { display: flex; }
+  .undo-toast-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .undo-toast .btn-toast-undo {
+    background: var(--hivis);
+    color: var(--spruce);
+    border: 1px solid var(--hivis);
+    border-radius: var(--r-sm);
+    padding: 6px 12px;
+    min-height: 36px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .undo-toast .btn-toast-undo:hover { background: var(--hivis-hover); }
+  .undo-toast .btn-toast-close {
+    background: transparent;
+    color: var(--spruce-muted);
+    border: 1px solid var(--spruce-line);
+    border-radius: var(--r-sm);
+    padding: 6px 9px;
+    min-height: 36px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .undo-toast .btn-toast-close:hover { background: var(--spruce-mid); color: var(--white); }
+
   /* ==================== RIGHT DEEP SPRUCE DECISION RAIL ==================== */
   .spruce-rail {
+    grid-area: rail;
     background: var(--spruce);
     color: var(--white);
     padding: 30px 26px 48px;
@@ -608,6 +676,7 @@
     font-size: 12.5px; font-weight: 600; color: var(--hivis);
     min-height: 18px;
   }
+  .copy-ok.is-err { color: var(--spruce-warn-ink); }
 
   /* ==================== QUARANTINED PROTOTYPE DOCK ==================== */
   .proto-dock {
@@ -638,7 +707,7 @@
   }
   .proto-reset:hover { background: var(--spruce-mid); color: var(--white); }
   .dock-link {
-    display: inline-flex; align-items: center;
+    display: inline-flex; align-items: center; justify-content: center;
     padding: 6px 10px; min-height: 36px;
     border-radius: var(--r-sm);
     color: var(--spruce-muted); text-decoration: none;
@@ -650,30 +719,87 @@
 
   /* ==================== RESPONSIVE ==================== */
   @media (max-width: 1060px) {
-    .split-workbench { grid-template-columns: 1fr; }
-    .workbench-pane { max-width: none; margin: 0; padding: 24px 24px 36px; }
-    .spruce-rail { padding: 26px 24px 48px; }
+    .split-workbench {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      grid-template-areas:
+        "entry"
+        "rail"
+        "stream";
+    }
+    .entry-pane { max-width: none; margin: 0; padding: 24px 24px 28px; }
+    .entry-pane .pane-sec { border-bottom: none; padding-bottom: 0; }
+    .spruce-rail { padding: 26px 24px 32px; }
+    .stream-pane { max-width: none; margin: 0; padding: 26px 24px 48px; }
     .rail-sticky { position: static; }
     .kpi-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  @media (max-width: 960px) {
+    body { padding-bottom: 124px; }
+    .proto-dock {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px 14px;
+      gap: 8px;
+    }
+    .proto-left {
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .proto-label { display: none; }
+    .proto-sim {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+    .proto-sim button {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
+      padding: 6px 8px;
+      min-height: 40px;
+    }
+    .proto-right {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--spruce-line);
+    }
+    .proto-reset, .dock-link { min-height: 36px; }
+    .undo-toast {
+      bottom: 122px;
+      left: 14px;
+      right: 14px;
+      max-width: none;
+    }
+  }
   @media (max-width: 640px) {
     html, body { overflow-x: clip; }
-    body { padding-bottom: 72px; }
-    .topbar { padding: 8px 14px; min-height: 50px; gap: 8px; }
+    body { padding-bottom: 142px; }
+    .topbar { padding: 8px 14px; min-height: 48px; gap: 8px; }
     .brand { font-size: 14px; gap: 7px; }
     .brand-account, .op-user { display: none; }
     .exp-pill { font-size: 11.5px; padding: 4px 8px; }
-    .stage-band { padding: 22px 16px 20px; }
+    .stage-band { padding: 20px 14px 18px; }
     .kpi-ledger { grid-template-columns: 1fr; gap: 14px; }
-    .workbench-pane { padding: 20px 14px 28px; }
-    .spruce-rail { padding: 22px 14px 40px; }
+    .entry-pane { padding: 20px 14px 24px; }
+    .spruce-rail { padding: 22px 14px 28px; }
+    .stream-pane { padding: 22px 14px 36px; }
     .form-row-2 { grid-template-columns: 1fr; gap: 12px; }
     .tg-btn, .qchip, .f-btn, .btn-remove { min-height: 44px; }
     .qchip { width: 100%; }
     .msg-row { grid-template-columns: 1fr; gap: 10px; }
-    .proto-dock { padding: 6px 10px; gap: 6px; overflow-x: auto; }
-    .proto-label { display: none; }
-    .proto-sim button, .proto-reset, .dock-link { padding: 6px 8px; font-size: 11.5px; min-height: 40px; }
+    .proto-dock { padding: 7px 10px; gap: 6px; }
+    .proto-sim { gap: 5px; }
+    .proto-sim button { font-size: 11px; padding: 6px 5px; min-height: 44px; }
+    .proto-right { justify-content: space-between; gap: 6px; padding-top: 6px; }
+    .proto-reset, .dock-link { flex: 1 1 0; text-align: center; padding: 6px 6px; font-size: 11.5px; min-height: 40px; }
+    .undo-toast { bottom: 138px; }
   }
 </style>
 </head>
@@ -681,7 +807,7 @@
 
 <header class="topbar spruce-zone">
   <div class="brand">
-    <div class="brand-mark">RL</div>
+    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="currentColor"/></svg></div>
     <span>RouteLogic Velocity</span>
     <span class="brand-account">Pilot Account #1 (NorthHub Logistics)</span>
   </div>
@@ -720,8 +846,8 @@
       </div>
       <div class="kpi-item">
         <div class="kpi-lbl">Est. workaround time / day</div>
-        <div class="kpi-val" id="kpi-mins">30 min/day</div>
-        <div class="kpi-note" id="kpi-mins-note">vs 31m baseline &middot; target &le;15m post-B11</div>
+        <div class="kpi-val" id="kpi-mins">29 min/day</div>
+        <div class="kpi-note" id="kpi-mins-note">Total workaround minutes &divide; elapsed experiment days (vs 31m baseline)</div>
       </div>
       <div class="kpi-item" id="kpi-signal-card">
         <div class="kpi-lbl">Current signal</div>
@@ -757,16 +883,15 @@
 <!-- ==================== SPLIT WORKBENCH ==================== -->
 <main class="split-workbench">
 
-  <!-- LEFT CHALK PANE: RAPID ENTRY FORM + STREAM -->
-  <div class="workbench-pane">
-
+  <!-- ENTRY PANE: RAPID 1-TAP LOGGER -->
+  <div class="entry-pane">
     <section class="pane-sec" aria-labelledby="entry-heading">
       <div class="sec-head-bar">
         <h2 id="entry-heading">Log driver&ndash;coordinator message</h2>
         <span class="sec-meta">Target logging speed: &lt;10 sec per interaction &middot; 0 PII</span>
       </div>
 
-      <p class="req-legend"><span class="req-star" aria-hidden="true">*</span> Required fields</p>
+      <p class="req-legend"><span class="req-star" aria-hidden="true">*</span> Required selections (note is optional for 1-tap logging)</p>
 
       <form id="log-form" novalidate>
         <div class="form-row-2">
@@ -818,30 +943,41 @@
           </div>
         </div>
 
-        <div class="ctrl-block">
-          <span class="ctrl-lbl" id="lbl-minutes">Workaround minutes lost <span class="req-star" aria-hidden="true">*</span></span>
-          <div class="tg-group" role="group" aria-labelledby="lbl-minutes" id="grp-minutes">
-            <button type="button" class="tg-btn tabnum" data-val="2" aria-pressed="false">2 min</button>
-            <button type="button" class="tg-btn tabnum" data-val="4" aria-pressed="true">4 min</button>
-            <button type="button" class="tg-btn tabnum" data-val="6" aria-pressed="false">6 min</button>
-            <button type="button" class="tg-btn tabnum" data-val="10" aria-pressed="false">10 min</button>
+        <div class="form-row-2">
+          <div class="ctrl-block">
+            <span class="ctrl-lbl" id="lbl-minutes">Workaround minutes lost <span class="req-star" aria-hidden="true">*</span></span>
+            <div class="tg-group" role="group" aria-labelledby="lbl-minutes" id="grp-minutes">
+              <button type="button" class="tg-btn tabnum" data-val="2" aria-pressed="false">2 min</button>
+              <button type="button" class="tg-btn tabnum" data-val="4" aria-pressed="true">4 min</button>
+              <button type="button" class="tg-btn tabnum" data-val="6" aria-pressed="false">6 min</button>
+              <button type="button" class="tg-btn tabnum" data-val="10" aria-pressed="false">10 min</button>
+            </div>
+          </div>
+
+          <div class="ctrl-block">
+            <span class="ctrl-lbl" id="lbl-shift">Shift attribution <span class="req-star" aria-hidden="true">*</span></span>
+            <div class="tg-group" role="group" aria-labelledby="lbl-shift" id="grp-shift">
+              <button type="button" class="tg-btn" data-val="Shift A" aria-pressed="true">Shift A <span class="tg-sub">(AM)</span></button>
+              <button type="button" class="tg-btn" data-val="Shift B" aria-pressed="false">Shift B <span class="tg-sub">(PM)</span></button>
+            </div>
           </div>
         </div>
 
         <div class="ctrl-block">
-          <span class="qchips-label">Quick observation chips (appends to note, never overwrites)</span>
+          <span class="qchips-label">Quick observation chips (optional &middot; appends to note without overwriting)</span>
           <div class="qchips" id="quick-chips">
-            <button type="button" class="qchip" data-cat="delivery" data-text="RT-112 confirmed stop delivered via WhatsApp after offline blank screen.">RT-112 confirmed stop delivered (offline blank)</button>
-            <button type="button" class="qchip" data-cat="eta" data-text="RT-119 called with updated stop ETA; paper manifest in cab.">RT-119 called with stop ETA (paper manifest)</button>
-            <button type="button" class="qchip" data-cat="reroute" data-text="RT-114 confused by mid-route stop sequence change; called dispatch.">RT-114 confused by mid-route reorder</button>
-            <button type="button" class="qchip" data-cat="compliance" data-text="RT-108 texted temperature log photo instead of uploading in B1.">RT-108 texted compliance temp photo</button>
+            <button type="button" class="qchip" data-cat="delivery" data-text="Driver confirmed stop via WhatsApp (app offline).">Delivery confirmed (app offline) &middot; B11</button>
+            <button type="button" class="qchip" data-cat="eta" data-text="Requested updated stop ETA.">Requested updated stop ETA &middot; B11</button>
+            <button type="button" class="qchip" data-cat="reroute" data-text="Confused by mid-shift reroute.">Confused by mid-shift reroute &middot; B6</button>
+            <button type="button" class="qchip" data-cat="compliance" data-text="Sent compliance doc photo.">Sent compliance doc photo &middot; B1</button>
+            <button type="button" class="qchip" data-cat="other" data-text="General depot / shift question.">General depot / shift question &middot; Other</button>
           </div>
         </div>
 
         <div class="ctrl-block">
-          <label class="ctrl-lbl" for="msg-note">Brief anonymized note <span class="req-star" aria-hidden="true">*</span></label>
-          <p class="field-help" id="help-msg-note">Log route codes only (for example RT-112). Never enter customer names, street addresses, email addresses, or personal phone numbers.</p>
-          <textarea class="note-in" id="msg-note" required aria-required="true" aria-describedby="help-msg-note pii-alert-text"></textarea>
+          <label class="ctrl-lbl" for="msg-note">Brief anonymized note (optional)</label>
+          <p class="field-help" id="help-msg-note">Leave blank for 1-tap logging, or add route codes only (for example RT-112). Emails and phone numbers are auto-blocked; never enter customer names or street addresses.</p>
+          <textarea class="note-in" id="msg-note" aria-describedby="help-msg-note pii-alert-text"></textarea>
 
           <div class="pii-alert" id="pii-alert" role="alert">
             <svg class="alert-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.2" r=".85" fill="currentColor"/></svg>
@@ -857,16 +993,19 @@
 
         <div class="form-foot">
           <button type="submit" class="btn btn-hivis" id="btn-log-msg">Log message</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-undo" disabled>Undo last logged</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-undo" disabled>Undo last action</button>
           <span class="log-feedback" id="log-feedback" role="status"></span>
         </div>
       </form>
     </section>
+  </div>
 
+  <!-- STREAM PANE: FILTERABLE MESSAGE LOG -->
+  <div class="stream-pane">
     <section class="pane-sec" aria-labelledby="stream-heading">
       <div class="sec-head-bar">
         <h2 id="stream-heading">Logged message stream</h2>
-        <span class="sec-meta tabnum" id="stream-count-lbl">Showing 42 of 42 messages</span>
+        <span class="sec-meta tabnum" id="stream-count-lbl">Showing latest 8 of 42 messages</span>
       </div>
 
       <div class="stream-filters">
@@ -892,8 +1031,11 @@
       </div>
 
       <div class="stream-list" id="stream-list"></div>
+      <div class="stream-more-wrap" id="stream-more-wrap" style="display:none">
+        <span class="stream-more-meta tabnum" id="stream-more-meta"></span>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-stream-toggle">Show all messages</button>
+      </div>
     </section>
-
   </div>
 
   <!-- RIGHT DEEP SPRUCE DECISION RAIL -->
@@ -934,6 +1076,15 @@
   </aside>
 
 </main>
+
+<!-- FLOATING UNDO TOAST FOR ROW REMOVALS -->
+<div class="undo-toast spruce-zone" id="undo-toast" role="status" aria-live="polite">
+  <span id="undo-toast-msg">Removed message and recalculated B11 gate.</span>
+  <span class="undo-toast-actions">
+    <button type="button" class="btn-toast-undo" id="btn-toast-undo">Undo</button>
+    <button type="button" class="btn-toast-close" id="btn-toast-close" aria-label="Dismiss notice">Dismiss</button>
+  </span>
+</div>
 
 <!-- QUARANTINED PROTOTYPE DOCK -->
 <footer class="proto-dock spruce-zone" aria-label="Prototype test controls">
@@ -1004,6 +1155,20 @@ const SAMPLE_TEMPLATES = {
   ]
 };
 
+const DEFAULT_NOTES = {
+  delivery:   'Delivery confirmation logged (no extra note).',
+  eta:        'Stop ETA update logged (no extra note).',
+  reroute:    'Reroute confusion logged (no extra note).',
+  compliance: 'Compliance doc photo logged (no extra note).',
+  other:      'Other driver–Coordinator interaction logged (no extra note).'
+};
+
+const STREAM_PREVIEW_LIMIT = 8;
+
+function defaultShiftForNow() {
+  return new Date().getHours() < 14 ? 'Shift A' : 'Shift B';
+}
+
 function buildSeed(counts, totalDays) {
   const order = [];
   const types = ['delivery', 'eta', 'reroute', 'compliance', 'other'];
@@ -1018,17 +1183,19 @@ function buildSeed(counts, totalDays) {
   const minsPool = [4, 6, 4, 10, 6, 4, 10, 6];
   const shifts = ['Shift A', 'Shift B'];
 
-  return order.map((cat, idx) => {
+  const rows = order.map((cat, idx) => {
     const day = Math.max(1, totalDays - Math.floor((idx * totalDays) / Math.max(1, order.length)));
     const shift = shifts[idx % 2];
     const hour = shift === 'Shift A' ? 8 + (idx % 6) : 14 + (idx % 6);
-    const min = String((idx * 13) % 60).padStart(2, '0');
+    const minute = (idx * 13) % 60;
     const tpl = SAMPLE_TEMPLATES[cat];
     return {
       id: `seed-${idx + 1}`,
       day,
+      hour,
+      minute,
       shift,
-      time: `Day ${day} · ${String(hour).padStart(2, '0')}:${min}`,
+      time: `Day ${day} · ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
       channel: channels[idx % channels.length],
       direction: dirs[idx % dirs.length],
       category: cat,
@@ -1036,6 +1203,9 @@ function buildSeed(counts, totalDays) {
       note: tpl[idx % tpl.length]
     };
   });
+
+  rows.sort((a, b) => (b.day - a.day) || (b.hour - a.hour) || (b.minute - a.minute));
+  return rows;
 }
 
 const SCENARIO_CONFIG = {
@@ -1057,15 +1227,19 @@ const state = {
   scenario: 'go',
   day: 9,
   messages: [],
-  sessionAddedIds: [],
+  undoStack: [],
   form: {
     channel: 'WhatsApp',
     direction: 'Driver → Coord',
     category: 'delivery',
-    minutes: 4
+    minutes: 4,
+    shift: defaultShiftForNow(),
+    categoryManuallySet: false,
+    chipApplied: false
   },
   filterCat: 'all',
-  filterChan: 'all'
+  filterChan: 'all',
+  streamExpanded: false
 };
 
 const $ = (s) => document.querySelector(s);
@@ -1080,27 +1254,84 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-const PHONE_RE = /(?:\+|00)?(?:\(\d{1,4}\)|\d{1,4})(?:[\s.-]?\(?\d{2,4}\)?){1,5}/g;
-const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const EMAIL_RE = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
+const EMAIL_RE_G = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
 
-function isPhoneMatch(m) {
-  if (ISO_DATE_RE.test(m.trim())) return false;
-  return m.replace(/\D/g, '').length >= 7;
+const SAFE_TOKEN_PAT = [
+  '\\b(?:RT|PO)-\\d+\\b',
+  '\\bOrder\\s+#?\\d+\\b',
+  '\\b\\d{4}-\\d{2}-\\d{2}\\b',
+  '\\b\\d{2}[-./]\\d{2}[-./]\\d{4}\\b',
+  '\\b\\d{1,2}\\.\\d{2}\\s*[-–]\\s*\\d{1,2}\\.\\d{2}\\b'
+].join('|');
+
+const PHONE_SCAN_RE = new RegExp(
+  `(${SAFE_TOKEN_PAT})|((?:\\+|00)?(?:\\(\\d{1,4}\\)|\\d{1,4})(?:[ ./-]?\\(?\\d{1,4}\\)?){1,12})`,
+  'gi'
+);
+
+const DOCK_PAIR_RE = /^\d{4}\s+\d{4}$/;
+const TIME_24H_RANGE_RE = /^(?:[01]\d|2[0-3])[0-5]\d\s*[-–]\s*(?:[01]\d|2[0-3])[0-5]\d$/;
+
+function isPhoneMatch(m, fullText, offset) {
+  const trimmed = m.trim();
+  if (DOCK_PAIR_RE.test(trimmed) || TIME_24H_RANGE_RE.test(trimmed)) return false;
+  if (fullText !== undefined && offset !== undefined) {
+    const before = fullText.slice(0, offset);
+    const after = fullText.slice(offset + m.length);
+    if (/[A-Za-z0-9]$/.test(before) || /^[A-Za-z0-9]/.test(after)) return false;
+  }
+  return trimmed.replace(/\D/g, '').length >= 7;
 }
 
 function detectPII(text) {
+  const str = String(text ?? '');
   const hits = [];
-  const emailRe = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|[^\s]+@[^\s]+/i;
-  if (emailRe.test(text)) hits.push('email address');
-  const phoneMatches = text.match(PHONE_RE) || [];
-  if (phoneMatches.some(isPhoneMatch)) hits.push('phone number');
+  if (EMAIL_RE.test(str)) hits.push('email address');
+  const withoutEmails = str.replace(EMAIL_RE_G, ' ');
+  let hasPhone = false;
+  PHONE_SCAN_RE.lastIndex = 0;
+  let match;
+  while ((match = PHONE_SCAN_RE.exec(withoutEmails)) !== null) {
+    if (match[1]) continue;
+    if (match[2] && isPhoneMatch(match[2], withoutEmails, match.index)) {
+      hasPhone = true;
+      break;
+    }
+  }
+  if (hasPhone) hits.push('phone number');
   return hits;
 }
 
 function scrubPII(text) {
-  let out = text.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|[^\s]+@[^\s]+/gi, '[REDACTED-EMAIL]');
-  out = out.replace(PHONE_RE, (m) => (isPhoneMatch(m) ? '[REDACTED-PHONE]' : m));
+  let out = String(text ?? '').replace(EMAIL_RE_G, '[REDACTED-EMAIL]');
+  PHONE_SCAN_RE.lastIndex = 0;
+  out = out.replace(PHONE_SCAN_RE, (full, safeTok, phoneCand, offset, src) => {
+    if (safeTok) return safeTok;
+    if (phoneCand && isPhoneMatch(phoneCand, src, offset)) return '[REDACTED-PHONE]';
+    return full;
+  });
   return out;
+}
+
+function syncToggleGroup(selector, val) {
+  const target = String(val);
+  $$(selector + ' button').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.val === target ? 'true' : 'false');
+  });
+}
+
+let undoToastTimer = null;
+function showUndoToast(msg) {
+  const toast = $('#undo-toast');
+  $('#undo-toast-msg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(undoToastTimer);
+  undoToastTimer = setTimeout(() => { toast.classList.remove('show'); }, 8000);
+}
+function hideUndoToast() {
+  clearTimeout(undoToastTimer);
+  $('#undo-toast').classList.remove('show');
 }
 
 function loadScenario(key) {
@@ -1108,18 +1339,35 @@ function loadScenario(key) {
   state.scenario = key;
   state.day = cfg.day;
   state.messages = buildSeed(cfg.counts, cfg.day);
-  state.sessionAddedIds = [];
+  state.undoStack = [];
   state.filterCat = 'all';
   state.filterChan = 'all';
+  state.streamExpanded = false;
+  state.form = {
+    channel: 'WhatsApp',
+    direction: 'Driver → Coord',
+    category: 'delivery',
+    minutes: 4,
+    shift: defaultShiftForNow(),
+    categoryManuallySet: false,
+    chipApplied: false
+  };
 
   $('#msg-note').value = '';
   clearPiiError();
+  hideUndoToast();
   $('#log-feedback').textContent = '';
   $('#export-status').textContent = '';
+  $('#export-status').classList.remove('is-err');
 
   $$('.proto-sim button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sc === key ? 'true' : 'false'));
-  $$('#filter-cat .f-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.val === 'all' ? 'true' : 'false'));
-  $$('#filter-chan .f-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.val === 'all' ? 'true' : 'false'));
+  syncToggleGroup('#grp-channel', state.form.channel);
+  syncToggleGroup('#grp-direction', state.form.direction);
+  syncToggleGroup('#grp-category', state.form.category);
+  syncToggleGroup('#grp-minutes', state.form.minutes);
+  syncToggleGroup('#grp-shift', state.form.shift);
+  syncToggleGroup('#filter-cat', 'all');
+  syncToggleGroup('#filter-chan', 'all');
 
   renderAll();
 }
@@ -1149,12 +1397,25 @@ function computeStats() {
   }
 
   const nonB11 = [
-    { key: 'reroute', count: counts.reroute, pct: pct(counts.reroute), label: 'Reroute confusion', action: 'Elevate B6 · Driver Alert Notifications into Next ahead of B11.' },
-    { key: 'compliance', count: counts.compliance, pct: pct(counts.compliance), label: 'Compliance doc photos', action: 'Expand B1 · Mobile Compliance Upload before building B11.' },
-    { key: 'other', count: counts.other, pct: pct(counts.other), label: 'Other operational friction', action: 'Run a 30-min NorthHub ops review before committing Next capacity.' }
+    { key: 'reroute', count: counts.reroute, pct: pct(counts.reroute), label: 'Reroute confusion', shortBet: 'Reroute (B6)', action: 'Elevate B6 · Driver Alert Notifications into Next ahead of B11.' },
+    { key: 'compliance', count: counts.compliance, pct: pct(counts.compliance), label: 'Compliance doc photos', shortBet: 'Compliance (B1)', action: 'Expand B1 · Mobile Compliance Upload before building B11.' },
+    { key: 'other', count: counts.other, pct: pct(counts.other), label: 'Other operational friction', shortBet: 'Other', action: 'Run a 30-min NorthHub ops review before committing Next capacity.' }
   ].sort((a, b) => b.count - a.count);
 
-  return { total, counts, chans, shifts, b11Count, b11Pct, pct, totalMins, minPerDay, verdict, topRunnerUp: nonB11[0] };
+  const maxNonB11 = nonB11[0].count;
+  const topRunnerUps = nonB11.filter(item => item.count === maxNonB11);
+  const isRunnerUpTie = topRunnerUps.length > 1 && maxNonB11 > 0;
+  const runnerUpSummary = isRunnerUpTie
+    ? `Tied between ${topRunnerUps.map(x => x.shortBet).join(' and ')}`
+    : `Top runner-up: ${nonB11[0].label}`;
+
+  return {
+    total, counts, chans, shifts, b11Count, b11Pct, pct, totalMins, minPerDay, verdict,
+    topRunnerUp: nonB11[0],
+    topRunnerUps,
+    isRunnerUpTie,
+    runnerUpSummary
+  };
 }
 
 function renderAll() {
@@ -1172,7 +1433,7 @@ function renderAll() {
   if (s.verdict === 'go') {
     pill.innerHTML = `${CAT_ICONS.b11}GO &middot; Keep B11 in Next`;
   } else if (s.verdict === 'pivot') {
-    pill.innerHTML = `${CAT_ICONS.b1}HOLD &middot; Rethink B11`;
+    pill.innerHTML = `${CAT_ICONS.b1}RETHINK &middot; Pivot`;
   } else {
     pill.innerHTML = `${CAT_ICONS.oth}Collecting sample (${s.total}/40)`;
   }
@@ -1182,7 +1443,7 @@ function renderAll() {
   $('#kpi-share-note').textContent = s.total > 0
     ? `vs 50% B11 Gate (${s.b11Count} of ${s.total} msgs)`
     : 'vs 50% B11 Gate (no messages yet)';
-  $('#kpi-share-card').className = `kpi-item ${s.verdict === 'pivot' ? 'warn' : 'primary'}`;
+  $('#kpi-share-card').className = `kpi-item ${s.verdict === 'go' ? 'primary' : (s.verdict === 'pivot' ? 'warn' : '')}`;
 
   $('#kpi-count').textContent = `${s.total} / 40`;
   $('#kpi-count-note').textContent = s.total >= 40
@@ -1191,8 +1452,8 @@ function renderAll() {
 
   $('#kpi-mins').textContent = `${s.minPerDay} min/day`;
   $('#kpi-mins-note').textContent = s.total > 0
-    ? `${s.totalMins}m logged across ${state.day}d (vs 31m baseline)`
-    : 'vs 31m baseline · target ≤15m post-B11';
+    ? `${s.totalMins}m ÷ ${state.day} elapsed days (vs 31m baseline)`
+    : 'Total workaround minutes ÷ elapsed experiment days (vs 31m baseline)';
 
   const sigCard = $('#kpi-signal-card');
   sigCard.className = `kpi-item ${s.verdict === 'go' ? 'primary' : (s.verdict === 'pivot' ? 'warn' : '')}`;
@@ -1200,8 +1461,8 @@ function renderAll() {
     $('#kpi-signal').textContent = 'GO · Keep B11';
     $('#kpi-signal-note').textContent = 'B11 stays committed in Next (Weeks 5–8)';
   } else if (s.verdict === 'pivot') {
-    $('#kpi-signal').textContent = 'HOLD · Rethink B11';
-    $('#kpi-signal-note').textContent = `Top runner-up: ${s.topRunnerUp.label}`;
+    $('#kpi-signal').textContent = 'RETHINK · Pivot';
+    $('#kpi-signal-note').textContent = s.runnerUpSummary;
   } else {
     $('#kpi-signal').textContent = 'Collecting sample';
     $('#kpi-signal-note').textContent = `Need ${40 - s.total} more messages (n ≥ 40)`;
@@ -1223,7 +1484,15 @@ function renderAll() {
 
   renderDecisionRail(s);
   renderStream();
-  $('#btn-undo').disabled = state.sessionAddedIds.length === 0;
+
+  const undoBtn = $('#btn-undo');
+  undoBtn.disabled = state.undoStack.length === 0;
+  if (state.undoStack.length === 0) {
+    undoBtn.textContent = 'Undo last action';
+  } else {
+    const top = state.undoStack[state.undoStack.length - 1];
+    undoBtn.textContent = top.type === 'remove' ? 'Undo remove' : 'Undo last logged';
+  }
 }
 
 function renderDecisionRail(s) {
@@ -1247,10 +1516,16 @@ function renderDecisionRail(s) {
     runner.style.display = 'none';
   } else {
     $('#verdict-kicker').innerHTML = `${CAT_ICONS.b1}Below 50% threshold (n = ${s.total})`;
-    $('#verdict-title').textContent = 'RETHINK · Pivot to top driver blocker';
+    $('#verdict-title').textContent = 'RETHINK · Pivot';
     $('#verdict-copy').textContent = `Delivery + Stop ETA traffic is only ${s.b11Pct.toFixed(1)}% (${s.b11Count} of ${s.total}), below the 50% bar. Pause B11 before writing code and reshape Next around the actual dominant shadow traffic.`;
     runner.style.display = 'block';
-    runner.innerHTML = `<strong>If not B11, what wins?</strong>${escapeHtml(s.topRunnerUp.label)} leads non-B11 traffic at ${s.topRunnerUp.pct.toFixed(1)}% (${s.topRunnerUp.count} msgs). Recommendation: ${escapeHtml(s.topRunnerUp.action)}`;
+    if (s.isRunnerUpTie) {
+      const tiedNames = s.topRunnerUps.map(x => x.shortBet).join(' and ');
+      const tiedActions = s.topRunnerUps.map(x => x.action).join(' Or ');
+      runner.innerHTML = `<strong>If not B11, what wins?</strong>Tied between ${escapeHtml(tiedNames)} at ${s.topRunnerUps[0].pct.toFixed(1)}% (${s.topRunnerUps[0].count} msgs each). Recommendation: ${escapeHtml(tiedActions)}`;
+    } else {
+      runner.innerHTML = `<strong>If not B11, what wins?</strong>${escapeHtml(s.topRunnerUp.label)} leads non-B11 traffic at ${s.topRunnerUp.pct.toFixed(1)}% (${s.topRunnerUp.count} msgs). Recommendation: ${escapeHtml(s.topRunnerUp.action)}`;
+    }
   }
 
   const order = ['delivery', 'eta', 'reroute', 'compliance', 'other'];
@@ -1288,20 +1563,37 @@ function renderStream() {
     return catOk && chanOk;
   });
 
-  $('#stream-count-lbl').textContent = `Showing ${filtered.length} of ${state.messages.length} messages`;
-
   const list = $('#stream-list');
+  const moreWrap = $('#stream-more-wrap');
+  const moreMeta = $('#stream-more-meta');
+  const toggleBtn = $('#btn-stream-toggle');
+
   if (filtered.length === 0) {
+    $('#stream-count-lbl').textContent = `Showing 0 of ${state.messages.length} messages`;
+    moreWrap.style.display = 'none';
     list.innerHTML = `
       <div class="stream-empty">
-        <strong>${state.messages.length === 0 ? 'No messages logged yet (Day 1 · Fresh)' : 'No messages match the current filters'}</strong>
+        <strong>${state.messages.length === 0 ? `No messages logged yet (Day ${state.day} of 14)` : 'No messages match the current filters'}</strong>
         <span>${state.messages.length === 0 ? 'Use the 1-tap entry form above to log your first driver–Coordinator interaction and watch the minimum sample gate (n ≥ 40) track live.' : 'Clear category or channel filters to view all logged messages.'}</span>
       </div>
     `;
     return;
   }
 
-  list.innerHTML = filtered.map(m => {
+  const canCollapse = filtered.length > STREAM_PREVIEW_LIMIT;
+  const visible = (!state.streamExpanded && canCollapse)
+    ? filtered.slice(0, STREAM_PREVIEW_LIMIT)
+    : filtered;
+
+  if (!state.streamExpanded && canCollapse) {
+    $('#stream-count-lbl').textContent = filtered.length === state.messages.length
+      ? `Showing latest ${visible.length} of ${state.messages.length} messages`
+      : `Showing latest ${visible.length} of ${filtered.length} matching (${state.messages.length} total)`;
+  } else {
+    $('#stream-count-lbl').textContent = `Showing ${filtered.length} of ${state.messages.length} messages`;
+  }
+
+  list.innerHTML = visible.map(m => {
     const meta = CATEGORIES[m.category] || CATEGORIES.other;
     return `
       <article class="msg-row cat-${escapeHtml(m.category)}" data-id="${escapeHtml(m.id)}">
@@ -1320,6 +1612,19 @@ function renderStream() {
       </article>
     `;
   }).join('');
+
+  if (canCollapse) {
+    moreWrap.style.display = 'flex';
+    if (state.streamExpanded) {
+      moreMeta.textContent = `Showing all ${filtered.length} messages`;
+      toggleBtn.textContent = `Show latest ${STREAM_PREVIEW_LIMIT}`;
+    } else {
+      moreMeta.textContent = `${filtered.length - visible.length} older messages collapsed`;
+      toggleBtn.textContent = `Show all ${filtered.length} messages`;
+    }
+  } else {
+    moreWrap.style.display = 'none';
+  }
 }
 
 function showPiiError(title, detail, showScrub) {
@@ -1350,11 +1655,20 @@ function bindToggleGroup(selector, onChange) {
 
 bindToggleGroup('#grp-channel', (val) => { state.form.channel = val; });
 bindToggleGroup('#grp-direction', (val) => { state.form.direction = val; });
-bindToggleGroup('#grp-category', (val) => { state.form.category = val; });
+bindToggleGroup('#grp-category', (val) => {
+  state.form.category = val;
+  state.form.categoryManuallySet = true;
+});
 bindToggleGroup('#grp-minutes', (val) => { state.form.minutes = Number(val); });
+bindToggleGroup('#grp-shift', (val) => { state.form.shift = val; });
 
 bindToggleGroup('#filter-cat', (val) => { state.filterCat = val; renderStream(); });
 bindToggleGroup('#filter-chan', (val) => { state.filterChan = val; renderStream(); });
+
+$('#btn-stream-toggle').addEventListener('click', () => {
+  state.streamExpanded = !state.streamExpanded;
+  renderStream();
+});
 
 $('#quick-chips').addEventListener('click', (ev) => {
   const chip = ev.target.closest('.qchip');
@@ -1368,10 +1682,11 @@ $('#quick-chips').addEventListener('click', (ev) => {
     noteEl.value = `${cur} ${text}`;
   }
   const cat = chip.dataset.cat;
-  if (cat) {
+  if (cat && !state.form.categoryManuallySet && !state.form.chipApplied) {
     state.form.category = cat;
-    $$('#grp-category button').forEach(b => b.setAttribute('aria-pressed', b.dataset.val === cat ? 'true' : 'false'));
+    syncToggleGroup('#grp-category', cat);
   }
+  state.form.chipApplied = true;
   const hits = detectPII(noteEl.value);
   if (hits.length === 0) clearPiiError();
   noteEl.focus();
@@ -1379,6 +1694,7 @@ $('#quick-chips').addEventListener('click', (ev) => {
 
 $('#msg-note').addEventListener('input', () => {
   const val = $('#msg-note').value;
+  if (!val.trim()) state.form.chipApplied = false;
   const hits = detectPII(val);
   if (hits.length > 0) {
     showPiiError(
@@ -1394,7 +1710,16 @@ $('#msg-note').addEventListener('input', () => {
 $('#btn-scrub-pii').addEventListener('click', () => {
   const noteEl = $('#msg-note');
   noteEl.value = scrubPII(noteEl.value);
-  clearPiiError();
+  const remaining = detectPII(noteEl.value);
+  if (remaining.length > 0) {
+    showPiiError(
+      'Privacy Guard still detected personal data',
+      `Detected remaining ${remaining.join(' and ')} after scrub. Please remove personal contact details manually before logging.`,
+      true
+    );
+  } else {
+    clearPiiError();
+  }
   noteEl.focus();
 });
 
@@ -1402,24 +1727,18 @@ $('#log-form').addEventListener('submit', (ev) => {
   ev.preventDefault();
   const noteEl = $('#msg-note');
   const raw = noteEl.value.trim();
-  if (!raw) {
-    showPiiError(
-      'Brief note required',
-      'Enter a short anonymized observation (or pick a quick observation chip) using route codes only before logging.',
-      false
-    );
-    noteEl.focus();
-    return;
-  }
-  const hits = detectPII(raw);
-  if (hits.length > 0) {
-    showPiiError(
-      'Privacy Guard blocked save',
-      `Detected ${hits.join(' and ')} in note. Remove personal contact details and log route codes only (for example RT-112).`,
-      true
-    );
-    noteEl.focus();
-    return;
+
+  if (raw) {
+    const hits = detectPII(raw);
+    if (hits.length > 0) {
+      showPiiError(
+        'Privacy Guard blocked save',
+        `Detected ${hits.join(' and ')} in note. Remove personal contact details and log route codes only (for example RT-112).`,
+        true
+      );
+      noteEl.focus();
+      return;
+    }
   }
 
   clearPiiError();
@@ -1427,49 +1746,72 @@ $('#log-form').addEventListener('submit', (ev) => {
   const hh = String(now.getHours()).padStart(2, '0');
   const mm = String(now.getMinutes()).padStart(2, '0');
   const id = `live-${Date.now()}-${Math.random().toString(16).slice(2, 6)}`;
+  const finalNote = raw || DEFAULT_NOTES[state.form.category] || 'Interaction logged (no extra note).';
   const entry = {
     id,
     day: state.day,
-    shift: now.getHours() < 14 ? 'Shift A' : 'Shift B',
+    hour: now.getHours(),
+    minute: now.getMinutes(),
+    shift: state.form.shift,
     time: `Day ${state.day} · ${hh}:${mm}`,
     channel: state.form.channel,
     direction: state.form.direction,
     category: state.form.category,
     minutes: state.form.minutes,
-    note: raw
+    note: finalNote
   };
 
   state.messages.unshift(entry);
-  state.sessionAddedIds.push(id);
+  state.undoStack.push({ type: 'add', id });
+  state.form.categoryManuallySet = false;
+  state.form.chipApplied = false;
   noteEl.value = '';
-  $('#log-feedback').textContent = `Logged ${CATEGORIES[entry.category].short} (${entry.minutes}m).`;
+  hideUndoToast();
+  $('#log-feedback').textContent = `Logged ${CATEGORIES[entry.category].short} (${entry.minutes}m, ${entry.shift}).`;
   renderAll();
 });
 
-$('#btn-undo').addEventListener('click', () => {
-  const lastId = state.sessionAddedIds.pop();
-  if (!lastId) return;
-  state.messages = state.messages.filter(m => m.id !== lastId);
-  $('#log-feedback').textContent = 'Undid last logged entry.';
+function performUndo() {
+  const last = state.undoStack.pop();
+  if (!last) return;
+  if (last.type === 'add') {
+    state.messages = state.messages.filter(m => m.id !== last.id);
+    $('#log-feedback').textContent = 'Undid last logged entry.';
+  } else if (last.type === 'remove') {
+    const idx = Math.max(0, Math.min(last.index, state.messages.length));
+    state.messages.splice(idx, 0, last.entry);
+    $('#log-feedback').textContent = 'Restored removed message and recalculated B11 gate.';
+  }
+  hideUndoToast();
   renderAll();
-});
+}
+
+$('#btn-undo').addEventListener('click', performUndo);
+$('#btn-toast-undo').addEventListener('click', performUndo);
+$('#btn-toast-close').addEventListener('click', hideUndoToast);
 
 $('#stream-list').addEventListener('click', (ev) => {
   const btn = ev.target.closest('[data-remove]');
   if (!btn) return;
   const id = btn.dataset.remove;
-  state.messages = state.messages.filter(m => m.id !== id);
-  state.sessionAddedIds = state.sessionAddedIds.filter(x => x !== id);
+  const index = state.messages.findIndex(m => m.id === id);
+  if (index === -1) return;
+  const [removed] = state.messages.splice(index, 1);
+  state.undoStack.push({ type: 'remove', entry: removed, index });
   $('#log-feedback').textContent = 'Removed message and recalculated B11 gate.';
+  showUndoToast(`Removed ${removed.time} · B11 gate recalculated.`);
   renderAll();
 });
 
 function buildReadoutSummary() {
   const s = computeStats();
+  const pivotRunnerLine = s.isRunnerUpTie
+    ? `${s.runnerUpSummary} (${s.topRunnerUps[0].pct.toFixed(1)}% each)`
+    : `top runner-up is ${s.topRunnerUp.label} (${s.topRunnerUp.pct.toFixed(1)}%) -> ${s.topRunnerUp.action}`;
   const verdictLine = s.verdict === 'go'
     ? 'GO — Keep B11 (Offline 1-Tap Delivery Confirmation) committed in Next (Weeks 5–8)'
     : (s.verdict === 'pivot'
-      ? `RETHINK / PIVOT — Hold B11; top runner-up is ${s.topRunnerUp.label} (${s.topRunnerUp.pct.toFixed(1)}%) -> ${s.topRunnerUp.action}`
+      ? `RETHINK · Pivot — Hold B11; ${pivotRunnerLine}`
       : `COLLECTING SAMPLE — ${s.total}/40 minimum interactions logged (${40 - s.total} remaining)`);
 
   return [
@@ -1478,7 +1820,7 @@ function buildReadoutSummary() {
     `Progress: Day ${state.day} of 14 | Sample: ${s.total} messages (min gate: 40)`,
     `B11 Qualifying Share (Delivery + Stop ETA): ${s.b11Pct.toFixed(1)}% (${s.b11Count}/${s.total}) vs 50% Gate`,
     `Verdict: ${verdictLine}`,
-    `Estimated Workaround Time: ${s.minPerDay} min/day (${s.totalMins}m total vs 31m baseline; target <=15m post-B11)`,
+    `Estimated Workaround Time: ${s.minPerDay} min/day (${s.totalMins}m ÷ ${state.day} elapsed days vs 31m baseline; target <=15m post-B11)`,
     '',
     'Category Breakdown:',
     `- Delivery confirmation (B11): ${s.counts.delivery} (${s.pct(s.counts.delivery).toFixed(1)}%)`,
@@ -1488,22 +1830,65 @@ function buildReadoutSummary() {
     `- Other: ${s.counts.other} (${s.pct(s.counts.other).toFixed(1)}%)`,
     '',
     `Channels: WhatsApp ${s.chans.WhatsApp} | Phone call ${s.chans['Phone call']} | SMS ${s.chans.SMS}`,
+    `Shifts: Shift A ${s.shifts['Shift A']} | Shift B ${s.shifts['Shift B']}`,
     'Guardrails: Engineering hours = 0 hrs | PII compliance = 100% clean | CS Lead overhead <=15 min/day'
   ].join('\n');
 }
 
-$('#btn-copy-readout').addEventListener('click', () => {
+async function copyTextReliable(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      // fallback to hidden textarea + execCommand
+    }
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-9999px';
+  ta.style.left = '-9999px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (_) {
+    ok = false;
+  }
+  document.body.removeChild(ta);
+  return Boolean(ok);
+}
+
+let exportStatusTimer = null;
+$('#btn-copy-readout').addEventListener('click', async () => {
   const text = buildReadoutSummary();
   window.__lastReadoutSummary = text;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).catch(() => {});
+  const ok = await copyTextReliable(text);
+  const statusEl = $('#export-status');
+  clearTimeout(exportStatusTimer);
+  if (ok) {
+    statusEl.classList.remove('is-err');
+    statusEl.textContent = 'Week-2 readout copied to clipboard.';
+  } else {
+    statusEl.classList.add('is-err');
+    statusEl.textContent = 'Clipboard unavailable — use Download CSV Log or copy manually.';
   }
-  $('#export-status').textContent = 'Week-2 readout copied to clipboard.';
-  setTimeout(() => { $('#export-status').textContent = ''; }, 3000);
+  exportStatusTimer = setTimeout(() => {
+    statusEl.textContent = '';
+    statusEl.classList.remove('is-err');
+  }, 4000);
 });
 
 function csvCell(val) {
-  const s = String(val ?? '');
+  let s = String(val ?? '');
+  if (/^[\s]*[=+\-@\t\r]/.test(s)) {
+    s = "'" + s;
+  }
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
