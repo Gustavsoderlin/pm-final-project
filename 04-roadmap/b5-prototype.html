@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RouteLogic Velocity · Step Progress Indicator (B5)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
@@ -62,6 +63,12 @@
 
     --r-sm: 4px;
     --r-md: 6px;
+    --check-cut: var(--white);
+  }
+
+  .spruce-zone,
+  .drawer-step-btn[aria-current="step"] {
+    --check-cut: var(--spruce);
   }
 
   * { box-sizing: border-box; }
@@ -127,6 +134,7 @@
     display: flex; align-items: center; gap: 4px;
     min-width: 0;
   }
+  .b5-stepper.preview-hidden { display: none; }
   .b5-sep {
     color: var(--spruce-line);
     font-size: 12px;
@@ -225,6 +233,9 @@
   /* ==================== MOBILE COMPACT STEP STRIP & EXPANDABLE DRAWER ==================== */
   .mobile-strip-shell {
     display: none;
+    position: sticky;
+    top: 60px;
+    z-index: 39;
     background: var(--limestone);
     border-bottom: 1px solid var(--rule-strong);
   }
@@ -238,14 +249,23 @@
     display: flex; align-items: center; gap: 8px; min-width: 0;
     font-size: 13px; font-weight: 700; color: var(--ink);
   }
+  .ms-ico-wrap, .ds-ico-wrap {
+    display: inline-flex; align-items: center; flex-shrink: 0;
+  }
+  .ico-complete  { color: var(--clear); }
+  .ico-active    { color: var(--spruce); }
+  .ico-attention { color: var(--vermilion); }
+  .ico-skipped   { color: var(--ochre); }
+  .ico-upcoming  { color: var(--muted); }
   .ms-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ms-right {
     display: flex; align-items: center; gap: 10px; flex-shrink: 0;
   }
   .ms-due {
-    font-size: 12.5px; font-weight: 600; color: var(--ochre);
+    font-size: 12.5px; font-weight: 600; color: var(--ink-2);
     white-space: nowrap;
   }
+  .ms-due.amber { color: var(--ochre); }
   .ms-due.done { color: var(--clear); }
   .ms-toggle-btn {
     display: inline-flex; align-items: center; gap: 6px;
@@ -261,6 +281,8 @@
     background: var(--white);
     border-top: 1px solid var(--rule);
     padding: 12px 20px 14px;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
   }
   .mobile-drawer.open { display: block; }
   .mobile-drawer-inner {
@@ -282,6 +304,11 @@
   .drawer-step-btn[aria-current="step"] {
     background: var(--spruce); color: var(--white); border-color: var(--spruce);
   }
+  .drawer-step-btn[aria-current="step"] .ico-complete  { color: var(--hivis); }
+  .drawer-step-btn[aria-current="step"] .ico-active    { color: var(--hivis); }
+  .drawer-step-btn[aria-current="step"] .ico-attention { color: var(--spruce-err-icon); }
+  .drawer-step-btn[aria-current="step"] .ico-skipped   { color: var(--spruce-warn-time); }
+  .drawer-step-btn[aria-current="step"] .ico-upcoming  { color: var(--spruce-muted); }
   .ds-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .ds-sub { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
   .drawer-step-btn[aria-current="step"] .ds-sub { color: var(--spruce-muted); }
@@ -550,7 +577,7 @@
     transition: background .12s;
   }
   .tl-btn:hover { background: var(--spruce-mid); }
-  .tl-btn[aria-current="step"] { background: var(--spruce-mid); }
+  .tl-btn.is-active { background: var(--spruce-mid); }
   .tl-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .tl-name { font-size: 13px; font-weight: 600; color: var(--white); display: block; }
   .tl-sub { font-size: 11.5px; color: var(--spruce-muted); display: block; font-variant-numeric: tabular-nums; }
@@ -679,6 +706,7 @@
     .brand { font-size: 14px; gap: 7px; }
     .op-user { display: none; }
     .countdown-pill { font-size: 11.5px; padding: 4px 8px; }
+    .mobile-strip-shell { top: 52px; }
     .mobile-strip-bar { padding: 8px 14px; gap: 8px; }
     .ms-toggle-btn { min-height: 44px; padding: 8px 11px; }
     .mobile-drawer { padding: 10px 14px 12px; }
@@ -702,7 +730,7 @@
 
 <header class="topbar spruce-zone">
   <div class="brand">
-    <div class="brand-mark">RL</div>
+    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="currentColor"/></svg></div>
     <span>RouteLogic Velocity</span>
     <span class="brand-depot">Depot North</span>
   </div>
@@ -711,9 +739,9 @@
   <nav class="b5-stepper" id="desktop-stepper" aria-label="Shift A workflow stages"></nav>
 
   <div class="top-right">
-    <span class="countdown-pill amber tabnum" id="countdown-pill">
+    <span class="countdown-pill tabnum" id="countdown-pill">
       <svg class="cd-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 2.5V5.2L6.8 6.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      <span id="countdown-text">14 min to Shift B</span>
+      <span id="countdown-text">42 min to Shift B</span>
     </span>
     <div class="op-user">
       <div class="op-avatar">GS</div>
@@ -726,7 +754,7 @@
 <div class="mobile-strip-shell" id="mobile-strip-shell">
   <div class="mobile-strip-bar">
     <div class="ms-left">
-      <span id="ms-state-icon" aria-hidden="true"></span>
+      <span class="ms-ico-wrap" id="ms-state-icon" aria-hidden="true"></span>
       <span class="ms-label tabnum" id="ms-label">Step 2 of 4 &middot; Compliance</span>
     </div>
     <div class="ms-right">
@@ -789,7 +817,7 @@
       <h3 class="rail-subhead">Pilot funnel guardrail readout</h3>
       <div class="guardrail-box">
         <div class="gr-row">
-          <span>Mid-funnel drop-off target</span>
+          <span>Drop-off before Handoff</span>
           <span class="gr-val">69% &rarr; &le;35%</span>
         </div>
         <div class="gr-row">
@@ -824,12 +852,13 @@
     <span class="proto-label">B5 Scenarios</span>
     <div class="proto-sim" role="group" aria-label="B5 prototype presets">
       <button type="button" data-sc="midshift" aria-pressed="true">Mid-shift (Step 2)</button>
-      <button type="button" data-sc="blocked" aria-pressed="false">Blocked (2 holds)</button>
+      <button type="button" data-sc="blocked" aria-pressed="false">Sensor stall (Step 2)</button>
       <button type="button" data-sc="jump" aria-pressed="false">Out-of-order jump</button>
       <button type="button" data-sc="complete" aria-pressed="false">All 4 complete</button>
     </div>
   </div>
   <div class="proto-right">
+    <button type="button" class="proto-btn" id="btn-toggle-clock" aria-pressed="false">&lt;15m clock</button>
     <button type="button" class="proto-btn" id="btn-toggle-mobile-preview" aria-pressed="false">Mobile strip</button>
     <button type="button" class="proto-btn" id="btn-reset">Reset demo</button>
     <a class="proto-link" href="b5-prd.html">B5 PRD</a>
@@ -846,7 +875,7 @@ const STAGE_META = [
 ];
 
 const ICONS = {
-  complete: '<svg class="step-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="currentColor"/><path d="M3.6 6.2L5.2 7.8L8.5 4.4" fill="none" stroke="var(--spruce)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  complete: '<svg class="step-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="currentColor"/><path d="M3.6 6.2L5.2 7.8L8.5 4.4" fill="none" stroke="var(--check-cut, var(--white))" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   active:   '<svg class="step-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6" r="2.1" fill="currentColor"/></svg>',
   attention:'<svg class="step-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.3" fill="none" stroke="currentColor" stroke-width="2.1"/></svg>',
   skipped:  '<svg class="step-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 1.4 A4.6 4.6 0 0 0 6 10.6 Z" fill="currentColor"/></svg>',
@@ -854,7 +883,7 @@ const ICONS = {
 };
 
 const TAG_ICONS = {
-  ok:   '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>',
+  ok:   '<svg class="st-ico" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="currentColor"/><path d="M3.6 6.2L5.2 7.8L8.5 4.4" fill="none" stroke="var(--check-cut, var(--white))" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   act:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="5" r="1.8" fill="currentColor"/></svg>',
   crit: '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
   adv:  '<svg class="st-ico" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor"/></svg>',
@@ -868,11 +897,15 @@ const state = {
   assignDone: true,
   compDone: false,
   sensorStall: false,
+  wasCompDoneBeforeStall: false,
+  compCompletedAtBeforeStall: null,
+  compElapsedBeforeStall: null,
   handoffDone: false,
   reportDone: false,
+  shiftMinsLeft: 42,
   closingRemark: '',
   completedAt: { 1: '06:14:22', 2: null, 3: null, 4: null },
-  elapsed: { 1: '1m 24s', 2: 'In progress', 3: 'Pending', 4: 'Pending' },
+  elapsed: { 1: '1m 24s', 2: null, 3: null, 4: null },
   events: [],
   drawerOpen: false,
   mobilePreview: false
@@ -973,11 +1006,42 @@ function statusHumanLabel(st) {
   return 'Upcoming';
 }
 
+function isMobileStepperActive() {
+  return state.mobilePreview || (window.matchMedia && window.matchMedia('(max-width: 1180px)').matches);
+}
+
+function getStageSublabel(id) {
+  const m = STAGE_META[id - 1];
+  if (isStageComplete(id) && state.completedAt[id]) {
+    return `Done ${state.completedAt[id]} \u00B7 ${state.elapsed[id] || m.target}`;
+  }
+  let live;
+  if (id === 1) {
+    if (1 < state.activeStage) live = 'Skipped (2 open)';
+    else if (state.activeStage === 1) live = 'In progress';
+    else live = 'Upcoming';
+  } else if (id === 2) {
+    if (state.sensorStall) live = 2 < state.activeStage ? 'Skipped (sensor stall)' : 'Sensor stall';
+    else if (2 < state.activeStage) live = 'Skipped (2 holds)';
+    else live = 'Blocked: 2 holds';
+  } else if (id === 3) {
+    if (3 < state.activeStage) live = 'Skipped (3 exceptions)';
+    else if (state.activeStage === 3) live = 'In progress';
+    else live = 'Upcoming';
+  } else {
+    live = state.activeStage === 4 ? 'In progress' : 'Upcoming';
+  }
+  return `${live} \u00B7 ${m.target}`;
+}
+
 function loadPreset(presetKey) {
   state.preset = presetKey;
   state.events = [];
   state.closingRemark = '';
   state.drawerOpen = false;
+  state.wasCompDoneBeforeStall = false;
+  state.compCompletedAtBeforeStall = null;
+  state.compElapsedBeforeStall = null;
 
   if (presetKey === 'midshift') {
     state.activeStage = 2;
@@ -987,9 +1051,10 @@ function loadPreset(presetKey) {
     state.sensorStall = false;
     state.handoffDone = false;
     state.reportDone = false;
+    state.shiftMinsLeft = 42;
     state.completedAt = { 1: '06:14:22', 2: null, 3: null, 4: null };
-    state.elapsed = { 1: '1m 24s', 2: 'In progress', 3: 'Pending', 4: 'Pending' };
-    logEvent('STAGE', 'Loaded Mid-shift (Step 2) — 18/18 assigned, 2 B1 holds open.');
+    state.elapsed = { 1: '1m 24s', 2: null, 3: null, 4: null };
+    logEvent('STAGE', 'Loaded Mid-shift (Step 2) — 18/18 assigned, 2 B1 holds open (42 min to Shift B).');
   } else if (presetKey === 'blocked') {
     state.activeStage = 2;
     state.highestVisited = 2;
@@ -998,9 +1063,10 @@ function loadPreset(presetKey) {
     state.sensorStall = true;
     state.handoffDone = false;
     state.reportDone = false;
+    state.shiftMinsLeft = 14;
     state.completedAt = { 1: '06:14:22', 2: null, 3: null, 4: null };
-    state.elapsed = { 1: '1m 24s', 2: 'Blocked (22m lag)', 3: 'Pending', 4: 'Pending' };
-    logEvent('ALERT', 'B1 sensor stall triggered (22m lag) — Step 2 flagged Attention.');
+    state.elapsed = { 1: '1m 24s', 2: null, 3: null, 4: null };
+    logEvent('ALERT', 'B1 sensor stall triggered (22m lag) — Step 2 flagged Attention (14 min to Shift B).');
   } else if (presetKey === 'jump') {
     state.activeStage = 4;
     state.highestVisited = 4;
@@ -1009,9 +1075,10 @@ function loadPreset(presetKey) {
     state.sensorStall = false;
     state.handoffDone = false;
     state.reportDone = false;
+    state.shiftMinsLeft = 12;
     state.completedAt = { 1: '06:14:22', 2: null, 3: null, 4: null };
-    state.elapsed = { 1: '1m 24s', 2: 'Skipped (2 holds)', 3: 'Skipped', 4: 'Drafting' };
-    logEvent('JUMP', 'Non-blocking jump to Step 4 (Daily report) past unfinished Steps 2 & 3.');
+    state.elapsed = { 1: '1m 24s', 2: null, 3: null, 4: null };
+    logEvent('JUMP', 'Non-blocking jump to Step 4 (Daily report) past unfinished Steps 2 & 3 (12 min to Shift B).');
   } else if (presetKey === 'complete') {
     state.activeStage = 4;
     state.highestVisited = 4;
@@ -1020,6 +1087,7 @@ function loadPreset(presetKey) {
     state.sensorStall = false;
     state.handoffDone = true;
     state.reportDone = true;
+    state.shiftMinsLeft = 14;
     state.closingRemark = 'All 18 Shift A routes closed cleanly; Shift B lead Maya Lin briefed on RT-112 sensor check.';
     state.completedAt = { 1: '06:14:22', 2: '13:38:10', 3: '13:45:04', 4: '13:47:19' };
     state.elapsed = { 1: '1m 24s', 2: '2m 41s', 3: '3m 52s', 4: '1m 12s' };
@@ -1054,14 +1122,17 @@ function goToStage(id, focusHeading) {
 
 function renderStepper() {
   const nav = $('#desktop-stepper');
+  const mobileActive = isMobileStepperActive();
+  nav.classList.toggle('preview-hidden', state.mobilePreview);
   const html = [];
   STAGE_META.forEach((m, idx) => {
     const st = getStageStatus(m.id);
     const isCur = m.id === state.activeStage;
     const badge = getStageBadge(m.id);
     const cls = ['b5-step', `st-${st}`].join(' ');
+    const ariaCur = isCur && !mobileActive ? ' aria-current="step"' : '';
     html.push(`
-      <button type="button" class="${cls}" data-stage="${m.id}"${isCur ? ' aria-current="step"' : ''} title="Step ${m.id}: ${escapeHtml(m.short)} (${escapeHtml(statusHumanLabel(st))})">
+      <button type="button" class="${cls}" data-stage="${m.id}"${ariaCur} title="Step ${m.id}: ${escapeHtml(m.short)} (${escapeHtml(statusHumanLabel(st))})">
         ${ICONS[st]}
         <span>${m.id}. ${escapeHtml(m.short)}</span>
         ${badge ? `<span class="step-badge ${badge.cls}">${escapeHtml(badge.text)}</span>` : ''}
@@ -1073,16 +1144,26 @@ function renderStepper() {
   });
   nav.innerHTML = html.join('');
 
-  // Countdown pill
+  // Countdown pill (neutral >=15 min, calm amber <15 min, hi-vis done when 4/4)
   const allDone = [1, 2, 3, 4].every(isStageComplete);
+  const isNearChangeover = state.shiftMinsLeft < 15;
   const pill = $('#countdown-pill');
   const pillText = $('#countdown-text');
   if (allDone) {
     pill.className = 'countdown-pill done tabnum';
     pillText.textContent = 'Shift A closed (4/4)';
-  } else {
+  } else if (isNearChangeover) {
     pill.className = 'countdown-pill amber tabnum';
-    pillText.textContent = '14 min to Shift B';
+    pillText.textContent = `${state.shiftMinsLeft} min to Shift B`;
+  } else {
+    pill.className = 'countdown-pill tabnum';
+    pillText.textContent = `${state.shiftMinsLeft} min to Shift B`;
+  }
+
+  const clockBtn = $('#btn-toggle-clock');
+  if (clockBtn) {
+    clockBtn.setAttribute('aria-pressed', isNearChangeover ? 'true' : 'false');
+    clockBtn.textContent = isNearChangeover ? '<15m clock (amber)' : '<15m clock';
   }
 }
 
@@ -1090,13 +1171,17 @@ function renderMobileStrip() {
   const curMeta = STAGE_META[state.activeStage - 1];
   const curState = getStageStatus(state.activeStage);
   const allDone = [1, 2, 3, 4].every(isStageComplete);
+  const isNearChangeover = state.shiftMinsLeft < 15;
+  const mobileActive = isMobileStepperActive();
 
   $('#mobile-strip-shell').classList.toggle('preview-on', state.mobilePreview);
-  $('#ms-state-icon').innerHTML = TAG_ICONS[curState === 'complete' ? 'ok' : curState === 'attention' ? 'crit' : curState === 'skipped' ? 'adv' : 'act'];
+  const msIcon = $('#ms-state-icon');
+  msIcon.className = `ms-ico-wrap ico-${curState}`;
+  msIcon.innerHTML = TAG_ICONS[curState === 'complete' ? 'ok' : curState === 'attention' ? 'crit' : curState === 'skipped' ? 'adv' : curState === 'active' ? 'act' : 'neu'];
   $('#ms-label').textContent = `Step ${curMeta.id} of 4 \u00B7 ${curMeta.short}`;
 
   const due = $('#ms-due');
-  due.className = allDone ? 'ms-due done tabnum' : 'ms-due tabnum';
+  due.className = allDone ? 'ms-due done tabnum' : isNearChangeover ? 'ms-due amber tabnum' : 'ms-due tabnum';
   due.textContent = allDone ? '4/4 Complete' : 'Due 14:00';
 
   const toggleBtn = $('#btn-mobile-drawer');
@@ -1108,10 +1193,11 @@ function renderMobileStrip() {
     const isCur = m.id === state.activeStage;
     const badge = getStageBadge(m.id);
     const icoKey = st === 'complete' ? 'ok' : st === 'attention' ? 'crit' : st === 'skipped' ? 'adv' : st === 'active' ? 'act' : 'neu';
+    const ariaCur = isCur && mobileActive ? ' aria-current="step"' : '';
     return `
-      <button type="button" class="drawer-step-btn" data-stage="${m.id}"${isCur ? ' aria-current="step"' : ''}>
+      <button type="button" class="drawer-step-btn" data-stage="${m.id}"${ariaCur}>
         <span class="ds-left">
-          <span aria-hidden="true">${TAG_ICONS[icoKey]}</span>
+          <span class="ds-ico-wrap ico-${st}" aria-hidden="true">${TAG_ICONS[icoKey]}</span>
           <span>
             <span>${m.id}. ${escapeHtml(m.short)}</span>
             <span class="ds-sub">${escapeHtml(statusHumanLabel(st))}</span>
@@ -1129,11 +1215,21 @@ function renderRiskBanner() {
 
   if (state.activeStage === 2 && state.sensorStall) {
     banner.className = 'inline-alert red show';
-    $('#risk-title').innerHTML = '<span class="sr-only">Warning: </span>Compliance sensor stall detected (22 min lag)';
-    $('#risk-desc').textContent = 'Cold-chain telemetry last updated at 13:24. Auto-clearance is paused until holds are manually documented or feed recovers. You can still inspect other stages without being locked.';
-    $('#risk-jumps').innerHTML = `
-      <button type="button" class="btn btn-spruce btn-sm" data-action="resolve-comp">Document holds &amp; clear stall</button>
-    `;
+    if (upstream.length > 0) {
+      const names = upstream.map(u => `Step ${u.id} (${u.short})`).join(' and ');
+      $('#risk-title').innerHTML = `<span class="sr-only">Warning: </span>Compliance sensor stall (22 min lag) + unfinished ${escapeHtml(names)}`;
+      $('#risk-desc').textContent = 'Cold-chain telemetry last updated at 13:24; auto-clearance is paused until holds are manually documented or feed recovers. Also unfinished upstream: ' + upstream.map(u => `Step ${u.id}: ${u.reason}.`).join(' ') + ' You can jump back or inspect other stages without being locked.';
+      $('#risk-jumps').innerHTML = `
+        <button type="button" class="btn btn-spruce btn-sm" data-action="resolve-comp">Document holds &amp; clear stall</button>
+        ${upstream.map(u => `<button type="button" class="btn btn-outline btn-sm" data-jump-stage="${u.id}">Jump back to Step ${u.id} (${escapeHtml(u.short)})</button>`).join('')}
+      `;
+    } else {
+      $('#risk-title').innerHTML = '<span class="sr-only">Warning: </span>Compliance sensor stall detected (22 min lag)';
+      $('#risk-desc').textContent = 'Cold-chain telemetry last updated at 13:24. Auto-clearance is paused until holds are manually documented or feed recovers. You can still inspect other stages without being locked.';
+      $('#risk-jumps').innerHTML = `
+        <button type="button" class="btn btn-spruce btn-sm" data-action="resolve-comp">Document holds &amp; clear stall</button>
+      `;
+    }
     return;
   }
 
@@ -1287,7 +1383,7 @@ function renderStageCanvas() {
   }
 
   if (id === 3) {
-    $('#stage-subtitle').textContent = 'Async Shift A &rarr; Shift B handoff pulls live status from Steps 1 and 2 so Coordinators never re-key routes.';
+    $('#stage-subtitle').textContent = 'Async Shift A \u2192 Shift B handoff pulls live status from Steps 1 and 2 so Coordinators never re-key routes.';
     const compCleared = isStageComplete(2);
     canvas.innerHTML = `
       <div class="summary-grid tabnum">
@@ -1454,12 +1550,10 @@ function renderRail() {
     const st = getStageStatus(m.id);
     const isCur = m.id === state.activeStage;
     const badgeCls = st === 'complete' ? 'ts-done' : st === 'attention' ? 'ts-attn' : st === 'skipped' ? 'ts-skip' : st === 'active' ? 'ts-act' : 'ts-up';
-    const tsLine = state.completedAt[m.id]
-      ? `Done ${state.completedAt[m.id]} \u00B7 ${state.elapsed[m.id]}`
-      : `${state.elapsed[m.id]} \u00B7 ${m.target}`;
+    const tsLine = getStageSublabel(m.id);
     return `
       <li>
-        <button type="button" class="tl-btn" data-stage="${m.id}"${isCur ? ' aria-current="step"' : ''}>
+        <button type="button" class="tl-btn${isCur ? ' is-active' : ''}" data-stage="${m.id}">
           <span class="tl-l">
             <span aria-hidden="true" style="color:${st === 'complete' ? 'var(--hivis)' : st === 'attention' ? 'var(--spruce-err-icon)' : st === 'skipped' ? 'var(--spruce-warn-time)' : 'var(--spruce-muted)'}">${ICONS[st]}</span>
             <span>
@@ -1542,6 +1636,15 @@ $('#btn-mobile-drawer').addEventListener('click', () => {
   renderMobileStrip();
 });
 
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && state.drawerOpen) {
+    state.drawerOpen = false;
+    renderMobileStrip();
+    const toggleBtn = $('#btn-mobile-drawer');
+    if (toggleBtn) toggleBtn.focus();
+  }
+});
+
 $('#mobile-drawer-list').addEventListener('click', (ev) => {
   const btn = ev.target.closest('button[data-stage]');
   if (!btn) return;
@@ -1555,6 +1658,13 @@ $('#timeline-list').addEventListener('click', (ev) => {
 });
 
 document.addEventListener('click', (ev) => {
+  if (state.drawerOpen && !ev.target.closest('#mobile-strip-shell')) {
+    state.drawerOpen = false;
+    renderMobileStrip();
+    const toggleBtn = $('#btn-mobile-drawer');
+    if (toggleBtn) toggleBtn.focus({ preventScroll: true });
+  }
+
   const jumpBtn = ev.target.closest('[data-jump-stage]');
   if (jumpBtn) {
     goToStage(Number(jumpBtn.dataset.jumpStage), true);
@@ -1574,27 +1684,42 @@ document.addEventListener('click', (ev) => {
   } else if (action === 'reopen-assign') {
     state.assignDone = false;
     state.completedAt[1] = null;
-    state.elapsed[1] = '2 open';
+    state.elapsed[1] = null;
     logEvent('REOPEN', 'Step 1 reopened — 2 routes unassigned (RT-116, RT-118).');
     renderAll(false);
   } else if (action === 'resolve-comp') {
     state.compDone = true;
     state.sensorStall = false;
+    state.wasCompDoneBeforeStall = false;
+    state.compCompletedAtBeforeStall = null;
+    state.compElapsedBeforeStall = null;
     state.completedAt[2] = nowStamp();
     state.elapsed[2] = '2m 34s';
     logEvent('DONE', 'Step 2 (Compliance) locked — RT-112 & RT-119 holds documented; badge cleared.');
     renderAll(false);
   } else if (action === 'trigger-stall') {
+    state.wasCompDoneBeforeStall = state.compDone;
+    state.compCompletedAtBeforeStall = state.completedAt[2];
+    state.compElapsedBeforeStall = state.elapsed[2];
     state.sensorStall = true;
     state.compDone = false;
     state.completedAt[2] = null;
-    state.elapsed[2] = 'Blocked (22m lag)';
+    state.elapsed[2] = null;
     logEvent('ALERT', 'Simulated B1 sensor stall (22m lag) — Step 2 flipped to Attention state.');
     renderAll(false);
   } else if (action === 'clear-stall') {
     state.sensorStall = false;
-    state.elapsed[2] = 'In progress';
-    logEvent('SYNC', 'B1 sensor feed recovered — 2 holds still awaiting documentation.');
+    if (state.wasCompDoneBeforeStall) {
+      state.compDone = true;
+      state.completedAt[2] = state.compCompletedAtBeforeStall || nowStamp();
+      state.elapsed[2] = state.compElapsedBeforeStall || '2m 34s';
+      state.wasCompDoneBeforeStall = false;
+      state.compCompletedAtBeforeStall = null;
+      state.compElapsedBeforeStall = null;
+      logEvent('SYNC', 'B1 sensor feed recovered — prior compliance sign-off cleanly restored.');
+    } else {
+      logEvent('SYNC', 'B1 sensor feed recovered — 2 holds still awaiting documentation.');
+    }
     renderAll(false);
   } else if (action === 'complete-handoff') {
     state.handoffDone = true;
@@ -1630,8 +1755,7 @@ $('#btn-copy-log').addEventListener('click', () => {
   ];
   STAGE_META.forEach(m => {
     const st = statusHumanLabel(getStageStatus(m.id));
-    const ts = state.completedAt[m.id] ? `Done ${state.completedAt[m.id]}` : state.elapsed[m.id];
-    lines.push(`- Step ${m.id} (${m.short}): ${st} | ${ts}`);
+    lines.push(`- Step ${m.id} (${m.short}): ${st} | ${getStageSublabel(m.id)}`);
   });
   if (state.closingRemark.trim()) {
     lines.push('', `Closing Remark: ${state.closingRemark.trim()}`);
@@ -1652,14 +1776,36 @@ $$('.proto-sim button').forEach(btn => {
   btn.addEventListener('click', () => loadPreset(btn.dataset.sc));
 });
 
+$('#btn-toggle-clock').addEventListener('click', () => {
+  state.shiftMinsLeft = state.shiftMinsLeft < 15 ? 42 : 14;
+  logEvent('CLOCK', `Changeover countdown set to ${state.shiftMinsLeft} min to Shift B (${state.shiftMinsLeft < 15 ? 'calm amber <15 min threshold' : 'neutral ≥15 min'}).`);
+  renderAll(false);
+});
+
 $('#btn-toggle-mobile-preview').addEventListener('click', () => {
   state.mobilePreview = !state.mobilePreview;
-  if (state.mobilePreview) state.drawerOpen = true;
+  state.drawerOpen = false;
   $('#btn-toggle-mobile-preview').setAttribute('aria-pressed', state.mobilePreview ? 'true' : 'false');
+  renderStepper();
   renderMobileStrip();
 });
 
-$('#btn-reset').addEventListener('click', () => loadPreset(state.preset));
+$('#btn-reset').addEventListener('click', () => {
+  state.mobilePreview = false;
+  state.drawerOpen = false;
+  $('#btn-toggle-mobile-preview').setAttribute('aria-pressed', 'false');
+  loadPreset('midshift');
+});
+
+if (window.matchMedia) {
+  const mq = window.matchMedia('(max-width: 1180px)');
+  const onViewportChange = () => {
+    renderStepper();
+    renderMobileStrip();
+  };
+  if (mq.addEventListener) mq.addEventListener('change', onViewportChange);
+  else if (mq.addListener) mq.addListener(onViewportChange);
+}
 
 loadPreset('midshift');
 </script>
