@@ -348,16 +348,17 @@
   .split-workbench {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 396px;
+    max-width: 1280px;
+    margin-inline: auto;
     min-height: calc(100vh - 118px);
     align-items: stretch;
   }
 
   /* Left Chalk Stage Canvas */
   .stage-pane {
-    padding: 30px 42px 68px;
-    max-width: 880px;
+    padding: 30px 42px 68px 32px;
     width: 100%;
-    margin-inline-start: auto;
+    min-width: 0;
     min-width: 0;
   }
 
