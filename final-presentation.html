@@ -684,8 +684,8 @@
             <div class="cover-kpi-text"><strong>Primary target: Shift Handoff</strong>Lifting completion +34 pts; duration 11.3m → ≤4.5m</div>
           </div>
           <div class="cover-kpi">
-            <div class="stat-num">164 / arm</div>
-            <div class="cover-kpi-text"><strong>28-day depot-cluster A/B test</strong>328 shifts total · +15 pt MDE · p &lt; 0.05</div>
+            <div class="stat-num">8 depots</div>
+            <div class="cover-kpi-text"><strong>28-day cluster A/B test (4 vs 4)</strong>≥328 shifts · +19 pt floor (≥50%) · cluster-adjusted</div>
           </div>
           <div class="cover-kpi">
             <div class="stat-num">$0 paid</div>
@@ -870,7 +870,7 @@
         <div>
           <div class="module-tag">Module 3 · Analytics &amp; Hypothesis</div>
           <h2 class="slide-title">Data flipped the scope: Core Dispatch is green; post-assignment breaks</h2>
-          <p class="slide-lead">Core Dispatch scores 4.1–4.3 CSAT. The real abandonment cliff happens after route assignment — 69% of Coordinators drop off before Shift Handoff.</p>
+          <p class="slide-lead">Why pivot from drivers (M2) to Coordinators? Every silent driver POD drop cascades into Coordinator shift cleanup — Core Dispatch is green (4.1–4.3 CSAT), while 69% abandon after route assignment.</p>
         </div>
         <span class="slide-meta-pill">Deliverable 3 · hypothesis-and-metrics.md</span>
       </div>
@@ -972,7 +972,7 @@
         <div>
           <div class="module-tag">Module 4 · Roadmap, PRD &amp; Prototyping</div>
           <h2 class="slide-title">Outcome-mapped roadmap &amp; clickable Q1 Pilot suite</h2>
-          <p class="slide-lead">Hard No during the 4-week pilot: zero new manager analytics (B8) or training content (B10). Every engineer focuses on moving Shift Handoff (31% → ≥65%) and Compliance (14.6m → ≤7.0m).</p>
+          <p class="slide-lead">Hard No during the 6-week pilot charter (4-week A/B + 2-week rollout): zero new manager analytics (B8) or training (B10). B3 runs standalone on existing compliance APIs while T1 sizes the driver gap for B11.</p>
         </div>
         <span class="slide-meta-pill">Deliverable 4 · roadmap-prd-prototype.md</span>
       </div>
@@ -1016,7 +1016,7 @@
         <div class="panel">
           <div class="panel-title">B3 Shift Handoff Wizard — 4 Finalized Must-Haves</div>
           <ul class="clean-list" style="font-size:13px;">
-            <li><strong>Auto-populated 18-route snapshot:</strong> Cleared routes auto-verified &amp; collapsed — zero manual re-keying.</li>
+            <li><strong>Auto-populated 18-route snapshot:</strong> Pulls directly from existing live route &amp; compliance APIs (no UI dependency on B1); cleared routes collapse automatically.</li>
             <li><strong>Exception-only triage + Audit Guard:</strong> ≥8-char note + Carry Over / Escalate per critical hold; blocks verbal bypass of unverified holds.</li>
             <li><strong>One-way async sign-off:</strong> Pre-selects rostered Shift B lead (logs off-shift overrides) and seals an immutable waybill — no waiting for Shift B login.</li>
             <li><strong>Deliberate cuts (Won't):</strong> No 2-way live chat (breaks async) and no AI-written shift summaries (hallucination risk on compliance).</li>
@@ -1056,27 +1056,27 @@
       <div class="slide-header">
         <div>
           <div class="module-tag">Module 5 · Experimentation</div>
-          <h2 class="slide-title">Isolating B3 in a 28-day depot-cluster A/B test</h2>
-          <p class="slide-lead">Randomize 50/50 by depot cluster so Shift A and Shift B leads at the same site never contaminate each other — testing B3 standalone before committing Next-lane engineering.</p>
+          <h2 class="slide-title">Isolating B3 in a 28-day, 8-depot cluster A/B test</h2>
+          <p class="slide-lead">Weeks 1–4 of the 6-week pilot charter: randomize 8 enterprise depots across 6 fleets (4 Control vs. 4 Variant) so Shift A and Shift B never contaminate each other — sized for cluster-adjusted power with one unified decision gate.</p>
         </div>
         <span class="slide-meta-pill">Deliverable 5 · experimentation-plan.md</span>
       </div>
 
       <div class="grid-4" style="margin-bottom:16px;">
         <div class="panel">
-          <div class="kicker">MDE &amp; Primary Lift</div>
-          <div class="stat-num" style="color:var(--spruce);">+15 pts</div>
-          <div class="stat-label">31% → 46% statistical floor (pilot scale target ≥65%)</div>
+          <div class="kicker">Unified Viability Floor</div>
+          <div class="stat-num" style="color:var(--spruce);">+19 pts</div>
+          <div class="stat-label">31% → ≥50% floor (matches M3 kill gate; GA scale ≥65%)</div>
         </div>
         <div class="panel">
-          <div class="kicker">Sample Size (80% Power)</div>
-          <div class="stat-num" style="color:var(--spruce);">164 / arm</div>
-          <div class="stat-label">328 shifts total · 2-proportion z-test at p &lt; 0.05</div>
+          <div class="kicker">Cluster-Adjusted Sample</div>
+          <div class="stat-num" style="color:var(--spruce);">≥164 / arm</div>
+          <div class="stat-label">≥328 shifts across 8 depots (~1.5× cluster DEFF · 80% power)</div>
         </div>
         <div class="panel">
-          <div class="kicker">Cluster Split &amp; Duration</div>
-          <div class="stat-num" style="color:var(--spruce);">28 days</div>
-          <div class="stat-label">50 / 50 by depot cluster · 4 full weekly shift cycles</div>
+          <div class="kicker">Even Cluster Split &amp; Window</div>
+          <div class="stat-num" style="color:var(--spruce);">4 vs 4 · 28d</div>
+          <div class="stat-label">4 Control vs. 4 Variant depots (6 fleets) · 4 weekly cycles</div>
         </div>
         <div class="panel">
           <div class="kicker">Guardrail Floors</div>
@@ -1087,15 +1087,15 @@
 
       <div class="grid-2" style="margin-bottom:16px;">
         <div class="panel soft">
-          <div class="panel-title">Control (A) — Current Manual Flow</div>
+          <div class="panel-title">Control (A · 4 Depots) — Current Manual Flow</div>
           <p style="margin:0;font-size:13.5px;color:var(--ink-2);">
             Existing post-assignment workflow: 71% assign routes → 48% log compliance (14.6 min) → <strong>31% complete unguided Shift Handoff (11.3 min median)</strong>. 69% abandon into WhatsApp groups and 20-minute phone reconciliations.
           </p>
         </div>
         <div class="panel clear">
-          <div class="panel-title">Variant (B) — B3 Shift Handoff Wizard (Standalone)</div>
+          <div class="panel-title">Variant (B · 4 Depots) — B3 Wizard on Existing API Feed</div>
           <p style="margin:0;font-size:13.5px;color:var(--ink-2);">
-            Guided 3-screen async handoff with auto-populated 18-route snapshot, collapsed cleared stops, exception triage + <strong>Audit Guard</strong>, stale-sync (&gt;15m) pause, and immutable waybill receipt. <strong>Isolation:</strong> B1 &amp; B5 held constant outside window so lift cleanly attributes to B3.
+            Guided 3-screen async handoff reading the <strong>existing compliance API feed directly</strong> (no B1 UI required): collapsed cleared stops, exception triage + <strong>Audit Guard</strong>, stale-sync (&gt;15m) pause, and immutable waybill receipt. <strong>Isolation:</strong> B1 &amp; B5 held out during Weeks 1–4, bundled post-gate.
           </p>
         </div>
       </div>
@@ -1104,19 +1104,19 @@
         <div class="panel clear">
           <span class="badge clear">SHIP · Proceed to Tier M GA</span>
           <p style="margin:8px 0 0;font-size:13px;color:var(--ink-2);">
-            Completion lifts <strong>≥ +15 pts at p &lt; 0.05</strong> (trending toward ≥65% &amp; ≤4.5m) AND audit completeness stays <strong>≥99.5%</strong> AND Manager CSAT stays <strong>≥4.3</strong> at Day 28.
+            Completion reaches <strong>≥65% (+34 pts)</strong> and duration trends toward <strong>≤4.5m</strong> at p &lt; 0.05 (cluster-adjusted) AND audit stays <strong>≥99.5%</strong> AND Manager CSAT stays <strong>≥4.3</strong> at Day 28.
           </p>
         </div>
         <div class="panel ochre">
           <span class="badge ochre">ITERATE · Fix Screen 2 Friction</span>
           <p style="margin:8px 0 0;font-size:13px;color:var(--ink-2);">
-            Direction is positive (+5 to +14 pts) OR Screen 2 drop-off exceeds <strong>35%</strong> despite &gt;70% CTA clicks — tighten Audit Guard copy, quick-note chips, or stale-sync latency.
+            Significant lift lands <strong>50%–64% (+19 to +33 pts)</strong> OR Screen 2 drop-off exceeds <strong>35%</strong> despite &gt;70% CTA clicks — tighten Audit Guard copy, quick-note chips, or stale-sync latency before GA.
           </p>
         </div>
         <div class="panel danger">
-          <span class="badge danger">KILL / PIVOT · Stop Rollout</span>
+          <span class="badge danger">KILL / PIVOT · Unified &lt;50% Gate</span>
           <p style="margin:8px 0 0;font-size:13px;color:var(--ink-2);">
-            Zero/negative lift OR either guardrail breaches floor — halt rollout and pivot to fixing upstream driver capture (<strong>B11 / B6</strong>) first. <strong>No peeking before Day 28.</strong>
+            Completion stays <strong>&lt;50%</strong> (exact match to M3 kill rule) OR either guardrail breaches floor — halt rollout and pivot to fixing upstream driver capture (<strong>B11 / B6</strong>) first. <strong>No peeking before Day 28.</strong>
           </p>
         </div>
       </div>
@@ -1161,7 +1161,7 @@
             <ul class="clean-list" style="font-size:12.8px;">
               <li><strong>5 named owners:</strong> PM (Gustav), CS Lead, Designer, Eng Lead, Support Lead.</li>
               <li><strong>Resource gap solved:</strong> No video producer → Designer + CS Lead record 90-sec demo directly from live B3 prototype (~$1.5k optional roundtable).</li>
-              <li><strong>Phases:</strong> Wks 1–4 Pilot (3 accounts) → Wks 5–6 GA Launch &amp; Support FAQ → Wks 7–10 Weekly cohort reviews &amp; Day 30 gate.</li>
+              <li><strong>Phases:</strong> Wks 1–4 A/B Pilot (8 depots / 6 fleets) → Wks 5–6 Readout, GA Launch &amp; Support FAQ → Wks 7–10 Weekly cohort reviews &amp; Day 30 gate.</li>
             </ul>
           </div>
         </div>
@@ -1264,7 +1264,7 @@
         <div>
           <div class="module-tag">Executive Decision · Q1 Pilot Ready</div>
           <h2 class="slide-title">Why fund RouteLogic Velocity’s Q1 Pilot now</h2>
-          <p class="slide-lead">A tightly bounded 4-week pilot across 3 accounts (28-day cluster A/B test, $0 paid GTM) that directly targets 4-of-5 complexity churn while contractually protecting enterprise reporting and audit integrity.</p>
+          <p class="slide-lead">One unified 6-week pilot charter across 8 depots (6 regional fleets: 28-day 4-vs-4 cluster A/B test + 2-week GA rollout, $0 paid GTM) with a single ≥65% ship / &lt;50% kill gate and hard buyer guardrails.</p>
         </div>
       </div>
 
@@ -1275,9 +1275,9 @@
           <p style="margin:8px 0 0;font-size:13.5px;color:var(--spruce-copy);">Targets the exact post-assignment cliff backed by 12 interviews, 10 bugs, and role-level funnel telemetry.</p>
         </div>
         <div class="panel" style="background:var(--spruce-mid);border-color:var(--spruce-line);color:var(--paper);">
-          <div class="kicker">2. Bounded risk &amp; clear exit</div>
-          <div class="stat-num" style="color:var(--hivis);">28 days</div>
-          <p style="margin:8px 0 0;font-size:13.5px;color:var(--spruce-copy);">Isolated B3 depot-cluster A/B test (328 shifts) with hard Ship / Iterate / Kill gates and zero peeking.</p>
+          <div class="kicker">2. Bounded risk &amp; unified gate</div>
+          <div class="stat-num" style="color:var(--hivis);">6 wks · 8 depots</div>
+          <p style="margin:8px 0 0;font-size:13.5px;color:var(--spruce-copy);">4v4 cluster A/B test (28d, ≥328 shifts) on existing APIs: Ship ≥65%, Iterate 50–64%, Kill &lt;50%.</p>
         </div>
         <div class="panel" style="background:var(--spruce-mid);border-color:var(--spruce-line);color:var(--paper);">
           <div class="kicker">3. Zero buyer collateral damage</div>
@@ -1462,7 +1462,7 @@
       kpis: [
         { k: 'Dispatch Board CTA Clicks', v: '76%', s: 'High intent (>70% trigger)', cls: 'ok' },
         { k: 'Screen 2 Triage Drop-Off', v: '41%', s: 'BREACH >35% bad-signal rule', cls: 'bad' },
-        { k: 'Shift Handoff Completion', v: '48%', s: 'Short of ≥65% GA scale target', cls: 'warn' },
+        { k: 'Shift Handoff Completion', v: '54%', s: 'In 50–64% Iterate band (below ≥65% GA)', cls: 'warn' },
         { k: 'Compliance Audit Integrity', v: '99.7%', s: 'Guardrail intact (≥99.5%)', cls: 'ok' }
       ],
       verdict: '<strong>Decision — ITERATE (Fix UX/Sync, Not Comms):</strong> Coordinators want B3 (76% CTA), but Screen 2 drop-off (41%) signals Audit Guard copy friction or >15 min stale sync. Ship quick-note defaults & sync latency fix.'
