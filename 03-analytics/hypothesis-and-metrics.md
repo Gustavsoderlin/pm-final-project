@@ -5,7 +5,7 @@
 
 ## Finalized product hypothesis
 
-> **Based on** frontline teams running on WhatsApp and paper while 69% of Coordinators abandon after route assignment (Compliance Checks take 14.6 min vs. 3 min; NPS fell to −12), **I believe** eliminating post-assignment compliance and handoff friction for **Fleet Coordinators and drivers** will replace manual workarounds and stem complexity churn—**measured by** lifting Shift Handoff completion from **31% to ≥65%** and cutting Compliance Check time **≥50% (≤7 min)**. **I will protect** Manager Reporting CSAT (**≥4.3/5.0**) and audit completeness (**≥99.5%**), and make a go/no-go decision after a **6-week pilot across 5–10 fleets (≥200 shifts)**.
+> **Based on** frontline teams running on WhatsApp and paper while 69% of Coordinators abandon after route assignment (Compliance Checks take 14.6 min vs. 3 min; NPS fell to −12), **I believe** eliminating post-assignment compliance and handoff friction for **Fleet Coordinators and drivers** will replace manual workarounds and stem complexity churn—**measured by** lifting Shift Handoff completion from **31% to ≥65%** and cutting Compliance Check time **≥50% (≤7 min)**. **I will protect** Manager Reporting CSAT (**≥4.3/5.0**) and audit completeness (**≥99.5%**), and make a go/no-go decision after a **6-week pilot across 6 regional fleets / 8 depots (within 5–10 fleet range; ≥328 shifts)**.
 
 ## Success metrics
 
@@ -15,7 +15,7 @@
 | **Coordinator workflow completion through Shift Handoff & Compliance Check duration** | **Primary success metric (Leading input)** | Shift Handoff completion: `31%` → `≥65%` (`+34 pts`); Compliance Check time: `14.6 min` → `≤7.0 min` (`≥50%` faster, vs. `3.0 min` benchmark) | Directly controlled by what we build and readable weekly—targets the exact post-assignment cliff where 69% of coordinators currently abandon the app. |
 | **Manager Financial Reporting CSAT & Compliance audit record completeness** | **Guardrail (Product signal)** | Manager Reporting CSAT: stay `≥4.3 / 5.0` (baseline `4.5`); Audit completeness: stay `≥99.5%` | Protects the enterprise reporting and audit integrity that buyers renew for, ensuring frontline simplification never strips administrative depth. |
 
-**Decision window (Go / No-Go):** **6-week Velocity pilot** across **5–10 regional fleet accounts (≥200 shifts)**.
+**Decision window (Go / No-Go):** **6-week Velocity pilot** across **6 regional fleets / 8 depots (5–10 fleet range; ≥328 shifts, cluster-adjusted)**.
 - **Scale** if Shift Handoff completion reaches `≥65%` AND Compliance Check time drops `≥50%` (`≤7.0 min`) while Manager Reporting CSAT stays `≥4.3` and audit completeness stays `≥99.5%`.
 - **Pivot or kill** if completion stays `<50%` or Compliance Check time stays `>10 min` after 6 weeks, or if either guardrail breaches its floor.
 

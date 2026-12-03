@@ -8,7 +8,7 @@
 
 - **The "Now" feature I'm scoping (name + one-line core description):** **B3 · Shift Handoff Wizard** — an exception-only, async 3-step handoff flow that pulls all 18 active routes from live route and compliance feeds so Fleet Coordinators complete end-of-shift handoffs in under 4.5 minutes with an immutable audit record.
 - **My finalized Must-Haves (after overriding the AI):**
-  1. **Auto-populated shift snapshot:** pulls all 18 routes, cleared compliance status, and open holds automatically from live route and B1 compliance feeds (zero re-keying).
+  1. **Auto-populated shift snapshot:** pulls all 18 routes, cleared compliance status, and open holds automatically from live route and existing compliance API feeds (zero re-keying; standalone during Weeks 1–4 A/B, pairs with B1 post-gate).
   2. **Exception triage with Safety Guard:** critical holds require an action note (≥8 chars) and a Carry Over to Shift B or Escalate to Depot Ops Lead decision; unverified compliance/POD holds cannot be marked resolved verbally.
   3. **Roster-preselected async sign-off and immutable audit waybill:** pre-selects the rostered Shift B lead (with off-shift override logging), locks a timestamped audit record immediately without waiting for Shift B to log in, and queues Shift B's 14:00 banner.
   4. **Guided 3-step flow with live inline validation:** Dispatch Board → Exception Triage → Signed Handoff Record, with clickable error jump links and append-only post-sign-off addenda.
@@ -23,7 +23,7 @@
 ## Simplified PRD Summary (B3 · Shift Handoff Wizard)
 
 - **Target persona:** Fleet Coordinators (paired with Delivery Drivers running 40+ stops/day).
-- **Primary success metrics:** Shift handoff completion **31% → ≥65%** across ≥200 pilot shifts (3 accounts, 4 weeks); median handoff duration **11.3 min → ≤4.5 min**.
+- **Primary success metrics:** Shift handoff completion **31% → ≥65%** across ≥328 pilot shifts (8 depots / 6 regional fleets, 4-week cluster A/B inside the 6-week pilot charter; kill `<50%`); median handoff duration **11.3 min → ≤4.5 min**.
 - **Guardrail metrics:** Compliance audit completeness **≥99.5%** (zero unverified holds closed verbally); Manager Financial Reporting CSAT **≥4.3 / 5.0** (baseline 4.5).
 - **Interactive test scenarios in prototype:**
   - **3 exceptions (default):** 15 auto-verified routes collapsed, 2 critical holds (RT-112 temp log, RT-119 offline POD) with Audit Guard, 1 compact optional advisory (RT-125 ETA slip).

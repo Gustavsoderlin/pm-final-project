@@ -667,8 +667,8 @@
     <div class="doc-meta-row">
       <span class="doc-id-pill">Q1 Pilot Roadmap</span>
       <span>Scenario: RouteLogic Velocity (B2B)</span>
-      <span>Pilot: 3 accounts, weeks 1–4</span>
-      <span>GA: weeks 5–8</span>
+      <span>Pilot: 8 depots (6 fleets), weeks 1–4 A/B</span>
+      <span>GA rollout: weeks 5–6</span>
     </div>
     <div class="masthead-top">
       <div>
@@ -691,7 +691,7 @@
       </div>
       <div class="sl-item hardno">
         <h2 class="sl-label">Hard no</h2>
-        <p class="sl-text">No new manager analytics dashboards or in-app training content during the 4-week pilot.</p>
+        <p class="sl-text">No new manager analytics dashboards or in-app training content during the 6-week pilot charter.</p>
       </div>
     </div>
   </div>
@@ -712,8 +712,8 @@
   <section class="map" id="map" aria-label="Outcome roadmap map">
     <div class="grid zones" aria-hidden="true">
       <div></div>
-      <div class="z-now"><h2>Now</h2><small>Pilot, 3 accounts, weeks 1–4</small></div>
-      <div class="z-next"><h2>Next</h2><small>General release, weeks 5–8</small></div>
+      <div class="z-now"><h2>Now</h2><small>Pilot, 8 depots (6 fleets), wks 1–4</small></div>
+      <div class="z-next"><h2>Next</h2><small>General release, weeks 5–6+</small></div>
       <div class="z-later"><h2>Later</h2><small>Direction, not committed</small></div>
       <div class="z-term"><h2>Target</h2><small>Where the line arrives</small></div>
     </div>
@@ -829,7 +829,7 @@ const J = [
     prd: 'prd.html', proto: 'prototype.html', protoLabel: 'Launch B3 Prototype',
     what: 'A guided end-of-shift flow: open jobs, exceptions, Audit Safety Guards, and async one-way sign-off for Shift B, pre-filled from the day.',
     why: 'Only 31% complete a handoff. It takes 11.3 minutes against 4.5, so teams hand over in WhatsApp instead. This is the primary metric step itself.',
-    know: 'Shift handoff completion rises from 31% to 65% or more across at least 200 pilot shifts.', dep: 'B1, for clean compliance status in the handoff.' },
+    know: 'Shift handoff completion rises from 31% to 65% or more across ≥328 pilot shifts (8 depots, 4-vs-4 cluster A/B; kill <50%).', dep: 'Reads existing compliance API directly in Wks 1–4 A/B; bundles with B1 post-gate.' },
   { id: 'B5', n: 'Step Progress Indicator', r: 'R2', lane: 'Now', v: 3, e: 1, o: 'Funnel data', ovr: 'Fill-in moved to Now',
     prd: 'b5-prd.html', proto: 'b5-prototype.html', protoLabel: 'Launch B5 Prototype',
     what: 'A persistent 4-stage step bar across the Coordinator workflow: assign, compliance, handoff, report — with non-blocking jump alerts.',
@@ -842,7 +842,7 @@ const J = [
     know: 'Daily report filing rate rises, and Manager Reporting satisfaction stays at 4.3 or more.', dep: 'B3 handoff data.' },
   { id: 'B4', n: 'Mobile-First Coordinator Dashboard', r: 'R2', lane: 'Later', v: 3, e: 4, o: 'Journey map', ovr: 'Value 4 to 3',
     what: 'Dispatch, compliance and handoff in two taps on a phone.',
-    why: 'The right direction, but too big for two engineers in a four-week pilot. Revisit once B1 and B3 prove the flow.',
+    why: 'The right direction, but too big for two engineers in a six-week pilot. Revisit once B1 and B3 prove the flow.',
     know: 'To be shaped after the pilot read-out.', dep: 'B1 and B3 results.' },
   { id: 'T1', n: 'Driver message log', r: 'R3', lane: 'Now', v: 3, e: 1, o: 'Our experiment', exp: true,
     prd: 't1-prd.html', proto: 't1-prototype.html', protoLabel: 'Launch T1 Tracker',

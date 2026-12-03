@@ -7,7 +7,7 @@
 
 **Interactive roadmap:** [gustavsoderlin.github.io/pm-final-project/04-roadmap/roadmap.html](https://gustavsoderlin.github.io/pm-final-project/04-roadmap/roadmap.html)
 
-The roadmap is drawn as a route map. Each line is an outcome for Fleet Coordinators, and it ends at the number it has to reach. Stations on a line are the features that move it. Now is the 4-week pilot with 3 accounts. Next is general release. Later is direction only, not a commitment.
+The roadmap is drawn as a route map. Each line is an outcome for Fleet Coordinators, and it ends at the number it has to reach. Stations on a line are the features that move it. Now is the 6-week pilot charter (Weeks 1–4 controlled 8-depot / 6-fleet A/B test + Weeks 5–6 GA rollout). Next is post-gate general release expansion. Later is direction only, not a commitment.
 
 ### Anchors
 
@@ -31,14 +31,14 @@ High value is 4 or more. Low effort is 2 or less.
 | Lane | Item | Route | Value | Effort | Quadrant | Why | Change from AI baseline |
 |---|---|---|---|---|---|---|---|
 | Now | B1 One-Click Compliance Checklist | R1 | 5 | 2 | Quick win | The check takes 14.6 min against a 3 min benchmark, and the funnel breaks here (71% assign, 48% log compliance) | |
-| Now | B3 Shift Handoff Wizard | R2 | 5 | 3 | Major project | Only 31% complete a handoff (11.3 min against 4.5). This is the primary metric step. Depends on B1 | |
+| Now | B3 Shift Handoff Wizard | R2 | 5 | 3 | Major project | Only 31% complete a handoff (11.3 min against 4.5). Primary metric step. Reads live compliance API directly in Wks 1–4 A/B; pairs with B1 post-gate | |
 | Now | B5 Step Progress Indicator | R2 | 3 | 1 | Fill-in | 69% drop off after assigning routes with no sense of what is left. Costs days | Moved from fill-in to Now |
 | Now | T1 Driver message log (experiment) | R3 | 3 | 1 | Experiment | Sizes the driver data gap before committing engineers to B11. Run by the CS lead for 2 weeks | Added |
 | Next | B6 Driver Alert Notifications | R3 | 4 | 2 | Quick win | Reroutes take 8–15 min to reach drivers, so WhatsApp is the real system | Value 3 → 4 |
 | Next | B11 Offline 1-Tap Delivery Confirmation | R3 | 4 | 3 | Major project | 3 taps across 3 screens, blank route offline, 5 of 7 drivers carry paper. Depends on T1 | Added from discovery |
 | Next | B9 Compliance Audit Trail Export | R1 | 3 | 2 | Fill-in | Guardrail: once checks get faster, auditors need proof nothing was skipped | |
 | Next | B2 Smart Daily Report Auto-Fill | R2 | 3 | 3 | Time sinker | 18% file the report (9.7 min against 3). Waits until handoff works | |
-| Later | B4 Mobile-First Coordinator Dashboard | R2 | 3 | 4 | Time sinker | Right direction, too big for two engineers in a 4-week pilot | Value 4 → 3 |
+| Later | B4 Mobile-First Coordinator Dashboard | R2 | 3 | 4 | Time sinker | Right direction, too big for two engineers in a 6-week pilot | Value 4 → 3 |
 | Later | B7 Contextual AI ETA Display | R3 | 2 | 3 | Time sinker | Only 11% of drivers use AI ETAs today. Moves neither compliance nor handoff | |
 
 ### Cut
@@ -50,9 +50,9 @@ High value is 4 or more. Low effort is 2 or less.
 
 ### Milestones
 
-1. **Pilot, weeks 1–4:** Ship B1, B3 and B5 to 3 accounts. Run T1 in weeks 1–2.
-2. **Pilot decision:** Go to general release if handoff completion reaches ≥65% and compliance time stays ≤7.0 min, with no rise in skipped checks.
-3. **General release:** B6, B11 (if T1 confirms the gap), B9 and B2.
+1. **Pilot A/B validation, weeks 1–4:** Run a 4-vs-4 depot-cluster A/B test of B3 standalone across 8 depots / 6 regional fleets (≥328 shifts), reading the existing live compliance API directly. Run T1 in weeks 1–2.
+2. **Pilot decision & GA, weeks 5–6:** Ship to general release (bundling B1 & B5) if handoff completion reaches ≥65% (kill <50%) and guardrails hold (≥99.5% audit completeness, ≥4.3 Manager CSAT).
+3. **General release expansion:** B6, B11 (if T1 confirms the gap), B9 and B2.
 4. **Later:** Revisit B4 and B7 once B1 and B3 have proved the core flow.
 
 ## PRD snippets
@@ -60,9 +60,9 @@ High value is 4 or more. Low effort is 2 or less.
 **Scoped "Now" feature:** **B3 · Shift Handoff Wizard** (Route R2 — Handoffs that happen). Full sprint log in [`04-roadmap/prd-and-prototype.md`](prd-and-prototype.md).
 
 - **Vision:** Eliminate 11.3-minute manual shift handoffs and WhatsApp workarounds with an exception-only, async 3-step handoff backed by an immutable audit record.
-- **Target & guardrails:** Shift handoff completion **31% → ≥65%** (≥200 pilot shifts); median duration **11.3 min → ≤4.5 min**; compliance audit completeness **≥99.5%**; Manager Financial Reporting CSAT **≥4.3 / 5.0**.
+- **Target & guardrails:** Shift handoff completion **31% → ≥65%** (≥328 shifts across 8 depots / 6 fleets; kill `<50%`); median duration **11.3 min → ≤4.5 min**; compliance audit completeness **≥99.5%**; Manager Financial Reporting CSAT **≥4.3 / 5.0**.
 - **Finalized Must-Haves (4):**
-  1. Auto-populated shift snapshot pulling all 18 routes from live route and B1 compliance feeds (zero re-keying; cleared routes auto-verified and collapsed).
+  1. Auto-populated shift snapshot pulling all 18 routes from live route and existing compliance API feeds (zero re-keying; standalone during Wks 1–4 A/B and paired with B1 at GA; cleared routes auto-verified and collapsed).
   2. Exception triage requiring an action note (≥8 chars) and a Carry Over / Escalate decision per critical hold, with an Audit Guard blocking verbal resolution of unverified compliance/POD holds.
   3. One-way async sign-off pre-selecting the rostered Shift B lead (with off-shift override logging) and locking an immutable timestamped waybill without waiting for Shift B to log in.
   4. Guided 3-step flow (Dispatch Board → Exception Triage → Signed Handoff Record) with live inline validation, clickable error jump links, and append-only post-sign-off addenda.
