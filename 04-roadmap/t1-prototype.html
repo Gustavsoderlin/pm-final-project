@@ -319,26 +319,28 @@
     grid-template-areas:
       "entry rail"
       "stream rail";
+    max-width: 1260px;
+    margin-inline: auto;
     min-height: calc(100vh - 300px);
     align-items: stretch;
   }
 
   .entry-pane {
     grid-area: entry;
-    padding: 30px 40px 0;
-    max-width: 900px;
+    padding: 30px 40px 0 0;
     width: 100%;
-    margin-inline-start: auto;
     min-width: 0;
   }
 
   .stream-pane {
     grid-area: stream;
-    padding: 30px 40px 64px;
-    max-width: 900px;
+    padding: 30px 40px 64px 0;
     width: 100%;
-    margin-inline-start: auto;
     min-width: 0;
+  }
+  @media (max-width: 1324px) {
+    .entry-pane { padding-inline-start: 32px; }
+    .stream-pane { padding-inline-start: 32px; }
   }
 
   .pane-sec {
