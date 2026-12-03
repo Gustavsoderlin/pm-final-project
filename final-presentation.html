@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteLogic Velocity — Final Project Presentation | Gustav Söderlin</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23C8F169'/%3E%3Cpath d='M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z' fill='%230E3B2C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --chalk: #FAF9F6;
+    --paper: #FFFFFF;
+    --limestone: #F0EFEA;
+    --limestone-soft: #F6F5F0;
+    --limestone-deep: #E5E3DC;
+    --spruce: #0E3B2C;
+    --spruce-mid: #164C3A;
+    --spruce-line: #235D49;
+    --spruce-border-hover: #3D8068;
+    --spruce-muted: #B6D6C9;
+    --spruce-ink: #E2EFE9;
+    --spruce-copy: #DCECE5;
+    --spruce-note: #C4DDD2;
+    --spruce-soft: #E3F1EA;
+    --hivis: #C8F169;
+    --hivis-hover: #D5F684;
+    --ink: #1B231F;
+    --ink-2: #44504A;
+    --muted: #58665F;
+    --rule: #DAD7CE;
+    --rule-strong: #C2BEB3;
+
+    --vermilion: #C8281D;
+    --vermilion-soft: #FDF2F1;
+    --vermilion-rule: #F2C4BF;
+    --ochre: #8F4400;
+    --ochre-soft: #FEF6EA;
+    --ochre-rule: #F0CFA3;
+    --clear: #126E47;
+    --clear-soft: #EDF8F2;
+    --clear-rule: #B6E1CC;
+    --plum: #5C2899;
+    --plum-soft: #F5F0FC;
+    --plum-rule: #D6C2F0;
+
+    --r-sm: 4px;
+    --r-md: 6px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--chalk);
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--hivis); color: var(--spruce); }
+  button { font-family: inherit; }
+  .tabnum { font-variant-numeric: tabular-nums; }
+  .disp { font-family: 'Bricolage Grotesque', sans-serif; }
+  a { color: var(--spruce); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--clear); }
+  :focus-visible { outline: 2.5px solid var(--spruce); outline-offset: 2px; }
+  .dark-surface :focus-visible, .deck-bar :focus-visible { outline-color: var(--hivis); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+
+  /* ==================== PERSISTENT DECK CHROME ==================== */
+  .deck-bar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--spruce);
+    color: var(--paper);
+    min-height: 54px;
+    padding: 8px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    border-bottom: 1px solid var(--spruce-line);
+  }
+  .brand-lockup {
+    display: flex; align-items: center; gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand-mark {
+    width: 26px; height: 26px; border-radius: 5px;
+    background: var(--hivis); color: var(--spruce);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
+    color: var(--paper); white-space: nowrap;
+  }
+  .brand-divider { color: var(--spruce-line); font-weight: 400; }
+  .brand-doc {
+    font-size: 12.5px; color: var(--spruce-muted); font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .deck-controls {
+    display: flex; align-items: center; gap: 8px;
+    flex-wrap: nowrap; flex-shrink: 0;
+  }
+  .slide-counter {
+    font-size: 12.5px; font-weight: 700; color: var(--spruce-ink);
+    padding: 0 8px; white-space: nowrap;
+  }
+  .bar-btn {
+    appearance: none;
+    border: 1px solid var(--spruce-line);
+    background: transparent;
+    color: var(--spruce-ink);
+    font-size: 12.5px; font-weight: 600;
+    padding: 6px 11px; border-radius: var(--r-sm);
+    cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+    text-decoration: none;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+  .bar-btn:hover { background: var(--spruce-mid); border-color: var(--spruce-border-hover); color: var(--paper); }
+  .bar-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .bar-btn.active { background: var(--spruce-mid); border-color: var(--hivis); color: var(--hivis); }
+  .bar-btn.primary {
+    background: var(--hivis); border-color: var(--hivis); color: var(--spruce); font-weight: 700;
+  }
+  .bar-btn.primary:hover { background: var(--hivis-hover); border-color: var(--hivis-hover); color: var(--spruce); }
+
+  .progress-rail {
+    position: sticky; top: 54px; z-index: 49;
+    height: 3px; background: var(--spruce-line); width: 100%;
+  }
+  .progress-fill {
+    height: 100%; background: var(--hivis); width: 11.1%;
+    transition: width 220ms ease;
+  }
+
+  /* ==================== SLIDE INDEX DRAWER ==================== */
+  .toc-backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(14, 59, 44, 0.45);
+    display: none;
+  }
+  .toc-backdrop.open { display: block; }
+  .toc-drawer {
+    position: fixed; top: 54px; right: 0; bottom: 0; z-index: 61;
+    width: min(360px, 92vw);
+    background: var(--paper);
+    border-left: 1px solid var(--rule-strong);
+    padding: 20px;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 180ms ease;
+  }
+  .toc-drawer.open { transform: translateX(0); }
+  .toc-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 12px; margin-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .toc-head h2 {
+    margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 16px; font-weight: 700; color: var(--spruce);
+  }
+  .toc-close-btn {
+    appearance: none;
+    border: 1px solid var(--rule-strong);
+    background: var(--chalk);
+    color: var(--spruce);
+    font-size: 12.5px; font-weight: 600;
+    padding: 5px 11px; border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease;
+  }
+  .toc-close-btn:hover { background: var(--limestone); border-color: var(--spruce); color: var(--spruce); }
+  .toc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .toc-item {
+    width: 100%; text-align: left;
+    border: 1px solid var(--rule); background: var(--chalk);
+    border-radius: var(--r-sm); padding: 10px 12px;
+    cursor: pointer; display: flex; gap: 10px; align-items: baseline;
+    color: var(--ink); font-size: 13.5px;
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+  .toc-item:hover { border-color: var(--spruce); background: var(--paper); }
+  .toc-item.current { border-color: var(--spruce); background: var(--spruce-soft); font-weight: 600; }
+  .toc-num { font-weight: 800; color: var(--spruce); font-size: 12px; min-width: 22px; }
+  .toc-sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+  /* ==================== STAGE & SLIDE ARCHITECTURE ==================== */
+  .deck-stage {
+    width: 100%;
+    min-height: calc(100vh - 57px);
+  }
+  .slide {
+    display: none;
+    min-height: calc(100vh - 57px);
+    padding: 36px 28px 44px;
+  }
+  .slide.active { display: flex; flex-direction: column; justify-content: center; }
+
+  body.scroll-mode .slide {
+    display: flex; flex-direction: column; justify-content: center;
+    min-height: auto;
+    padding: 52px 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+  body.scroll-mode .slide.dark-surface { border-bottom-color: var(--spruce-line); }
+  body.scroll-mode .deck-nav-only { display: none; }
+
+  .slide-inner {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .dark-surface {
+    background: var(--spruce);
+    color: var(--paper);
+  }
+  .dark-surface a { color: var(--hivis); }
+  .dark-surface a:hover { color: var(--paper); }
+
+  /* ==================== SHARED SLIDE HEADER ==================== */
+  .slide-header {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+    padding-bottom: 16px; margin-bottom: 22px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .dark-surface .slide-header { border-bottom-color: var(--spruce-line); }
+  .module-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; color: var(--spruce);
+    background: var(--spruce-soft); border: 1px solid #C5DFD3;
+    padding: 3px 10px; border-radius: var(--r-sm);
+    margin-bottom: 10px;
+  }
+  .dark-surface .module-tag {
+    background: var(--spruce-mid); border-color: var(--spruce-line); color: var(--hivis);
+  }
+  .slide-title {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 800; line-height: 1.12; letter-spacing: -0.025em;
+    color: var(--spruce);
+  }
+  .dark-surface .slide-title { color: var(--paper); }
+  .slide-lead {
+    margin: 8px 0 0; font-size: 15px; color: var(--ink-2); max-width: 72ch;
+  }
+  .dark-surface .slide-lead { color: var(--spruce-copy); }
+  .slide-meta-pill {
+    flex-shrink: 0;
+    font-size: 12.5px; font-weight: 600; color: var(--muted);
+    background: var(--limestone); border: 1px solid var(--rule);
+    padding: 6px 12px; border-radius: var(--r-sm); white-space: nowrap;
+  }
+
+  /* ==================== LAYOUT PRIMITIVES ==================== */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .split-60-40 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .split-45-55 { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
+
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--r-md);
+    padding: 18px 20px;
+  }
+  .panel.soft { background: var(--limestone-soft); }
+  .panel.spruce-card {
+    background: var(--spruce); color: var(--paper); border-color: var(--spruce);
+  }
+  .panel.danger { background: var(--vermilion-soft); border-color: var(--vermilion-rule); }
+  .panel.clear { background: var(--clear-soft); border-color: var(--clear-rule); }
+  .panel.ochre { background: var(--ochre-soft); border-color: var(--ochre-rule); }
+
+  .panel-title {
+    margin: 0 0 8px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 16px; font-weight: 700; color: var(--spruce);
+  }
+  .panel.spruce-card .panel-title { color: var(--hivis); }
+  .panel.danger .panel-title { color: var(--vermilion); }
+  .panel.clear .panel-title { color: var(--clear); }
+  .panel.ochre .panel-title { color: var(--ochre); }
+
+  .kicker {
+    font-size: 12px; font-weight: 700; color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .dark-surface .kicker, .panel.spruce-card .kicker { color: var(--spruce-muted); }
+
+  .stat-num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: 800; line-height: 1.05; letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-label { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; }
+  .dark-surface .stat-label, .panel.spruce-card .stat-label { color: var(--spruce-note); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 700; padding: 2px 8px;
+    border-radius: var(--r-sm); border: 1px solid var(--rule);
+    background: var(--limestone); color: var(--ink);
+  }
+  .badge.spruce { background: var(--spruce-soft); border-color: #BDDAD0; color: var(--spruce); }
+  .badge.clear { background: var(--clear-soft); border-color: var(--clear-rule); color: var(--clear); }
+  .badge.danger { background: var(--vermilion-soft); border-color: var(--vermilion-rule); color: var(--vermilion); }
+  .badge.ochre { background: var(--ochre-soft); border-color: var(--ochre-rule); color: var(--ochre); }
+  .badge.plum { background: var(--plum-soft); border-color: var(--plum-rule); color: var(--plum); }
+  .badge.hivis { background: var(--hivis); border-color: var(--hivis); color: var(--spruce); }
+
+  .clean-list { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+  .clean-list li { color: var(--ink-2); }
+  .clean-list li strong { color: var(--ink); }
+  .panel.spruce-card .clean-list li { color: var(--spruce-copy); }
+  .panel.spruce-card .clean-list li strong { color: var(--paper); }
+
+  /* ==================== SLIDE 1: COVER ==================== */
+  .cover-grid {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 28px; align-items: center;
+  }
+  .cover-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--hivis);
+    margin-bottom: 16px;
+  }
+  .cover-h1 {
+    margin: 0;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(34px, 4.4vw, 56px);
+    font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;
+    color: var(--paper);
+  }
+  .cover-sub {
+    margin: 18px 0 0; font-size: 16.5px; line-height: 1.55;
+    color: var(--spruce-copy); max-width: 58ch;
+  }
+  .cover-meta {
+    margin-top: 24px; padding-top: 18px;
+    border-top: 1px solid var(--spruce-line);
+    display: flex; flex-wrap: wrap; gap: 22px; align-items: center;
+    font-size: 13.5px; color: var(--spruce-muted);
+  }
+  .cover-meta strong { color: var(--paper); }
+  .cover-actions {
+    margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .cover-kpi-stack {
+    display: grid; gap: 12px;
+  }
+  .cover-kpi {
+    background: var(--spruce-mid);
+    border: 1px solid var(--spruce-line);
+    border-radius: var(--r-md);
+    padding: 15px 18px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+  }
+  .cover-kpi .stat-num { color: var(--hivis); font-size: 28px; }
+  .cover-kpi .cover-kpi-text { font-size: 13px; color: var(--spruce-copy); text-align: right; max-width: 240px; }
+  .cover-kpi .cover-kpi-text strong { color: var(--paper); display: block; font-size: 13.5px; }
+
+  /* ==================== SLIDE 2: TWO UNIVERSES & QUOTE ==================== */
+  .quote-block {
+    background: var(--limestone);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+    margin-top: 14px;
+  }
+  .quote-text {
+    margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.45; color: var(--spruce);
+  }
+  .quote-cite { margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+  .bar-row { margin-top: 10px; }
+  .bar-label-row {
+    display: flex; justify-content: space-between; gap: 10px;
+    font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px;
+  }
+  .bar-track {
+    height: 10px; background: var(--limestone-deep); border-radius: 3px; overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 3px; background: var(--spruce); }
+  .bar-fill.danger { background: var(--vermilion); }
+  .bar-fill.clear { background: var(--clear); }
+  .bar-fill.ochre { background: #C26D1F; }
+
+  /* ==================== SLIDE 3: WORKAROUND VS JOURNEY ==================== */
+  .step-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  }
+  .step-card {
+    background: var(--paper); border: 1px solid var(--rule);
+    border-radius: var(--r-md); padding: 14px 15px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .step-card.broken { background: var(--vermilion-soft); border-color: var(--vermilion-rule); }
+  .step-card.future { background: var(--clear-soft); border-color: var(--clear-rule); }
+  .step-num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 12px; font-weight: 800; color: var(--spruce);
+  }
+  .step-card.broken .step-num { color: var(--vermilion); }
+  .step-card.future .step-num { color: var(--clear); }
+  .step-title { font-weight: 700; font-size: 14px; color: var(--ink); margin: 0; }
+  .step-copy { font-size: 12.8px; color: var(--ink-2); margin: 0; }
+  .step-foot { margin-top: auto; padding-top: 6px; font-size: 11.5px; color: var(--muted); }
+
+  /* ==================== SLIDE 4: FUNNEL & METRICS ==================== */
+  .funnel-row {
+    display: grid; grid-template-columns: 146px 1fr 48px 118px;
+    gap: 10px; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid var(--limestone-deep);
+  }
+  .funnel-row:last-child { border-bottom: none; }
+  .funnel-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .funnel-pct { font-size: 13px; font-weight: 800; color: var(--spruce); text-align: right; font-variant-numeric: tabular-nums; }
+  .funnel-note { font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .funnel-bar-bg { height: 12px; background: var(--limestone); border-radius: 3px; overflow: hidden; }
+  .funnel-bar-val { height: 100%; border-radius: 3px; }
+
+  .data-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+  }
+  .data-table th {
+    text-align: left; font-size: 11.5px; font-weight: 700; color: var(--muted);
+    padding: 7px 10px; border-bottom: 1.5px solid var(--rule-strong);
+    background: var(--limestone-soft);
+  }
+  .data-table td {
+    padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+
+  /* ==================== SLIDE 5: ROADMAP & DEMO DOCK ==================== */
+  .lane-card {
+    background: var(--paper); border: 1px solid var(--rule);
+    border-radius: var(--r-md); padding: 14px 16px;
+  }
+  .lane-card.now { border-color: var(--spruce); background: var(--spruce-soft); }
+  .lane-card.cut { border-color: var(--vermilion-rule); background: var(--vermilion-soft); }
+  .lane-items { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; }
+  .lane-items li {
+    background: var(--paper); border: 1px solid var(--rule);
+    border-radius: var(--r-sm); padding: 7px 10px; font-size: 12.8px;
+  }
+  .lane-items li strong { color: var(--spruce); }
+
+  .demo-dock {
+    margin-top: 16px;
+    background: var(--spruce); color: var(--paper);
+    border-radius: var(--r-md); padding: 14px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .demo-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .demo-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: var(--r-sm);
+    font-size: 12.5px; font-weight: 700; text-decoration: none;
+    border: 1px solid var(--spruce-line); background: var(--spruce-mid); color: var(--paper);
+    transition: background 120ms ease, border-color 120ms ease;
+  }
+  .demo-link:hover { background: var(--spruce-line); border-color: var(--hivis); color: var(--paper); }
+  .demo-link.primary { background: var(--hivis); border-color: var(--hivis); color: var(--spruce); }
+  .demo-link.primary:hover { background: var(--hivis-hover); color: var(--spruce); }
+
+  /* ==================== SLIDE 7: INTERACTIVE DASHBOARD SIM ==================== */
+  .sim-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+  }
+  .sim-tab {
+    appearance: none; border: 1px solid var(--rule-strong);
+    background: var(--paper); color: var(--ink);
+    font-size: 12px; font-weight: 600; padding: 5px 10px;
+    border-radius: var(--r-sm); cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+  .sim-tab:hover { border-color: var(--spruce); }
+  .sim-tab.active { background: var(--spruce); border-color: var(--spruce); color: var(--paper); }
+
+  .sim-kpis {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    margin-bottom: 12px;
+  }
+  .sim-kpi {
+    background: var(--chalk); border: 1px solid var(--rule);
+    border-radius: var(--r-sm); padding: 10px 12px;
+  }
+  .sim-kpi .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .sim-kpi .v {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 22px; font-weight: 800; color: var(--spruce); margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .sim-kpi .v.ok { color: var(--clear); }
+  .sim-kpi .v.warn { color: var(--ochre); }
+  .sim-kpi .v.bad { color: var(--vermilion); }
+  .sim-kpi .s { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+
+  .sim-verdict {
+    border-radius: var(--r-sm); padding: 11px 13px; font-size: 13px;
+    border: 1px solid var(--rule); background: var(--limestone-soft);
+  }
+  .sim-verdict.ok { background: var(--clear-soft); border-color: var(--clear-rule); }
+  .sim-verdict.warn { background: var(--ochre-soft); border-color: var(--ochre-rule); }
+  .sim-verdict.bad { background: var(--vermilion-soft); border-color: var(--vermilion-rule); }
+
+  /* ==================== SLIDE 8: INSIGHTS ==================== */
+  .aha-hero {
+    background: var(--spruce); color: var(--paper);
+    border-radius: var(--r-md); padding: 24px 26px; margin-bottom: 18px;
+    display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.7fr); gap: 20px; align-items: center;
+  }
+  .aha-hero h3 {
+    margin: 6px 0 8px; font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: var(--paper);
+  }
+  .aha-hero p { margin: 0; color: var(--spruce-copy); font-size: 14.5px; }
+  .aha-contrast {
+    background: var(--spruce-mid); border: 1px solid var(--spruce-line);
+    border-radius: var(--r-sm); padding: 14px 16px; display: grid; gap: 10px;
+  }
+  .aha-contrast-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .aha-contrast-row .lbl { font-size: 12px; color: var(--spruce-muted); }
+  .aha-contrast-row .val {
+    font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800; color: var(--hivis);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ==================== SLIDE 9: CLOSING HUB ==================== */
+  .hub-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+    margin-top: 22px;
+  }
+  .hub-tile {
+    background: var(--spruce-mid); border: 1px solid var(--spruce-line);
+    border-radius: var(--r-md); padding: 16px 18px;
+    text-decoration: none; color: var(--paper);
+    display: flex; flex-direction: column; gap: 6px;
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+  .hub-tile:hover { border-color: var(--hivis); background: #1B5A45; color: var(--paper); }
+  .hub-tile .hub-k { font-size: 11.5px; font-weight: 700; color: var(--hivis); }
+  .hub-tile .hub-t {
+    font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 700; color: var(--paper);
+  }
+  .hub-tile .hub-d { font-size: 12.8px; color: var(--spruce-note); }
+
+  /* ==================== BOTTOM SLIDE FOOTER ==================== */
+  .slide-foot {
+    margin-top: 20px; padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 12px; color: var(--muted);
+  }
+  .dark-surface .slide-foot { border-top-color: var(--spruce-line); color: var(--spruce-muted); }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 1040px) {
+    .cover-grid, .split-60-40, .split-45-55, .aha-hero { grid-template-columns: 1fr; }
+    .step-strip, .grid-4, .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .brand-doc, .brand-divider { display: none; }
+  }
+  @media (max-width: 680px) {
+    .deck-bar { padding: 8px 12px; gap: 8px; flex-wrap: wrap; }
+    .brand-name { font-size: 14px; }
+    .deck-controls { gap: 5px; }
+    .bar-btn { padding: 5px 8px; font-size: 12px; }
+    .slide-counter { padding: 0 4px; font-size: 12px; }
+    .slide { padding: 24px 16px 32px; }
+    .grid-2, .grid-3, .grid-4, .step-strip, .hub-grid, .sim-kpis { grid-template-columns: 1fr; }
+    .slide-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .funnel-row { grid-template-columns: 108px 1fr 38px 86px; gap: 6px; }
+    .hide-sm { display: none; }
+  }
+
+  /* ==================== PRINT / PDF EXPORT ==================== */
+  @media print {
+    .deck-bar, .progress-rail, .toc-backdrop, .toc-drawer { display: none !important; }
+    .slide {
+      display: flex !important;
+      page-break-after: always;
+      break-after: page;
+      min-height: auto;
+      padding: 24px 28px;
+      border-bottom: none;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    body { background: #FFFFFF; }
+  }
+</style>
+</head>
+<body>
+
+<header class="deck-bar" role="banner">
+  <div class="brand-lockup">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 28 28" fill="none">
+        <path d="M22.8 5.2 4.5 12.6l7.7 3.2 3.2 7.7 7.4-18.3Z" fill="#0E3B2C"/>
+      </svg>
+    </div>
+    <span class="brand-name">RouteLogic Velocity</span>
+    <span class="brand-divider" aria-hidden="true">/</span>
+    <span class="brand-doc">Final Project Presentation</span>
+  </div>
+
+  <nav class="deck-controls" aria-label="Presentation controls">
+    <span class="slide-counter tabnum" id="slideCounter" aria-live="polite">1 / 9</span>
+    <button class="bar-btn deck-nav-only" id="prevBtn" type="button" aria-label="Previous slide">← Prev</button>
+    <button class="bar-btn primary deck-nav-only" id="nextBtn" type="button" aria-label="Next slide">Next →</button>
+    <button class="bar-btn" id="modeBtn" type="button" title="Toggle between single-slide Deck mode and full Scroll view (Shortcut: S)">Scroll view</button>
+    <button class="bar-btn" id="tocBtn" type="button" aria-expanded="false" aria-controls="tocDrawer" title="Open slide index (Shortcut: M)">Slides</button>
+    <a class="bar-btn hide-sm" href="https://github.com/Gustavsoderlin/pm-final-project" target="_blank" rel="noopener">GitHub repo</a>
+  </nav>
+</header>
+
+<div class="progress-rail" aria-hidden="true">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<div class="toc-backdrop" id="tocBackdrop"></div>
+<aside class="toc-drawer" id="tocDrawer" aria-label="Slide index" aria-hidden="true">
+  <div class="toc-head">
+    <h2>Presentation Slides</h2>
+    <button class="toc-close-btn" id="tocClose" type="button">Close</button>
+  </div>
+  <ol class="toc-list" id="tocList"></ol>
+  <p style="margin-top:16px;font-size:12px;color:var(--muted);">
+    Shortcuts: <strong>← / →</strong> or <strong>Space</strong> to navigate · <strong>S</strong> for Scroll/Print view · <strong>M</strong> for index.
+  </p>
+</aside>
+
+<main class="deck-stage" id="deckStage">
+
+  <!-- ==================== SLIDE 1: COVER ==================== -->
+  <section class="slide dark-surface active" data-title="Cover — RouteLogic Velocity" data-sub="Executive Thesis & Q1 Pilot">
+    <div class="slide-inner">
+      <div class="cover-grid">
+        <div>
+          <div class="cover-eyebrow">
+            <span class="badge hivis">Product Management Foundations</span>
+            <span>Final Project · Scenario 2 (B2B · Risk: Usability)</span>
+          </div>
+          <h1 class="cover-h1">RouteLogic Velocity</h1>
+          <p class="cover-sub">
+            Stopping enterprise complexity churn by stripping legacy noise out of the frontline workflow — turning <strong>11.3-minute manual shift handoffs</strong> and WhatsApp workarounds into a <strong>4.5-minute, audit-sealed</strong> flow while protecting Manager Financial Reporting.
+          </p>
+
+          <div class="cover-actions">
+            <button class="bar-btn primary" type="button" onclick="goToSlide(1)">Start presentation →</button>
+            <a class="bar-btn" href="https://gustavsoderlin.github.io/pm-final-project/04-roadmap/prototype.html" target="_blank" rel="noopener">Open live B3 prototype</a>
+            <a class="bar-btn" href="https://github.com/Gustavsoderlin/pm-final-project" target="_blank" rel="noopener">View GitHub repo</a>
+          </div>
+
+          <div class="cover-meta">
+            <span>Presenter: <strong>Gustav Söderlin</strong></span>
+            <span>Pilot Bet: <strong>B3 · Shift Handoff Wizard</strong></span>
+            <span>Scope: <strong>Modules 1 → 6 Complete</strong></span>
+          </div>
+        </div>
+
+        <div class="cover-kpi-stack" aria-label="Headline project numbers">
+          <div class="cover-kpi">
+            <div class="stat-num">4 of 5</div>
+            <div class="cover-kpi-text"><strong>Churning accounts cite complexity</strong>Up from 1 of 8 · Coordinator NPS fell +18 → −12</div>
+          </div>
+          <div class="cover-kpi">
+            <div class="stat-num">31% → ≥65%</div>
+            <div class="cover-kpi-text"><strong>Primary target: Shift Handoff</strong>Lifting completion +34 pts; duration 11.3m → ≤4.5m</div>
+          </div>
+          <div class="cover-kpi">
+            <div class="stat-num">164 / arm</div>
+            <div class="cover-kpi-text"><strong>28-day depot-cluster A/B test</strong>328 shifts total · +15 pt MDE · p &lt; 0.05</div>
+          </div>
+          <div class="cover-kpi">
+            <div class="stat-num">$0 paid</div>
+            <div class="cover-kpi-text"><strong>Tier M Targeted GTM launch</strong>2 Owned + 1 Earned · Guardrails ≥99.5% &amp; ≥4.3 CSAT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: MODULE 1 ==================== -->
+  <section class="slide" data-title="M1 · Problem Hook & Value Prop" data-sub="Strategic Crisis & Two Universes">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div>
+          <div class="module-tag">Module 1 · Product Thinking</div>
+          <h2 class="slide-title">Enterprise churn driven by frontline usability collapse</h2>
+          <p class="slide-lead">Flagship logistics accounts are actively trialing leaner rivals because drivers and dispatchers only use ~5% of the suite—and abandon it mid-shift for WhatsApp and paper.</p>
+        </div>
+        <span class="slide-meta-pill">Deliverable 1 · problem-hook.md</span>
+      </div>
+
+      <div class="split-60-40">
+        <div style="display:grid;gap:14px;">
+          <div class="panel spruce-card">
+            <div class="kicker">Problem hook</div>
+            <p style="margin:0;font-size:16.5px;font-weight:600;line-height:1.45;color:var(--paper);">
+              We must stop losing enterprise renewals to leaner rivals by eliminating the legacy UI bloat and critical reliability failures that force delivery drivers and dispatchers to run daily operations on WhatsApp, phone calls, screenshots, and paper manifests instead of RouteLogic.
+            </p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Value proposition — RouteLogic Velocity</div>
+            <p style="margin:0;color:var(--ink-2);">
+              For <strong>delivery drivers and fleet dispatchers</strong> at regional logistics companies, <strong>RouteLogic Velocity</strong> strips legacy noise out of the <strong>5% of actions used every day</strong> and restores fast, offline-resilient, real-time route execution — beating WhatsApp and paper on speed and reliability while keeping the enterprise admin reporting buyers purchase us for intact out of the way.
+            </p>
+          </div>
+
+          <div class="panel danger">
+            <div class="panel-title">12-month strategic risk if we do nothing</div>
+            <p style="margin:0;color:var(--ink-2);">
+              Lose flagship enterprise accounts to leaner challengers as frontline adoption collapses — relegating RouteLogic to a back-office compliance tool while faster rivals capture daily fleet execution and expand upward into the C-suite.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:14px;">
+          <div class="panel">
+            <div class="panel-title">The "Two Universes" adoption split (DAU %)</div>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">Frontline teams live on 3 operational tools; enterprise buyers live in Financial Reporting.</p>
+
+            <div class="bar-row">
+              <div class="bar-label-row"><span>Live Dispatch Board (Coordinators / Drivers)</span><span class="tabnum">91% / 88%</span></div>
+              <div class="bar-track"><div class="bar-fill clear" style="width:91%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-row"><span>Route Optimizer (Coordinators / Drivers)</span><span class="tabnum">85% / 72%</span></div>
+              <div class="bar-track"><div class="bar-fill clear" style="width:85%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-row"><span>Compliance Checklist (Coordinators / Drivers)</span><span class="tabnum">77% / 64%</span></div>
+              <div class="bar-track"><div class="bar-fill ochre" style="width:77%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-row"><span>Financial Reporting — Managers vs. Frontline</span><span class="tabnum">86% vs 3–8%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:86%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label-row"><span>Headline AI Predictive ETAs (Drivers)</span><span class="tabnum">11%</span></div>
+              <div class="bar-track"><div class="bar-fill danger" style="width:11%"></div></div>
+            </div>
+          </div>
+
+          <div class="quote-block">
+            <p class="quote-text">“I’m standing in the rain holding a package and it takes 3 screens to mark it delivered. Half the time I just text my dispatcher.”</p>
+            <div class="quote-cite">UXR-01 · Systemic across 12 interviews &amp; 10 bugs: 5 of 7 drivers carry paper manifests (UXR-12), ~35% silent POD failures (BUG-2061), WhatsApp called “the real system” (UXR-02).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>RouteLogic Velocity · Module 1</span>
+        <a href="https://gustavsoderlin.github.io/pm-final-project/01-product-thinking/routelogic-strategic-map.html" target="_blank" rel="noopener">Open Interactive Strategic Discovery Map →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: MODULE 2 ==================== -->
+  <section class="slide" data-title="M2 · Research & Journey Map" data-sub="Workaround Breakdown → Strip & Accelerate">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div>
+          <div class="module-tag">Module 2 · Discovery &amp; Journey Mapping</div>
+          <h2 class="slide-title">How daily workarounds break—and how Velocity wins</h2>
+          <p class="slide-lead">Regional drivers running 40+ stops/shift on Android drop RouteLogic mid-shift, pushing 20–60 min status lag onto dispatchers. Velocity strips the flow to 4 reliable shift stations.</p>
+        </div>
+        <span class="slide-meta-pill">Deliverable 2 · competitive-and-journey.md</span>
+      </div>
+
+      <div class="kicker" style="color:var(--vermilion);">Current reality — 4-step manual workaround chain</div>
+      <div class="step-strip" style="margin-bottom:16px;">
+        <div class="step-card broken">
+          <div class="step-num">01 · Depot Start</div>
+          <p class="step-title">Screenshot &amp; print paper</p>
+          <p class="step-copy">Drivers screenshot the stop list on Wi-Fi and grab paper manifests before leaving.</p>
+          <div class="step-foot">UXR-06, UXR-12 (5 of 7 drivers) · BUG-2050</div>
+        </div>
+        <div class="step-card broken">
+          <div class="step-num">02 · En Route</div>
+          <p class="step-title">Watch WhatsApp for reroutes</p>
+          <p class="step-copy">8–15 min reassignment lag turns a WhatsApp group into “the real system.”</p>
+          <div class="step-foot">UXR-02 · BUG-2044, BUG-2068</div>
+        </div>
+        <div class="step-card broken">
+          <div class="step-num">03 · Doorstep</div>
+          <p class="step-title">3 buried screens &amp; 35% POD fail</p>
+          <p class="step-copy">Multi-screen taps in rain and silent photo drops force drivers to text dispatch.</p>
+          <div class="step-foot">UXR-01, UXR-07 · BUG-2055, BUG-2061</div>
+        </div>
+        <div class="step-card broken">
+          <div class="step-num">04 · Shift Close</div>
+          <p class="step-title">20-min phone reconstruction</p>
+          <p class="step-copy">Android crashes past 40 stops and 20–60 min board lag trigger manual end-of-day calls.</p>
+          <div class="step-foot">UXR-03, UXR-09 · BUG-2031, BUG-2072</div>
+        </div>
+      </div>
+
+      <div class="kicker" style="color:var(--clear);">Future state — Strip &amp; Accelerate (4 shift stations)</div>
+      <div class="step-strip" style="margin-bottom:16px;">
+        <div class="step-card future">
+          <div class="step-num">01 · Shift Start</div>
+          <p class="step-title">1-tap Start &amp; offline cache</p>
+          <p class="step-copy">Pinned Start Route caches all 40+ stops locally before leaving depot Wi-Fi.</p>
+          <div class="step-foot">Fixes BUG-2079 &amp; BUG-2050</div>
+        </div>
+        <div class="step-card future">
+          <div class="step-num">02 · En Route</div>
+          <p class="step-title">Instant push reroutes</p>
+          <p class="step-copy">Accept live reassignments in 1 tap with saved closed-road &amp; dock overrides.</p>
+          <div class="step-foot">Fixes BUG-2044 &amp; BUG-2068</div>
+        </div>
+        <div class="step-card future">
+          <div class="step-num">03 · Doorstep</div>
+          <p class="step-title">One-handed proof &amp; retry</p>
+          <p class="step-copy">Mark Delivered + snap POD in seconds; instant receipt while photo retries in background.</p>
+          <div class="step-foot">Fixes BUG-2055 &amp; BUG-2061</div>
+        </div>
+        <div class="step-card future">
+          <div class="step-num">04 · Shift Close</div>
+          <p class="step-title">Crash-safe verified handoff</p>
+          <p class="step-copy">Live Dispatch Board &amp; compliance reports update automatically with zero phone rebuild.</p>
+          <div class="step-foot">Fixes BUG-2031 &amp; BUG-2072</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel soft">
+          <div class="panel-title">1. Zero double-entry, live audit</div>
+          <p style="margin:0;font-size:13px;color:var(--ink-2);">One tap feeds dispatch and compliance automatically — WhatsApp and paper leave audit gaps.</p>
+        </div>
+        <div class="panel soft">
+          <div class="panel-title">2. Offline resilience past 40 stops</div>
+          <p style="margin:0;font-size:13px;color:var(--ink-2);">Local route cache and background POD retries survive dead zones — screenshots go stale instantly.</p>
+        </div>
+        <div class="panel soft">
+          <div class="panel-title">3. Speed paired with buyer depth</div>
+          <p style="margin:0;font-size:13px;color:var(--ink-2);">Frontline sees only the daily 5%; ops managers keep deep reporting neither WhatsApp nor leaner rivals offer.</p>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>RouteLogic Velocity · Module 2</span>
+        <a href="https://gustavsoderlin.github.io/pm-final-project/02-discovery/journey-map.html" target="_blank" rel="noopener">Open Interactive Driver Journey Map →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: MODULE 3 ==================== -->
+  <section class="slide" data-title="M3 · Hypothesis & Success Metrics" data-sub="The Post-Assignment Cliff & Guardrails">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div>
+          <div class="module-tag">Module 3 · Analytics &amp; Hypothesis</div>
+          <h2 class="slide-title">Data flipped the scope: Core Dispatch is green; post-assignment breaks</h2>
+          <p class="slide-lead">Core Dispatch scores 4.1–4.3 CSAT. The real abandonment cliff happens after route assignment — 69% of Coordinators drop off before Shift Handoff.</p>
+        </div>
+        <span class="slide-meta-pill">Deliverable 3 · hypothesis-and-metrics.md</span>
+      </div>
+
+      <div class="split-45-55">
+        <div style="display:grid;gap:14px;">
+          <div class="panel">
+            <div class="panel-title">Coordinator Daily Workflow Funnel</div>
+            <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">69% abandon after Route Assignment · 31 min/day lost to workarounds (3.4× spike).</p>
+
+            <div class="funnel-row">
+              <div class="funnel-name">Live Dispatch Board</div>
+              <div class="funnel-bar-bg"><div class="funnel-bar-val" style="width:91%;background:var(--clear);"></div></div>
+              <div class="funnel-pct" style="color:var(--clear);">91%</div>
+              <div class="funnel-note">CSAT 4.1 (Green)</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-name">Assign Routes</div>
+              <div class="funnel-bar-bg"><div class="funnel-bar-val" style="width:71%;background:var(--spruce);"></div></div>
+              <div class="funnel-pct">71%</div>
+              <div class="funnel-note">Baseline step</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-name">Compliance Checks</div>
+              <div class="funnel-bar-bg"><div class="funnel-bar-val" style="width:48%;background:var(--ochre);"></div></div>
+              <div class="funnel-pct" style="color:var(--ochre);">48%</div>
+              <div class="funnel-note">14.6m vs 3.0m (~5×)</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-name"><strong>Shift Handoff (Bet)</strong></div>
+              <div class="funnel-bar-bg"><div class="funnel-bar-val" style="width:31%;background:var(--vermilion);"></div></div>
+              <div class="funnel-pct" style="color:var(--vermilion);">31%</div>
+              <div class="funnel-note">11.3m vs 4.5m</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-name">Daily Report</div>
+              <div class="funnel-bar-bg"><div class="funnel-bar-val" style="width:18%;background:#54615A;"></div></div>
+              <div class="funnel-pct" style="color:#54615A;">18%</div>
+              <div class="funnel-note">9.7m vs 3.0m</div>
+            </div>
+          </div>
+
+          <div class="panel soft">
+            <div class="panel-title">Role × CSAT Signal (Why Guardrails Matter)</div>
+            <ul class="clean-list" style="font-size:13px;">
+              <li><strong>Broken frontline zones:</strong> Compliance CSAT <strong>2.2</strong> (Coordinators) / <strong>2.8</strong> (Drivers); Scheduling <strong>1.9–2.6</strong>.</li>
+              <li><strong>Protected buyer moat:</strong> Managers rate Reporting <strong>4.5 / 5.0</strong> and Compliance <strong>3.9 / 5.0</strong>.</li>
+              <li><strong>Early pilot proof:</strong> Velocity route-assign simplification already lifted speed <strong>+34%</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:14px;">
+          <div class="panel spruce-card">
+            <div class="kicker">Finalized product hypothesis</div>
+            <p style="margin:0;font-size:14.5px;line-height:1.55;color:var(--spruce-copy);">
+              <strong style="color:var(--paper);">Based on</strong> frontline teams running on WhatsApp and paper while 69% of Coordinators abandon after route assignment (Compliance Checks 14.6 min vs. 3 min; NPS −12), <strong style="color:var(--paper);">I believe</strong> eliminating post-assignment compliance and handoff friction for <strong style="color:var(--paper);">Fleet Coordinators and drivers</strong> will replace manual workarounds and stem complexity churn — <strong style="color:var(--hivis);">measured by lifting Shift Handoff completion from 31% to ≥65% and cutting Compliance Check time ≥50% (≤7 min)</strong>. We will protect Manager Reporting CSAT (<strong style="color:var(--paper);">≥4.3/5.0</strong>) and audit completeness (<strong style="color:var(--paper);">≥99.5%</strong>), deciding after a <strong style="color:var(--paper);">6-week pilot across 5–10 fleets (≥200 shifts)</strong>.
+            </p>
+          </div>
+
+          <div class="panel" style="padding:14px 16px;">
+            <table class="data-table">
+              <thead>
+                <tr><th>Metric tier</th><th>Indicator</th><th>Baseline → Target</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge spruce">North Star</span></td>
+                  <td><strong>Coordinator NPS, workaround time &amp; churn</strong></td>
+                  <td class="tabnum">NPS <strong>−12 → ≥+10</strong> · Workarounds <strong>31m → ≤15m</strong> · Churn <strong>4/5 → &lt;1/5</strong></td>
+                </tr>
+                <tr>
+                  <td><span class="badge clear">Primary</span></td>
+                  <td><strong>Shift Handoff completion &amp; Compliance time</strong></td>
+                  <td class="tabnum">Handoff <strong>31% → ≥65%</strong> (+34 pts) · Compliance <strong>14.6m → ≤7.0m</strong></td>
+                </tr>
+                <tr>
+                  <td><span class="badge ochre">Guardrail</span></td>
+                  <td><strong>Manager Reporting CSAT &amp; Audit integrity</strong></td>
+                  <td class="tabnum">CSAT stay <strong>≥4.3 / 5.0</strong> (base 4.5) · Audit stay <strong>≥99.5%</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>RouteLogic Velocity · Module 3</span>
+        <span>Go/No-Go Gate: Scale if ≥65% completion &amp; ≤7.0m compliance; Pivot/Kill if &lt;50% or &gt;10m or guardrail breach</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: MODULE 4 ==================== -->
+  <section class="slide" data-title="M4 · Roadmap, PRD & Prototypes" data-sub="Route Map Priorities & Interactive Q1 Pilot Suite">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div>
+          <div class="module-tag">Module 4 · Roadmap, PRD &amp; Prototyping</div>
+          <h2 class="slide-title">Outcome-mapped roadmap &amp; clickable Q1 Pilot suite</h2>
+          <p class="slide-lead">Hard No during the 4-week pilot: zero new manager analytics (B8) or training content (B10). Every engineer focuses on moving Shift Handoff (31% → ≥65%) and Compliance (14.6m → ≤7.0m).</p>
+        </div>
+        <span class="slide-meta-pill">Deliverable 4 · roadmap-prd-prototype.md</span>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:16px;">
+        <div class="lane-card now">
+          <span class="badge hivis">NOW · Pilot (Wks 1–4)</span>
+          <ul class="lane-items">
+            <li><strong>B1</strong> One-Click Compliance Checklist <span style="color:var(--muted);">(V5·E2 · R1)</span></li>
+            <li><strong>B3</strong> Shift Handoff Wizard <span style="color:var(--muted);">(V5·E3 · R2 · Hero)</span></li>
+            <li><strong>B5</strong> Step Progress Indicator <span style="color:var(--muted);">(V3·E1 · R2)</span></li>
+            <li><strong>T1</strong> Driver Message Log exp. <span style="color:var(--muted);">(V3·E1 · CS 2w)</span></li>
+          </ul>
+        </div>
+        <div class="lane-card">
+          <span class="badge spruce">NEXT · General Release</span>
+          <ul class="lane-items">
+            <li><strong>B6</strong> Driver Alert Notifications <span style="color:var(--muted);">(V4·E2 · R3)</span></li>
+            <li><strong>B11</strong> Offline 1-Tap Delivery <span style="color:var(--muted);">(V4·E3 · if T1 ✓)</span></li>
+            <li><strong>B9</strong> Compliance Audit Export <span style="color:var(--muted);">(V3·E2 · R1)</span></li>
+            <li><strong>B2</strong> Smart Daily Report Fill <span style="color:var(--muted);">(V3·E3 · R2)</span></li>
+          </ul>
+        </div>
+        <div class="lane-card">
+          <span class="badge">LATER · Direction Only</span>
+          <ul class="lane-items">
+            <li><strong>B4</strong> Mobile-First Coordinator Dashboard <span style="color:var(--muted);">(V3·E4 · too large for 4w)</span></li>
+            <li><strong>B7</strong> Contextual AI ETA Display <span style="color:var(--muted);">(V2·E3 · 11% driver use)</span></li>
+          </ul>
+        </div>
+        <div class="lane-card cut">
+          <span class="badge danger">CUT · Pilot Hard No</span>
+          <ul class="lane-items">
+            <li><strong>B8</strong> Fleet Analytics Manager View <span style="color:var(--muted);">(Sales · CSAT already 4.5)</span></li>
+            <li><strong>B10</strong> In-App Coordinator Training <span style="color:var(--muted);">(CS · fix flow, don't train)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title">B3 Shift Handoff Wizard — 4 Finalized Must-Haves</div>
+          <ul class="clean-list" style="font-size:13px;">
+            <li><strong>Auto-populated 18-route snapshot:</strong> Cleared routes auto-verified &amp; collapsed — zero manual re-keying.</li>
+            <li><strong>Exception-only triage + Audit Guard:</strong> ≥8-char note + Carry Over / Escalate per critical hold; blocks verbal bypass of unverified holds.</li>
+            <li><strong>One-way async sign-off:</strong> Pre-selects rostered Shift B lead (logs off-shift overrides) and seals an immutable waybill — no waiting for Shift B login.</li>
+            <li><strong>Deliberate cuts (Won't):</strong> No 2-way live chat (breaks async) and no AI-written shift summaries (hallucination risk on compliance).</li>
+          </ul>
+        </div>
+
+        <div class="panel ochre">
+          <div class="panel-title">3 PRD Gaps Caught Only by Prototyping</div>
+          <ul class="clean-list" style="font-size:13px;">
+            <li><strong>Removed verbal bypass:</strong> Eliminated "Resolved before sign-off" on unverified compliance/POD holds so Audit Guard stays airtight.</li>
+            <li><strong>Defined stale-sync (&gt;15 min) rules:</strong> Pauses auto-clearance when telemetry lags and stamps an immutable warning on the receipt.</li>
+            <li><strong>Locked post-sign-off state:</strong> Screen 1 flips to <em>View handoff receipt</em> after sign-off, with append-only addenda and 1-click sign-off on 0-exception shifts.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="demo-dock" aria-label="Interactive prototype launch bar">
+        <div>
+          <strong style="font-family:'Bricolage Grotesque',sans-serif;font-size:15px;">Live Interactive Q1 Pilot Suite</strong>
+          <div style="font-size:12px;color:var(--spruce-note);">Click during presentation to demo live working workflows</div>
+        </div>
+        <div class="demo-links">
+          <a class="demo-link primary" href="https://gustavsoderlin.github.io/pm-final-project/04-roadmap/prototype.html" target="_blank" rel="noopener">Launch B3 Prototype →</a>
+          <a class="demo-link" href="https://gustavsoderlin.github.io/pm-final-project/04-roadmap/prd.html" target="_blank" rel="noopener">B3 PRD</a>
+          <a class="demo-link" href="https://gustavsoderlin.github.io/pm-final-project/04-roadmap/roadmap.html" target="_blank" rel="noopener">Route Map Roadmap</a>
+          <a class="demo-link" href="https://gustavsoderlin.github.io/pm-final-project/04-roadmap/b1-prototype.html" target="_blank" rel="noopener">B1 Compliance</a>
+          <a class="demo-link" href="https://gustavsoderlin.github.io/pm-final-project/04-roadmap/b5-prototype.html" target="_blank" rel="noopener">B5 Progress</a>
+          <a class="demo-link" href="https://gustavsoderlin.github.io/pm-final-project/04-roadmap/t1-prototype.html" target="_blank" rel="noopener">T1 Log Exp.</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: MODULE 5 ==================== -->
+  <section class="slide" data-title="M5 · Experimentation Plan" data-sub="Depot-Cluster A/B Test & Decision Criteria">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div>
+          <div class="module-tag">Module 5 · Experimentation</div>
+          <h2 class="slide-title">Isolating B3 in a 28-day depot-cluster A/B test</h2>
+          <p class="slide-lead">Randomize 50/50 by depot cluster so Shift A and Shift B leads at the same site never contaminate each other — testing B3 standalone before committing Next-lane engineering.</p>
+        </div>
+        <span class="slide-meta-pill">Deliverable 5 · experimentation-plan.md</span>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:16px;">
+        <div class="panel">
+          <div class="kicker">MDE &amp; Primary Lift</div>
+          <div class="stat-num" style="color:var(--spruce);">+15 pts</div>
+          <div class="stat-label">31% → 46% statistical floor (pilot scale target ≥65%)</div>
+        </div>
+        <div class="panel">
+          <div class="kicker">Sample Size (80% Power)</div>
+          <div class="stat-num" style="color:var(--spruce);">164 / arm</div>
+          <div class="stat-label">328 shifts total · 2-proportion z-test at p &lt; 0.05</div>
+        </div>
+        <div class="panel">
+          <div class="kicker">Cluster Split &amp; Duration</div>
+          <div class="stat-num" style="color:var(--spruce);">28 days</div>
+          <div class="stat-label">50 / 50 by depot cluster · 4 full weekly shift cycles</div>
+        </div>
+        <div class="panel">
+          <div class="kicker">Guardrail Floors</div>
+          <div class="stat-num" style="color:var(--clear);">≥99.5%</div>
+          <div class="stat-label">Audit completeness (max −0.5 pt) &amp; Manager CSAT ≥4.3</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="panel soft">
+          <div class="panel-title">Control (A) — Current Manual Flow</div>
+          <p style="margin:0;font-size:13.5px;color:var(--ink-2);">
+            Existing post-assignment workflow: 71% assign routes → 48% log compliance (14.6 min) → <strong>31% complete unguided Shift Handoff (11.3 min median)</strong>. 69% abandon into WhatsApp groups and 20-minute phone reconciliations.
+          </p>
+        </div>
+        <div class="panel clear">
+          <div class="panel-title">Variant (B) — B3 Shift Handoff Wizard (Standalone)</div>
+          <p style="margin:0;font-size:13.5px;color:var(--ink-2);">
+            Guided 3-screen async handoff with auto-populated 18-route snapshot, collapsed cleared stops, exception triage + <strong>Audit Guard</strong>, stale-sync (&gt;15m) pause, and immutable waybill receipt. <strong>Isolation:</strong> B1 &amp; B5 held constant outside window so lift cleanly attributes to B3.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel clear">
+          <span class="badge clear">SHIP · Proceed to Tier M GA</span>
+          <p style="margin:8px 0 0;font-size:13px;color:var(--ink-2);">
+            Completion lifts <strong>≥ +15 pts at p &lt; 0.05</strong> (trending toward ≥65% &amp; ≤4.5m) AND audit completeness stays <strong>≥99.5%</strong> AND Manager CSAT stays <strong>≥4.3</strong> at Day 28.
+          </p>
+        </div>
+        <div class="panel ochre">
+          <span class="badge ochre">ITERATE · Fix Screen 2 Friction</span>
+          <p style="margin:8px 0 0;font-size:13px;color:var(--ink-2);">
+            Direction is positive (+5 to +14 pts) OR Screen 2 drop-off exceeds <strong>35%</strong> despite &gt;70% CTA clicks — tighten Audit Guard copy, quick-note chips, or stale-sync latency.
+          </p>
+        </div>
+        <div class="panel danger">
+          <span class="badge danger">KILL / PIVOT · Stop Rollout</span>
+          <p style="margin:8px 0 0;font-size:13px;color:var(--ink-2);">
+            Zero/negative lift OR either guardrail breaches floor — halt rollout and pivot to fixing upstream driver capture (<strong>B11 / B6</strong>) first. <strong>No peeking before Day 28.</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>RouteLogic Velocity · Module 5</span>
+        <span>Automated guardrail circuit-breakers run continuously; primary readout locked to Day 28</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: MODULE 6 GTM ==================== -->
+  <section class="slide" data-title="M6 · GTM Launch Plan & Dashboard" data-sub="Tier M Targeted Rollout & Interactive Telemetry">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div>
+          <div class="module-tag">Module 6 · Go-to-Market &amp; Launch Dashboard</div>
+          <h2 class="slide-title">Tier M Targeted Launch: $0 paid spend, triggered at shift changeover</h2>
+          <p class="slide-lead">Goal is Engagement, not awareness: 91% of Coordinators already open Dispatch Board daily. We meet them inside the app and back it with CS-led renewal proof and pilot champions.</p>
+        </div>
+        <span class="slide-meta-pill">Deliverable 6 · gtm-and-dashboard.md</span>
+      </div>
+
+      <div class="split-45-55">
+        <div style="display:grid;gap:12px;">
+          <div class="panel">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <span class="badge spruce">Goal: Engagement</span>
+              <span class="badge hivis">Tier M · Targeted</span>
+              <span class="badge clear">$0 Paid Media</span>
+            </div>
+            <div class="panel-title">Top 3 Channels (2 Owned + 1 Earned)</div>
+            <ul class="clean-list" style="font-size:13px;">
+              <li><strong>Owned · In-app Dispatch Board prompt:</strong> Guided first-handoff banner reaches 91% DAU at the exact shift-changeover moment.</li>
+              <li><strong>Owned · CSM rollout kit &amp; Ops Manager email:</strong> Pre-briefs renewal accounts with pilot proof &amp; confirms Reporting stays untouched.</li>
+              <li><strong>Earned · Pilot depot peer champions:</strong> Shift Leads from the 3 Q1 pilot depots share before/after proof (11.3m → ≤4.5m) in QBRs.</li>
+            </ul>
+          </div>
+
+          <div class="panel soft">
+            <div class="panel-title">Enablement, Ownership &amp; 10-Week Cadence</div>
+            <ul class="clean-list" style="font-size:12.8px;">
+              <li><strong>5 named owners:</strong> PM (Gustav), CS Lead, Designer, Eng Lead, Support Lead.</li>
+              <li><strong>Resource gap solved:</strong> No video producer → Designer + CS Lead record 90-sec demo directly from live B3 prototype (~$1.5k optional roundtable).</li>
+              <li><strong>Phases:</strong> Wks 1–4 Pilot (3 accounts) → Wks 5–6 GA Launch &amp; Support FAQ → Wks 7–10 Weekly cohort reviews &amp; Day 30 gate.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+            <div class="panel-title" style="margin:0;">Interactive Post-Launch Success Dashboard</div>
+            <a href="https://gustavsoderlin.github.io/pm-final-project/06-launch/gtm.html" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:700;">Full GTM HTML →</a>
+          </div>
+
+          <div class="sim-tabs" role="tablist" aria-label="Telemetry scenarios">
+            <button class="sim-tab active" type="button" data-sim="win">Day 30 Target Win</button>
+            <button class="sim-tab" type="button" data-sim="base">Day 0 Baseline</button>
+            <button class="sim-tab" type="button" data-sim="bad">Bad Signal (Screen 2)</button>
+            <button class="sim-tab" type="button" data-sim="guard">Guardrail Breach</button>
+          </div>
+
+          <div class="sim-kpis" id="simKpis"></div>
+          <div class="sim-verdict ok" id="simVerdict" aria-live="polite"></div>
+
+          <div style="margin-top:10px;font-size:12px;color:var(--muted);">
+            <strong>Lagging 60–90d North Stars:</strong> Daily workarounds <strong>31m → ≤15m</strong> · Coordinator NPS <strong>−12 → ≥+10</strong> · Dual-shift adoption <strong>≥80%</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>RouteLogic Velocity · Module 6</span>
+        <span>Bad signal rule: &gt;70% CTA clicks + &gt;35% Screen 2 drop-off = fix UX/Audit Guard/sync, never spend on comms</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: INDIVIDUAL INSIGHTS ==================== -->
+  <section class="slide" data-title="M6 · Individual Insights" data-sub="Aha! Moment, Friction Points & Key Learnings">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div>
+          <div class="module-tag">Module 6 · Individual Insights</div>
+          <h2 class="slide-title">Reflection: Outcome discipline &amp; looking past surface complaints</h2>
+          <p class="slide-lead">Personal takeaways from carrying RouteLogic Velocity from a raw usability complaint to a validated, launch-ready pilot.</p>
+        </div>
+        <span class="slide-meta-pill">Deliverable 6 · individual-insights.md</span>
+      </div>
+
+      <div class="aha-hero">
+        <div>
+          <span class="badge hivis">Aha! Moment</span>
+          <h3>When Module 3 data flipped the problem we thought we were solving</h3>
+          <p>
+            After Modules 1 and 2, it was tempting to treat the whole frontline app as broken and redesign Dispatch from scratch. Role-level telemetry changed everything: <strong>Core Dispatch was actually green</strong>. The cliff happened <em>after</em> route assignment — proving how quickly surface complaints can send a team to build the wrong fix, and how one funnel view re-centers the entire roadmap, experiment, and Tier M launch.
+          </p>
+        </div>
+        <div class="aha-contrast">
+          <div class="aha-contrast-row">
+            <span class="lbl">Core Dispatch CSAT</span>
+            <span class="val">4.1–4.3 / 5</span>
+          </div>
+          <div class="aha-contrast-row">
+            <span class="lbl">Post-Assign Drop-Off</span>
+            <span class="val" style="color:#FFB4AE;">69% lost</span>
+          </div>
+          <div class="aha-contrast-row">
+            <span class="lbl">Compliance Delay</span>
+            <span class="val" style="color:#FFD599;">14.6m vs 3m</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title">Friction Points — What Tested Our Discipline</div>
+          <ul class="clean-list" style="font-size:13.5px;">
+            <li><strong>Saying “no” cleanly to stakeholder noise:</strong> Cutting Sales’ Manager Analytics view (B8) and CS’s in-app training (B10) with an explicit pilot Hard No kept the squad anchored to one measurable bottleneck.</li>
+            <li><strong>Edge cases only surfaced in interactive prototyping:</strong> Paper PRDs looked clean, but clickable testing exposed verbal bypasses of unverified holds and &gt;15 min stale sync — turning fuzzy risks into concrete product rules (Audit Guard &amp; stale-sync pause).</li>
+          </ul>
+        </div>
+
+        <div class="panel clear">
+          <div class="panel-title">Key Learnings — What I’m Taking Back to Work</div>
+          <ul class="clean-list" style="font-size:13.5px;">
+            <li><strong>Focus relentlessly on outcomes, not outputs:</strong> Shipping every request is what triggered RouteLogic’s complexity churn (4 of 5 lost accounts). Every bet must tie to observable behavior change (31% → ≥65% handoff completion), not shipped tickets.</li>
+            <li><strong>Be data-driven and see through first comments:</strong> Initial complaints (“make it faster”, “add training”) are symptoms, not specs. Pairing field evidence with funnel benchmarks and buyer guardrails (≥99.5% audit, ≥4.3 CSAT) uncovers the real root cause.</li>
+            <li><strong>Keep PRD, prototype, experiment, and GTM one chain:</strong> Pre-committed decision rules turn launch debates into objective go/no-go calls.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Gustav Söderlin · Product Management Foundations</span>
+        <span>All 6 repo deliverables + interactive HTML suite verified</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: CLOSING / FUNDING ASK ==================== -->
+  <section class="slide dark-surface" data-title="Closing · Q1 Pilot Funding Ask" data-sub="Decision Summary & Live Artifact Hub">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div>
+          <div class="module-tag">Executive Decision · Q1 Pilot Ready</div>
+          <h2 class="slide-title">Why fund RouteLogic Velocity’s Q1 Pilot now</h2>
+          <p class="slide-lead">A tightly bounded 4-week pilot across 3 accounts (28-day cluster A/B test, $0 paid GTM) that directly targets 4-of-5 complexity churn while contractually protecting enterprise reporting and audit integrity.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel" style="background:var(--spruce-mid);border-color:var(--spruce-line);color:var(--paper);">
+          <div class="kicker">1. High-conviction bet</div>
+          <div class="stat-num" style="color:var(--hivis);">31% → ≥65%</div>
+          <p style="margin:8px 0 0;font-size:13.5px;color:var(--spruce-copy);">Targets the exact post-assignment cliff backed by 12 interviews, 10 bugs, and role-level funnel telemetry.</p>
+        </div>
+        <div class="panel" style="background:var(--spruce-mid);border-color:var(--spruce-line);color:var(--paper);">
+          <div class="kicker">2. Bounded risk &amp; clear exit</div>
+          <div class="stat-num" style="color:var(--hivis);">28 days</div>
+          <p style="margin:8px 0 0;font-size:13.5px;color:var(--spruce-copy);">Isolated B3 depot-cluster A/B test (328 shifts) with hard Ship / Iterate / Kill gates and zero peeking.</p>
+        </div>
+        <div class="panel" style="background:var(--spruce-mid);border-color:var(--spruce-line);color:var(--paper);">
+          <div class="kicker">3. Zero buyer collateral damage</div>
+          <div class="stat-num" style="color:var(--hivis);">≥99.5% · ≥4.3</div>
+          <p style="margin:8px 0 0;font-size:13.5px;color:var(--spruce-copy);">Audit Guard enforces compliance integrity while Manager Financial Reporting stays 100% untouched.</p>
+        </div>
+      </div>
+
+      <div class="hub-grid" aria-label="Full artifact hub">
+        <a class="hub-tile" href="https://gustavsoderlin.github.io/pm-final-project/04-roadmap/prototype.html" target="_blank" rel="noopener">
+          <span class="hub-k">LIVE PROTOTYPE</span>
+          <span class="hub-t">B3 Shift Handoff Wizard →</span>
+          <span class="hub-d">3-screen clickable workflow with 3 live edge-case scenarios</span>
+        </a>
+        <a class="hub-tile" href="https://gustavsoderlin.github.io/pm-final-project/04-roadmap/roadmap.html" target="_blank" rel="noopener">
+          <span class="hub-k">ROADMAP &amp; PRDs</span>
+          <span class="hub-t">Q1 Pilot Route Map →</span>
+          <span class="hub-d">Outcome lines, Value/Effort prioritisation, B1/B3/B5/T1</span>
+        </a>
+        <a class="hub-tile" href="https://gustavsoderlin.github.io/pm-final-project/06-launch/gtm.html" target="_blank" rel="noopener">
+          <span class="hub-k">GTM &amp; TELEMETRY</span>
+          <span class="hub-t">Tier M Launch Dashboard →</span>
+          <span class="hub-d">Channel filters, readiness checklist &amp; live scenario simulator</span>
+        </a>
+        <a class="hub-tile" href="https://github.com/Gustavsoderlin/pm-final-project" target="_blank" rel="noopener">
+          <span class="hub-k">COMPLETE REPO</span>
+          <span class="hub-t">Gustavsoderlin / pm-final-project →</span>
+          <span class="hub-d">All 6 Module deliverables, PRDs, prototypes &amp; reflection</span>
+        </a>
+      </div>
+
+      <div class="slide-foot">
+        <span>Gustav Söderlin · RouteLogic Velocity · Product Management Foundations Final Project</span>
+        <button class="bar-btn" type="button" onclick="goToSlide(0)">↺ Back to Cover</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counterEl = document.getElementById('slideCounter');
+  const progressEl = document.getElementById('progressFill');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const modeBtn = document.getElementById('modeBtn');
+  const tocBtn = document.getElementById('tocBtn');
+  const tocClose = document.getElementById('tocClose');
+  const tocDrawer = document.getElementById('tocDrawer');
+  const tocBackdrop = document.getElementById('tocBackdrop');
+  const tocList = document.getElementById('tocList');
+
+  let current = 0;
+  let scrollMode = false;
+
+  // Build slide index drawer
+  slides.forEach((s, idx) => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toc-item';
+    btn.innerHTML = `<span class="toc-num tabnum">${String(idx + 1).padStart(2, '0')}</span><span>${s.dataset.title || 'Slide ' + (idx + 1)}<span class="toc-sub">${s.dataset.sub || ''}</span></span>`;
+    btn.addEventListener('click', () => {
+      closeToc();
+      if (scrollMode) {
+        s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        current = idx;
+        updateChrome();
+      } else {
+        goToSlide(idx);
+      }
+    });
+    li.appendChild(btn);
+    tocList.appendChild(li);
+  });
+
+  function updateChrome() {
+    counterEl.textContent = `${current + 1} / ${slides.length}`;
+    progressEl.style.width = `${((current + 1) / slides.length) * 100}%`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    Array.from(tocList.querySelectorAll('.toc-item')).forEach((el, i) => {
+      el.classList.toggle('current', i === current);
+    });
+  }
+
+  window.goToSlide = function (index) {
+    const clamped = Math.max(0, Math.min(slides.length - 1, index));
+    current = clamped;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    if (!scrollMode) window.scrollTo({ top: 0, behavior: 'instant' });
+    updateChrome();
+    if (history.replaceState) {
+      history.replaceState(null, '', `#slide-${current + 1}`);
+    }
+  };
+
+  function toggleScrollMode() {
+    scrollMode = !scrollMode;
+    document.body.classList.toggle('scroll-mode', scrollMode);
+    modeBtn.classList.toggle('active', scrollMode);
+    modeBtn.textContent = scrollMode ? 'Deck view' : 'Scroll view';
+    if (!scrollMode) {
+      goToSlide(current);
+    } else {
+      slides[current].scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  }
+
+  function openToc() {
+    tocDrawer.classList.add('open');
+    tocBackdrop.classList.add('open');
+    tocDrawer.setAttribute('aria-hidden', 'false');
+    tocBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closeToc() {
+    tocDrawer.classList.remove('open');
+    tocBackdrop.classList.remove('open');
+    tocDrawer.setAttribute('aria-hidden', 'true');
+    tocBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  prevBtn.addEventListener('click', () => goToSlide(current - 1));
+  nextBtn.addEventListener('click', () => goToSlide(current + 1));
+  modeBtn.addEventListener('click', toggleScrollMode);
+  tocBtn.addEventListener('click', () => tocDrawer.classList.contains('open') ? closeToc() : openToc());
+  tocClose.addEventListener('click', closeToc);
+  tocBackdrop.addEventListener('click', closeToc);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'Escape') { closeToc(); return; }
+    if (e.key === 's' || e.key === 'S') { toggleScrollMode(); return; }
+    if (e.key === 'm' || e.key === 'M') { tocDrawer.classList.contains('open') ? closeToc() : openToc(); return; }
+    if (scrollMode) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      if (e.key === ' ' && e.target.tagName === 'BUTTON') return;
+      e.preventDefault(); goToSlide(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); goToSlide(current - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault(); goToSlide(0);
+    } else if (e.key === 'End') {
+      e.preventDefault(); goToSlide(slides.length - 1);
+    }
+  });
+
+  // Restore hash if linked directly
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  if (m) {
+    const n = parseInt(m[1], 10) - 1;
+    if (!Number.isNaN(n)) current = Math.max(0, Math.min(slides.length - 1, n));
+  }
+  goToSlide(current);
+
+  // ==================== SLIDE 7 INTERACTIVE TELEMETRY SIM ====================
+  const SCENARIOS = {
+    win: {
+      tone: 'ok',
+      kpis: [
+        { k: 'Shift Handoff Completion', v: '71%', s: 'Target ≥65% (+40 pts vs 31%)', cls: 'ok' },
+        { k: 'Median Handoff Duration', v: '4.1 min', s: 'Target ≤4.5 min (down from 11.3m)', cls: 'ok' },
+        { k: 'Compliance Audit Integrity', v: '99.8%', s: 'Guardrail ≥99.5% · Zero verbal bypass', cls: 'ok' },
+        { k: 'Manager Reporting CSAT', v: '4.5 / 5', s: 'Guardrail ≥4.3 · Reporting untouched', cls: 'ok' }
+      ],
+      verdict: '<strong>Decision — DOUBLE DOWN:</strong> All primary targets and guardrails green at Day 30. Proceed to Next-lane roadmap (B6 Driver Alerts, B9 Audit Export, and B11 Offline 1-Tap if T1 validates).'
+    },
+    base: {
+      tone: 'warn',
+      kpis: [
+        { k: 'Shift Handoff Completion', v: '31%', s: '69% abandon after route assignment', cls: 'bad' },
+        { k: 'Median Handoff Duration', v: '11.3 min', s: 'Benchmark 4.5 min (+6.8m drag)', cls: 'bad' },
+        { k: 'Compliance Audit Integrity', v: '100%', s: 'Manual back-office cleanup', cls: 'ok' },
+        { k: 'Manager Reporting CSAT', v: '4.5 / 5', s: 'Strong buyer anchor to protect', cls: 'ok' }
+      ],
+      verdict: '<strong>Day 0 Baseline:</strong> 91% Dispatch Board DAU, but 31 min/day lost to WhatsApp and phone reconciliations. Coordinator NPS sits at −12 (4 of 5 churns cite complexity).'
+    },
+    bad: {
+      tone: 'warn',
+      kpis: [
+        { k: 'Dispatch Board CTA Clicks', v: '76%', s: 'High intent (>70% trigger)', cls: 'ok' },
+        { k: 'Screen 2 Triage Drop-Off', v: '41%', s: 'BREACH >35% bad-signal rule', cls: 'bad' },
+        { k: 'Shift Handoff Completion', v: '48%', s: 'Short of ≥65% GA scale target', cls: 'warn' },
+        { k: 'Compliance Audit Integrity', v: '99.7%', s: 'Guardrail intact (≥99.5%)', cls: 'ok' }
+      ],
+      verdict: '<strong>Decision — ITERATE (Fix UX/Sync, Not Comms):</strong> Coordinators want B3 (76% CTA), but Screen 2 drop-off (41%) signals Audit Guard copy friction or >15 min stale sync. Ship quick-note defaults & sync latency fix.'
+    },
+    guard: {
+      tone: 'bad',
+      kpis: [
+        { k: 'Shift Handoff Completion', v: '68%', s: 'Primary metric met — but unsafe', cls: 'ok' },
+        { k: 'Compliance Audit Integrity', v: '98.4%', s: 'BREACH <99.5% guardrail floor', cls: 'bad' },
+        { k: 'Manager Reporting CSAT', v: '4.0 / 5', s: 'BREACH <4.3 buyer guardrail', cls: 'bad' },
+        { k: 'Shift B Receipt Opens', v: '44%', s: 'Secondary bad signal (<50% trust)', cls: 'bad' }
+      ],
+      verdict: '<strong>Decision — PAUSE / ROLL BACK:</strong> Guardrail circuit-breaker triggered. Audit completeness (<99.5%) and Manager CSAT (<4.3) outweigh completion gains — halt GA rollout and restore Audit Guard enforcement.'
+    }
+  };
+
+  const simKpisEl = document.getElementById('simKpis');
+  const simVerdictEl = document.getElementById('simVerdict');
+  const simTabs = Array.from(document.querySelectorAll('.sim-tab'));
+
+  function renderSim(key) {
+    const sc = SCENARIOS[key];
+    if (!sc) return;
+    simTabs.forEach(t => t.classList.toggle('active', t.dataset.sim === key));
+    simKpisEl.innerHTML = sc.kpis.map(item => `
+      <div class="sim-kpi">
+        <div class="k">${item.k}</div>
+        <div class="v ${item.cls}">${item.v}</div>
+        <div class="s">${item.s}</div>
+      </div>
+    `).join('');
+    simVerdictEl.className = 'sim-verdict ' + sc.tone;
+    simVerdictEl.innerHTML = sc.verdict;
+  }
+
+  simTabs.forEach(t => t.addEventListener('click', () => renderSim(t.dataset.sim)));
+  renderSim('win');
+})();
+</script>
+</body>
+</html>
