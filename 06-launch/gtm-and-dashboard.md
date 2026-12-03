@@ -1,6 +1,7 @@
 # GTM Strategy & Success Dashboard — RouteLogic Velocity (B2B)
 
 > **Module 6 · ★ Deliverable 6.** Scenario 2: **RouteLogic Velocity** (B2B · Risk: Usability).
+> **Interactive GTM & Dashboard:** [gustavsoderlin.github.io/pm-final-project/06-launch/gtm.html](https://gustavsoderlin.github.io/pm-final-project/06-launch/gtm.html)
 > Launches **B3 · Shift Handoff Wizard** ([PRD](https://gustavsoderlin.github.io/pm-final-project/04-roadmap/prd.html) · [Live Prototype](https://gustavsoderlin.github.io/pm-final-project/04-roadmap/prototype.html)).
 
 | Field | Decision |
