@@ -354,16 +354,17 @@
   .split-workbench {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 390px;
+    max-width: 1264px;
+    margin-inline: auto;
     min-height: calc(100vh - 104px);
     align-items: stretch;
   }
 
   /* Left Chalk Paper Workbench — hairline ruled, zero nested SaaS cards */
   .triage-pane {
-    padding: 32px 44px 72px;
-    max-width: 860px;
+    padding: 32px 44px 72px 32px;
     width: 100%;
-    margin-inline-start: auto;
+    min-width: 0;
   }
 
   .back-link {
