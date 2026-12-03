@@ -1,56 +1,63 @@
-# My Product: Product Management Final Project, by Gustav Söderlin
+# RouteLogic Velocity — Product Management Final Project, by Gustav Söderlin
 
-> My final project for Product School's **Product Management** certification. One product concept, **StreamLine Spotlight** or **RouteLogic Velocity** (or my own initiative), taken from a raw problem to a launch-ready concept across six in-class labs, no homework required.
+> Final project for Product School's **Product Management** certification — **Scenario 2: RouteLogic Velocity (B2B · Risk: Usability)**, taken from strategic problem framing through discovery, analytics, roadmap, PRDs, interactive prototypes, experimentation, GTM launch plan, and final presentation.
 
-This is a **template repo**. Click **Use this template → Create a new repository**, name it something like `pm-final-project`, and fill in one folder per module as you go. This is an **individual project**: your work is yours alone.
+**Live Final Presentation Deck:** [gustavsoderlin.github.io/pm-final-project/final-presentation.html](https://gustavsoderlin.github.io/pm-final-project/final-presentation.html)
+
+---
+
+## The project in one sentence
+
+For **Fleet Coordinators and delivery drivers** at regional enterprise logistics fleets (`40+` stops/day), **RouteLogic Velocity** eliminates post-assignment compliance and shift-handoff friction (starting with **B3 · Shift Handoff Wizard**) to lift in-app Shift Handoff completion from **31% to ≥65%** and replace WhatsApp/phone workarounds (`31 → ≤15 min/day`) while protecting enterprise audit integrity (**≥99.5%**) and Manager Reporting CSAT (**≥4.3 / 5.0**).
 
 ---
 
 ## Deliverables at a glance
 
-| # | Deliverable | Module | Status | File |
-|---|---|---|---|---|
-| 1 | **Strategic Discovery Map** (groundwork) | M1 | ☐ | `01-product-thinking/strategic-map.md` |
-| 1 | **Problem Hook & Value Proposition** (+ hypothesis) | M1 | ☐ | `01-product-thinking/problem-hook.md` |
-| 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | ☐ | `02-discovery/ai-synthesis.md` |
-| 2 | **Competitive Analysis & Journey Map** | M2 | ☐ | `02-discovery/competitive-and-journey.md` |
-| 3 | **Hypothesis & Success Metrics** | M3 | ☐ | `03-analytics/hypothesis-and-metrics.md` |
-| 4 | **Roadmap, PRD & Prototype** | M4 | ☐ | `04-roadmap/roadmap-prd-prototype.md` |
-| 4 | **PRD & Prototype Sprint** | M4 | ☐ | `04-roadmap/prd-and-prototype.md` |
-| 5 | **Experimentation Plan** | M5 | ☐ | `05-experimentation/experimentation-plan.md` |
-| 6 | **GTM Strategy & Success Dashboard** | M6 | ☐ | `06-launch/gtm-and-dashboard.md` |
-| 6 | **Individual Insights** (reflection) | M6 | ☐ | Filled in on the Final Project Deliverables Builder |
-| ★ | **Final Project Presentation** (the deck you submit) | M6 | ☐ | Downloaded from the builder and submitted with your repo link |
+| # | Deliverable | Module | Status | Markdown File | Interactive HTML Artifact |
+|---|---|---|---|---|---|
+| 1 | **Strategic Discovery Map** (groundwork) | M1 | ☑ | [`01-product-thinking/strategic-map.md`](01-product-thinking/strategic-map.md) | [Strategic Map](https://gustavsoderlin.github.io/pm-final-project/01-product-thinking/routelogic-strategic-map.html) |
+| 1 | **Problem Hook & Value Proposition** | M1 | ☑ | [`01-product-thinking/problem-hook.md`](01-product-thinking/problem-hook.md) | — |
+| 2 | **AI Synthesis**, Product Health & Insights Summary | M2 | ☑ | [`02-discovery/ai-synthesis.md`](02-discovery/ai-synthesis.md) | — |
+| 2 | **Competitive Analysis & Journey Map** | M2 | ☑ | [`02-discovery/competitive-and-journey.md`](02-discovery/competitive-and-journey.md) | [Future-State Journey Map](https://gustavsoderlin.github.io/pm-final-project/02-discovery/journey-map.html) |
+| 3 | **Hypothesis & Success Metrics** | M3 | ☑ | [`03-analytics/hypothesis-and-metrics.md`](03-analytics/hypothesis-and-metrics.md) | — |
+| 4 | **Roadmap, PRD & Prototype** | M4 | ☑ | [`04-roadmap/roadmap-prd-prototype.md`](04-roadmap/roadmap-prd-prototype.md) | [Route Map Roadmap](https://gustavsoderlin.github.io/pm-final-project/04-roadmap/roadmap.html) |
+| 4 | **PRD & Prototype Sprint (Q1 Pilot Suite)** | M4 | ☑ | [`04-roadmap/prd-and-prototype.md`](04-roadmap/prd-and-prototype.md) | [B3 Prototype](https://gustavsoderlin.github.io/pm-final-project/04-roadmap/prototype.html) · [B3 PRD](https://gustavsoderlin.github.io/pm-final-project/04-roadmap/prd.html) · [B1](https://gustavsoderlin.github.io/pm-final-project/04-roadmap/b1-prototype.html) · [B5](https://gustavsoderlin.github.io/pm-final-project/04-roadmap/b5-prototype.html) · [T1](https://gustavsoderlin.github.io/pm-final-project/04-roadmap/t1-prototype.html) |
+| 5 | **Experimentation Plan** | M5 | ☑ | [`05-experimentation/experimentation-plan.md`](05-experimentation/experimentation-plan.md) | — |
+| 6 | **GTM Strategy & Success Dashboard** | M6 | ☑ | [`06-launch/gtm-and-dashboard.md`](06-launch/gtm-and-dashboard.md) | [GTM & Live Dashboard](https://gustavsoderlin.github.io/pm-final-project/06-launch/gtm.html) |
+| 6 | **Individual Insights** (reflection) | M6 | ☑ | [`06-launch/individual-insights.md`](06-launch/individual-insights.md) | — |
+| ★ | **Final Project Presentation** | M6 | ☑ | [`final-presentation.html`](final-presentation.html) | [Open Live Deck](https://gustavsoderlin.github.io/pm-final-project/final-presentation.html) |
 
-## The project in one sentence
-
-_What is your product concept, who is it for, and what's the single bet you're making?_
-
-___
-
-## How to submit
-
-- In Module 6, open the **Final Project Deliverables Builder** (linked from the Module 6 deck). It pulls your deliverables from this repo, then you add your individual insights and download your presentation as an HTML file.
-- You have **7 days** from the day your cohort ends to submit your presentation and the link to this repo on the learning platform.
+---
 
 ## Repo structure
 
-```
+```text
 pm-final-project/
-├── README.md                              ← this dashboard
+├── README.md                                  ← project dashboard & live showcase links
+├── final-presentation.html                    ← Module 6 final presentation deck (RouteLogic Velocity)
 ├── 01-product-thinking/
-│   ├── strategic-map.md                   ← M1 lab 1: strategic discovery map
-│   └── problem-hook.md                    ← M1 lab 2: problem hook + value prop ★ Deliverable 1
+│   ├── strategic-map.md                       ← M1 lab 1: strategic discovery map
+│   ├── routelogic-strategic-map.html          ← interactive strategic discovery map
+│   └── problem-hook.md                        ← M1 lab 2: problem hook + value prop ★ Deliverable 1
 ├── 02-discovery/
-│   ├── ai-synthesis.md                    ← M2 lab 1: product health & insights summary
-│   └── competitive-and-journey.md         ← M2 lab 2: workaround + journey map ★ Deliverable 2
+│   ├── ai-synthesis.md                        ← M2 lab 1: product health & insights summary
+│   ├── competitive-and-journey.md             ← M2 lab 2: workaround + journey map ★ Deliverable 2
+│   └── journey-map.html                       ← interactive future-state driver journey map
 ├── 03-analytics/
-│   └── hypothesis-and-metrics.md          ← M3: hypothesis + success metrics ★ Deliverable 3
+│   └── hypothesis-and-metrics.md              ← M3: hypothesis + success metrics ★ Deliverable 3
 ├── 04-roadmap/
-│   ├── roadmap-prd-prototype.md           ← M4 lab 1: roadmap + prioritization ★ Deliverable 4
-│   └── prd-and-prototype.md               ← M4 lab 2: PRD + prototype
+│   ├── roadmap-prd-prototype.md               ← M4 lab 1: roadmap + prioritization ★ Deliverable 4
+│   ├── prd-and-prototype.md                   ← M4 lab 2: PRD + prototype sprint log
+│   ├── roadmap.html                           ← interactive route-map roadmap
+│   ├── prd.html & prototype.html              ← B3 Shift Handoff Wizard (primary pilot bet)
+│   ├── b1-prd.html & b1-prototype.html        ← B1 One-Click Compliance Checklist
+│   ├── b5-prd.html & b5-prototype.html        ← B5 Step Progress Indicator
+│   └── t1-prd.html & t1-prototype.html        ← T1 Driver Message Log experiment
 ├── 05-experimentation/
-│   └── experimentation-plan.md            ← M5: experimentation plan          ★ Deliverable 5
+│   └── experimentation-plan.md                ← M5: depot-cluster A/B test plan ★ Deliverable 5
 └── 06-launch/
-    └── gtm-and-dashboard.md               ← M6: GTM plan + success dashboard  ★ Deliverable 6
+    ├── gtm-and-dashboard.md                   ← M6: Tier M GTM plan + dashboard ★ Deliverable 6
+    ├── gtm.html                               ← interactive GTM plan & live telemetry dashboard
+    └── individual-insights.md                 ← M6: personal reflection ★ Deliverable 6
 ```
